@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
+import {opening,mandates,danger,leaders} from './halls.mjs';
+import {readFileSync} from 'node:fs';
 const z=g.scenario(0);
 function play(plan,scenario=z) {
   let s=g.initial(scenario);
@@ -13,9 +15,6 @@ function play(plan,scenario=z) {
   return s;
 }
 
-test('all reference solutions replay as wins',()=>{
-  for (const plan of g.references) assert(replay(plan,z).win);
-});
 test('distinct layouts and deterministic step without input mutation',()=>{
   const layouts=new Set();
   for(let i=0;i<192;i++) layouts.add(JSON.stringify(g.scenario(i)));
@@ -35,95 +34,66 @@ test('search discovers a winning route on a generated board and reproduces it',(
   for (const ex of r.examples) assert.deepEqual(replay(ex.plan,board),ex.score);
 });
 
-test('rivals, reviews, conservation and closure',()=>{
-  assert.deepEqual(play(Array(24).fill('..')).score,[19,21,47]);
-  assert.deepEqual(play(g.lesson).score,[64,11,21]);
-  let s=g.initial(z);
-  for(const [i,m] of g.references[0].entries()) {
-    s=g.step(s,m,i+1,z);
-    assert.equal(s.edges.length,Math.max(16-i,0));
-    assert.deepEqual(s.bids.map(b=>b.reduce((p,q)=>p+q)),[7,7,7]);
-    assert.deepEqual([0,1,2,3].map(k=>s.n.reduce((v,row)=>v+row[k],0)),[13,11,13,12]);
+test('the final crossing changes only the hall condition for the same vote',()=>{
+  const board=g.scenario(195), end=['RQ','RQ','RQ','QR','QR','QR','..'];
+  const before=play(opening,board);
+  assert.deepEqual(danger(before,16,board),['Bottom']);
+  assert.equal(mandates(before)[2].status,'Held');
+  const good=play([...opening,'IJ',...end],board),bad=play([...opening,'JI',...end],board);
+  assert.deepEqual(good.score,[108,0,7]);
+  assert.deepEqual(good.score,bad.score);
+  assert.deepEqual(good.past,bad.past);
+  assert.equal(mandates(bad)[2].status,'Impossible');
+  assert.deepEqual(leaders(bad)[3].sites,[5,9,11]);
+  for(const level of Object.keys(g.targets)){
+    assert(g.verdict(good,level).win);
+    assert(!g.verdict(bad,level).win);
   }
-  assert.deepEqual(s.score,[91,4,13]);
 });
-test('a quiet first reply prepares the next majority',()=>{
-  const events=[];
-  g.step(g.initial(z),'..',1,z,e=>events.push(e));
-  assert.equal(events[0].action,'PS');
-  assert.deepEqual(events[0].actual,events[0].predicted);
-  const before=play(['..','..']),after=play(['..','..','..']);
-  assert.equal(g.seats(before).filter((x,i)=>x!==g.seats(after)[i]).length,5);
+test('the map-only bound covers every layout',()=>{
+  const layouts=new Set();
+  let missing=0;
+  for(let seed=0;seed<g.catalogSize;seed++){
+    const board=g.scenario(seed);
+    layouts.add(board.rows.join(' '));
+    assert.deepEqual(board.rows.slice().sort(),z.rows.slice().sort());
+    if(danger(g.initial(board),0,board).length)missing++;
+  }
+  assert.equal(layouts.size,g.catalogSize);
+  assert.equal(missing,1034);
 });
-
-const opening=['QR','QR','SR','..'];
-test('review preserves awards and closes every route back through the fourth reply',()=>{
-  let s=play(opening);
-  assert.deepEqual(s.bids[0],[3,1,3,0]);
+test('a review caps the largest bid through the next vote',()=>{
+  let s=play(['QR','QR','..','..']);
   assert.deepEqual(s.freeze[0],{origin:'R',limit:3,through:8});
-  assert.deepEqual(s.score,[4,4,0]);
   const saved=structuredClone(s);
-  assert.throws(()=>g.step(s,'QR',5,z),RangeError);
   assert.throws(()=>g.step(s,'PR',5,z),RangeError);
-  assert.deepEqual(saved,s);
-  assert(g.transfers(s.bids[1],s.freeze[1]).includes('QR'));
-  for (let t=5;t<=8;t++) {
+  const withdraw=g.step(s,'RP',5,z);
+  assert(g.orders(withdraw).includes('QR'));
+  assert(!g.orders(g.step(withdraw,'QR',6,z)).includes('PR'));
+  assert.deepEqual(s,saved);
+  for(let t=5;t<=8;t++){
     assert(!g.orders(s).some(m=>m.endsWith('R')));
     s=g.step(s,'..',t,z);
   }
-  // The rival can actually exploit the gap before U is allowed to repair it.
-  assert.equal(play([...opening,'..']).bids[1][2],3);
-  assert.equal(play([...opening,'..']).a[2],0);
-  assert.equal(play([...opening,'..','..','..']).a[2],1);
-  assert.deepEqual(s.score,[8,9,3]);
   assert.equal(s.freeze[0],null);
   assert(g.orders(s).includes('QR'));
-  assert.deepEqual(saved,play(opening));
 });
-test('withdrawn pledges can be replaced only up to the reduced ceiling',()=>{
-  const s=play([...opening,'RP']);
-  assert(g.orders(s).includes('QR'));
-  const back=g.step(s,'QR',6,z);
-  assert.equal(back.bids[0][2],3);
-  assert(!g.orders(back).includes('PR'));
-  assert.notEqual(g.key(back),g.key({...back,freeze:[null,null,null]}));
-});
-test('marked pledge follows a detour in unit mode and cannot return to its origin',()=>{
-  const unit=g.scenario(0,'unit');
-  const s=play(opening,unit);
-  assert(!g.orders(s).includes('QR'));
-  assert(g.orders(s).includes('PR'));
-  const mark=g.step(s,'QS',5,unit);
-  assert.equal(mark.freeze[0].at,'S');
-  assert(!g.orders(mark).includes('SR'));
-  const route=opening.concat(...Array(5).fill(['PR','..','QP','..']));
-  route[5]='CB';
-  assert.deepEqual(replay(route,unit).score,[72,20,9]);
-  assert.equal(replay(route,z).illegal,5);
-});
-test('rivals respect restrictions on both evaluated moves and awards stay immutable',()=>{
-  const plan=g.references[0];
-  let s=g.initial(z), active=0;
-  for (const [i,m] of plan.entries()) {
-    const before=structuredClone(s);
-    s=g.step(s,m,i+1,z,e=>{
-      const p=e.actor==='V'?1:2, mark=e.before.freeze[p];
-      if (!mark) return;
-      active++;
-      const b=e.before.bids[p].slice();
-      for (const order of [e.action,e.followUp]) {
-        assert(g.transfers(b,mark).includes(order));
-        if (order!=='..') {
-          b['PQRS'.indexOf(order[0])]--;
-          b['PQRS'.indexOf(order[1])]++;
-        }
-        assert(b['PQRS'.indexOf(mark.origin)]<=mark.limit);
-      }
-    });
-    if ((i+1)%4) assert.deepEqual(s.past,before.past);
+test('one legal rival reply per period, conservation, closure and immutable awards',()=>{
+  const board=g.scenario(195);
+  let s=g.initial(board);
+  for(const [i,m] of [...opening,...Array(8).fill('..')].entries()){
+    const before=structuredClone(s),events=[],p=i%2+1;
+    const after=g.step(s,m,i+1,board,e=>events.push(e));
+    assert.deepEqual(before,s);
+    assert.equal(events.length,1);
+    assert.equal(events[0].actor,'UVW'[p]);
+    assert(g.transfers(before.bids[p],before.freeze[p]).includes(events[0].action));
+    assert.equal(after.edges.length,Math.max(16-i,0));
+    assert.deepEqual(after.bids.map(b=>b.reduce((p,q)=>p+q)),[9,7,7]);
+    assert.deepEqual([0,1,2,3].map(k=>after.n.reduce((v,row)=>v+row[k],0)),[13,11,13,12]);
+    if((i+1)%4)assert.deepEqual(after.past,before.past);
+    s=after;
   }
-  assert(active>0);
-  assert.deepEqual(s.freeze,[null,null,null]);
 });
 test('crowding uses the greatest open difference rather than the absolute largest port',()=>{
   const s=g.initial(z);
@@ -134,87 +104,24 @@ test('crowding uses the greatest open difference rather than the absolute larges
   assert.deepEqual([after.n[1][0],after.n[2][0]],[6,2]);
 });
 
-test('the six-order route only wins the lesson and swaps preserve populations',()=>{
-  assert(!replay(g.lesson,z).win);
-  assert(g.verdict(play(g.lesson),'lesson').win);
-  const layouts=new Set();
-  for(let i=0;i<g.catalogSize;i++){
-    const board=g.scenario(i);
-    layouts.add(board.rows.join(' '));
-    assert.deepEqual(board.rows.slice().sort(),z.rows.slice().sort());
-  }
-  assert.equal(layouts.size,g.catalogSize);
+test('the twelve seed fixtures match the rules and targets',()=>{
+  const data=JSON.parse(readFileSync(new URL('../../scenarios.json',import.meta.url)));
+  assert.equal(data.rules,g.rulesVersion);
+  assert.equal(data.game,g.game);
+  assert.deepEqual(data.targets,g.targets);
+  assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
+  for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
 });
 
-test('the two-step aid includes a legal follow-up for every first move',()=>{
-  const events=[];
-  g.step(g.initial(z),'..',1,z,e=>events.push(e));
-  for(const e of events){
-    assert.deepEqual(e.threats.map(x=>x.first),e.legal);
-    assert.equal(e.threats.find(x=>x.first===e.action).followUp,e.followUp);
-    const p='UVW'.indexOf(e.actor);
-    for(const {first,followUp} of e.threats){
-      const row=e.before.bids[p].slice();
-      if(first!=='..'){row['PQRS'.indexOf(first[0])]--;row['PQRS'.indexOf(first[1])]++;}
-      assert(g.transfers(row,e.before.freeze[p]).includes(followUp));
-    }
-  }
-});
-test('no published scenario has a known winning quiet ending',async()=>{
-  const {readFileSync}=await import('node:fs');
-  const read=file=>JSON.parse(readFileSync(new URL('../../'+file,import.meta.url)));
-  const {rows}=read('docs/balance/ARGUS-quiet.json');
-  const {boards}=read('scenarios.json');
-  for(const b of boards)assert.equal(rows.find(x=>x.seed===b.seed).firstVerified,null);
-  for(const {seed,firstVerified:x} of rows)if(x){
-    const plan=x.plan.split(' ');
-    assert(x.cutoff<=17 && plan.slice(x.cutoff).every(m=>m==='..'));
-    assert.deepEqual(replay(plan,g.scenario(seed)),x.score);
-    assert(x.score.win);
-  }
-});
-
-test('a booking moves only the named guild and public crossings stay mixed',()=>{
-  const z=g.winter(0,true,false),s=g.initial(z);
-  assert(!g.legal(s,'FG'));
-  assert(!g.legal(s,'FGS'));
-  assert(g.legal(s,'FGQ'));
-  const next=g.step(s,'FGQ',1,z);
-  assert.deepEqual(next.n[5],[1,1,2,0]);
-  assert.deepEqual(next.n[6],[0,2,1,2]);
-  assert(!g.legal(next,'GFQ'));
-  assert.deepEqual(g.step(s,'..',1,z).n,g.step(g.initial(g.scenario(0)),'..',1,g.scenario(0)).n);
-});
-test('two moves start after the last strait and preserve pledges',()=>{
-  const z=g.winter(0,true,true);
-  let s=g.initial(z);
-  for(let t=1;t<=24;t++){
-    let seen;
-    s=g.step(s,'..',t,z,e=>{seen=e;});
-    assert.equal(seen.twice,t>=18);
-    assert(s.bids.every(b=>b.every(n=>n>=0)&&b.reduce((a,b)=>a+b)===7));
-    for(const [i,mark] of s.freeze.entries())if(mark)assert(s.bids[i]['PQRS'.indexOf(mark.origin)]<=mark.limit);
-  }
-});
-
-test('automatic-only wins and quiet prefixes are actual full Standard victories',async()=>{
-  const {readFileSync}=await import('node:fs');
-  const {rows,summary}=JSON.parse(readFileSync(new URL('../../docs/balance/ARGUS-automatic.json',import.meta.url)));
-  assert.equal(rows.length,g.catalogSize);
-  assert.equal(rows.filter(x=>x.automatic).length,summary.automatic);
-  assert.equal(rows.filter(x=>x.coast).length,summary.coast);
-  for(const [i,row] of rows.entries()){
-    assert.equal(i,row.seed);
-    if(row.automatic){
-      const plan=row.automatic.split(' ');
-      assert(!plan.some(m=>/^[A-L]/.test(m)));
-      assert(replay(plan,g.scenario(i)).win);
-    }
-    if(row.coast){
-      const {plan,cutoff}=row.coast;
-      assert(cutoff<=17);
-      assert(plan.split(' ').slice(cutoff).every(m=>m==='..'));
-      assert(replay(plan.split(' '),g.scenario(i)).win);
-    }
+test('both rivals choose a different one-move reply when a hall row is at stake',()=>{
+  // Without the row term V picks PQ, W picks PS.
+  for(const [seed,line,actor,action] of [
+    [171,'JF DH RQ RQ RS FG QR RQ IE .. KJ BC LH KL IJ PQ PR','V','QP'],
+    [112,'KG RQ QS PQ LK AE QS LH HD FJ RP RQ PS GH SR PS SP PR','W','RP']
+  ]){
+    const board=g.scenario(seed),plan=line.split(' '),last=plan.pop();
+    const state=play(plan,board),events=[];
+    g.step(state,last,plan.length+1,board,e=>events.push(e));
+    assert.deepEqual(events,[{actor,action}]);
   }
 });

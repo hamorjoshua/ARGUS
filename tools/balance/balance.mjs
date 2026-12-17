@@ -1,58 +1,75 @@
+// Reuse the frozen search with no precomputed answers. Only legal replays
+// count as evidence. Never hide misses by replacing a seed.
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
 import * as g from './game.mjs';
-import {search,perturb,replay} from './search.mjs';
-import {writeFileSync} from 'node:fs';
+import {replay,search} from './search.mjs';
+import {value,strategies,benchmarks} from './checks.mjs';
 
-const limit=g.catalogSize;
-const params={start:0,count:5,width:48};
-let output;
-for (const a of process.argv.slice(2)) {
-  const m=a.match(/^--(start|count|width)=(\d+)$/);
-  if (m) params[m[1]]=Number(m[2]);
-  else if(a.startsWith('--json=')) output=a.slice(7);
-  else throw Error('Options: --start=N --count=N --width=N --json=path');
+const shelf=JSON.parse(readFileSync(new URL('../../scenarios.json',import.meta.url)));
+const unseen=Array.from({length:g.catalogSize-48},(_,i)=>i+48);
+let x=0x2013dde1;
+for(let i=unseen.length-1;i>0;i--){
+  x=(Math.imul(x,1664525)+1013904223)>>>0;
+  const j=Math.floor((x/4294967296)*(i+1));
+  [unseen[i],unseen[j]]=[unseen[j],unseen[i]];
 }
-const {start,count,width}=params;
-if (count<1 || start+count>limit || width<2 || width>8192)
-  throw Error('Use 1–'+limit+' unique scenarios starting at 0, width 2–8192.');
-const baseline=g.scenario(0);
-const reports=[];
-console.log(g.game+' | bounded search, width '+width+' | first checkpoint '+g.checkpoint);
-const probes=g.references.map((p,i)=>{
-  const score=replay(p,baseline);
-  if (!score.win) throw Error('Reference route failed');
-  const sensitivity=perturb(p,baseline);
-  const {tested,wins,failed,illegalLater}=sensitivity;
-  console.log('Reference',i+1,'single changes',JSON.stringify({tested,wins,failed,illegalLater}));
-  return {plan:p,score,sensitivity};
-});
-for (let seed=start;seed<start+count;seed++) {
-  const z=g.scenario(seed);
-  let result=search(z,width),retry=null;
-  if(!result.found) {
-    // Narrow beams can discard every winning opening. Do not count two searches together.
-    for(const opening of g.orders(g.initial(z),1,z)){
-      const attempted=search(z,Math.min(width,12),{opening});
-      if(attempted.found){result=attempted;retry={opening,width:Math.min(width,12)};break;}
+
+// One legal move and its automatic consequences. No rollouts or repairs.
+function bot(z,score=value){
+  let s=g.initial(z);
+  const plan=[];
+  for(let t=1;t<=g.horizon&&!s.lost;t++){
+    let best=-Infinity,move,next;
+    for(const m of g.orders(s,t,z)){
+      const after=g.step(s,m,t,z);
+      const v=score(after,t,z,m,s);
+      if(v>best){best=v;move=m;next=after;}
     }
+    assert(move);
+    s=next;
+    plan.push(move);
   }
-  const referenceResults=g.references.map(plan=>replay(plan,z));
-  const witnessed=result.found>0 || referenceResults.some(r=>r.win);
-  const label=!witnessed?'unresolved':result.checkpointStates<2?'review':'candidate';
-  reports.push({seed,scenario:z,retry,...result,referenceResults,label});
-  console.log('Seed',seed,label,'verified routes',result.found,'checkpoint states',
-    result.checkpointStates,'terminal states',result.terminalStates,'first orders',
-    result.firstOrders.length,'reference',referenceResults.map(x=>x.win?'win':x.illegal?'illegal':'loss').join('/'));
+  return {state:s,plan,win:!s.lost&&g.verdict(s).win};
 }
-// The same full order string is replayed with no repairs. Count illegal replays as failures.
-const portability=[];
-for (const r of reports) {
-  for (const ex of r.examples) {
-    const wins=reports.filter(b=>replay(ex.plan,b.scenario).win).map(b=>b.seed);
-    portability.push({from:r.seed,plan:ex.plan,wins});
+
+const plans=new Set(benchmarks.map(line=>line.join(' ')));
+// Challenge the replay cap with winning one-move scripts from development,
+// in addition to the regression probes and verified fixture routes.
+for(let seed=0;seed<48;seed++){
+  const result=bot(g.scenario(seed));
+  if(result.win)plans.add(result.plan.join(' '));
+}
+const deals=g.deals??shelf.boards;
+for(const {seed,level='standard'} of deals){
+  const z=g.scenario(seed);
+  let proof;
+  for(const width of [8,16,32,64,128,256]){
+    const {examples}=search(z,width,{level});
+    for(const {plan} of examples){
+      assert(replay(plan,z,undefined,g.initial(z),0,level).win);
+      plans.add(plan.join(' '));
+      proof=plan;
+    }
+    if(proof)break;
   }
+  assert(proof,'Missing proof on board '+seed);
 }
-const maxTransfer=Math.max(0,...portability.map(p=>p.wins.length));
-console.log('Best retained example transfers to',maxTransfer,'of',count,'boards including its own.');
-console.log('Counts are lower bounds. A missing win is inconclusive. Review candidates before release.');
-if(output) writeFileSync(output,JSON.stringify({game:g.game,version:g.rulesVersion,targets:g.targets,catalogSize:limit,params,checkpoint:g.checkpoint,
-  probes,reports,portability},null,2)+'\n');
+console.log('Verified deals',deals.length);
+const sample=unseen.slice(480,960);
+const winners=seeds=>seeds.filter(seed=>bot(g.scenario(seed)).win).length;
+const calibration=winners(unseen.slice(0,480)),evaluation=winners(sample);
+console.log('One-move wins per 480', {calibration,evaluation});
+let strongest=0;
+for(const line of plans){
+  const plan=line.split(' ');
+  const wins=sample.filter(seed=>replay(plan,g.scenario(seed)).win).length;
+  strongest=Math.max(strongest,wins);
+}
+console.log('Fixed replay',{plans:plans.size,strongest});
+const rates=strategies(sample,bot,[...plans].map(line=>line.split(' ')));
+console.log('Strategy checks',rates);
+assert(calibration>=144&&calibration<=240,'Calibration outside 30–50%');
+assert(evaluation>=144&&evaluation<=240,'One-move win rate outside 30–50%');
+assert(strongest<=120,'Fixed plan above 25%');
+for(const [label,wins] of Object.entries(rates))assert(wins<=288,label+' above 60%');

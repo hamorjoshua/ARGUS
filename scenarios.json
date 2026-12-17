@@ -1,16 +1,15 @@
 {
   "game": "ARGUS",
-  "rules": 3,
+  "rules": 4,
   "targets": {
     "lesson": 60,
-    "standard": 75,
+    "standard": 72,
     "distinction": 90
   },
   "boards": [
     {
       "seed": 2,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "1102",
           "2011",
@@ -25,13 +24,11 @@
           "0121",
           "0013"
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 3,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "1201",
           "2200",
@@ -46,13 +43,11 @@
           "0121",
           "1012"
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 6,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "0121",
           "0013",
@@ -67,13 +62,11 @@
           "0130",
           "2020"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 9,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "0013",
           "3100",
@@ -88,13 +81,11 @@
           "0121",
           "1012"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 10,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "2200",
           "1012",
@@ -109,13 +100,11 @@
           "1102",
           "2011"
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 12,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "3100",
           "1201",
@@ -130,13 +119,11 @@
           "2020",
           "2200"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 18,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "0121",
           "0013",
@@ -151,13 +138,11 @@
           "2020",
           "2200"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 20,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "1220",
           "1201",
@@ -172,13 +157,11 @@
           "3100",
           "0112"
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 22,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "2200",
           "1012",
@@ -193,13 +176,11 @@
           "2011",
           "1220"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 23,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "0112",
           "1102",
@@ -214,13 +195,11 @@
           "0121",
           "0013"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 24,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "3100",
           "1201",
@@ -235,13 +214,11 @@
           "2200",
           "1012"
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 25,
       "scenario": {
-        "policy": "cap",
         "rows": [
           "1012",
           "0130",
@@ -256,8 +233,7 @@
           "0112",
           "1102"
         ]
-      },
-      "distinctionVerified": true
+      }
     }
   ]
 }

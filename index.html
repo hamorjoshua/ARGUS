@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Winter Parliament · Guild Assembly</title>
+<title>The Winter Parliament · ARGUS</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172f35;--green:#165746;--paper:#f6f2e7;--line:#c9c6b8;--rust:#8d3a20}
@@ -15,12 +15,16 @@ h1,h2{font:normal 1.65rem/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}
 h2{font-size:1.3rem}
 p{margin:9px 0}
 small,label,.label{font-size:.82rem;font-weight:600}
-button,select,input{font:inherit;color:inherit;min-height:44px;padding:6px 10px;border:1px solid #868d80;background:#fffef8;border-radius:5px}
-button,select,summary{cursor:pointer}
+button,input{font:inherit;color:inherit;min-height:44px;padding:6px 10px;border:1px solid #868d80;background:#fffef8;border-radius:5px}
+button,summary{cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b65c23;outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b65c23;outline-offset:2px}
 input{width:5.2rem}
-select{display:block;width:100%;margin:5px 0}
+.maprow{grid-column:1/-1;font-size:.82rem;font-weight:650}
+#risk{color:var(--rust);font-weight:650}
+#move div{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+#move button{min-width:44px;flex:auto}
+[aria-pressed=true]{background:var(--green);color:white}
 #score{margin:15px 0 10px;font-variant-numeric:tabular-nums}
 #map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#cadbd8;padding:7px;border-radius:6px}
 .island{padding:7px 9px;background:#fffef8;border-radius:4px;border:1px solid #b4c9c6;font-size:.88rem}
@@ -57,24 +61,24 @@ details p{margin-top:0}
 <body>
 <main>
 <header>
-  <div><small>The Winter Parliament</small><h1>Guild Assembly</h1></div>
+  <div><small>ARGUS</small><h1>The Winter Parliament</h1></div>
   <form id="deal">
     <label for="seed">Seed</label>
     <input id="seed" type="number" min="0" max="1151" value="195" required>
     <button id="start" disabled>New game</button>
   </form>
 </header>
-<p id="status" role="alert">Loading the assembly…</p>
+<p id="status" role="alert">Checking this layout…</p>
 <section id="game" hidden>
   <div class="spread" id="score"><h2 id="period"></h2><b id="points"></b></div>
-  <p>You play U. Lead with 75+ points and win two seats in each row, including a guild hall. An unheld hall can change hands. A row without a hall when the last boat sails cannot be won.</p>
+  <p>You play U. Lead with 72+ points and win two seats in each row, including a guild hall. An unheld hall can change hands. A row without a hall when the last boat sails cannot be won.</p>
+  <p id="risk" role="alert"></p>
   <div id="map" aria-label="Island seats"></div>
-  <p class="label">Island · seat owner &nbsp; / &nbsp; Members in P, Q, R, S order</p>
+  <p class="label">Island · seat owner &nbsp; / &nbsp; Members in P, Q, R, S order · Ties give no hall</p>
   <div id="ledger"></div>
   <small>Guild · allegiance &nbsp; / &nbsp; Pledges from U, V, W</small>
   <div id="order">
-    <label for="move">Draft an order</label>
-    <select id="move"></select>
+    <div id="move" aria-label="Draft an order"></div>
     <div id="forecast" aria-live="polite"></div>
   </div>
   <p id="finish" role="status"></p>
@@ -88,11 +92,11 @@ details p{margin-top:0}
     <p>Each guild puts its hall on the island with the most members. A tie leaves it without a hall. Win that island’s seat to represent its row. Several guilds may share one hall site.</p>
     <p>A boat carries one member of every guild present at the origin, then shuts that strait forever. Wait or move a pledge to accept the automatic boat. Direct a boat to choose the route yourself. After period 17, only pledges can change hands.</p>
     <p>The most pledges wins a guild. A tied incumbent stays. Without an incumbent among the leaders, the guild is independent. Each island’s largest bloc wins its seat. A tie or independent win leaves a vacancy.</p>
-    <p>V replies in odd periods, W in even ones. After the last crossing each challenges the opposing slate with the most points. The preview includes the reply.</p>
+    <p>V replies in odd periods, W in even ones. Both value each row where they hold a hall. The preview includes the reply.</p>
     <p>Every fourth period, each seat scores one point plus one for holding it at the previous vote. A bid above three in the strongest guild then gives up a pledge to the weakest, capping that bid through the next vote.</p>
   </details>
 </section>
 </main>
-<script type="module" src="assembly.mjs"></script>
+<script type="module" src="parliament.mjs"></script>
 </body>
 </html>
