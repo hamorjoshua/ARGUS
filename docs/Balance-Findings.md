@@ -1,8 +1,10 @@
 # Five mobile strategy games · Balance findings
 
+> Original study, rules version 1. ARGUS and THEMIS have since changed. See [this game’s current measurements](../BALANCE.md) for the revised rules, solutions and recorded runs.
+
 **Keep the targets for now. Put scenario generation before interface work.** The most revealing result was how often an unchanged plan could win after the board changed. In DAEDALUS, a single edit to the documented solution worked on 99.1% of the proposed supply calendars. A change to demand timing gave the player a new problem to solve.
 
-These results use the mechanics on the five main branches and proposed scenario generators. The experiments preserve the existing victory thresholds. See [BALANCE.md](../BALANCE.md) for the commands and results for this game.
+These results use the first version of the five rulesets and their proposed scenario generators. The experiments preserve the existing victory thresholds. See [BALANCE.md](../BALANCE.md) for the commands and results for this game.
 
 ## 1. Can the player reuse yesterday’s answer?
 

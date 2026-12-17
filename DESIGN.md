@@ -71,7 +71,7 @@ At opening U holds A, V holds B and W holds C, D, G, H, J and K. E, F, I and L a
 | Order | Condition | Effect |
 |---|---|---|
 | Direct movement | An open connection and a nonempty origin | Select an orientation. This replaces the automatic movement for this period. |
-| Transfer influence | Two different groups and a positive allocation at the source | After the automatic movement, shift one U influence from the first group to the second. |
+| Transfer influence | Two distinct groups, a positive source and room under any cap at the destination | After the automatic movement, shift one U influence from the first group to the second. |
 | Wait | Always | Allow movement and the rival response to proceed. |
 
 **Movement.** Take one unit from every group represented at the origin and move those units together to the destination. A group with a single unit sends it. Close the connection permanently in both directions. A movement can empty its origin. Any later arrival must use a different open connection. All four counts are read from the same pre-move position.
@@ -96,7 +96,7 @@ V values continuity. Its utility is `4 × seats + 2 × retained + groups`. W val
 Each rival considers a follow-up transfer so that it can build toward overtaking an incumbent. Use this exact procedure.
 
 1. Enumerate wait first, then legal transfers in ascending source and destination order using P, Q, R, S.
-2. For each candidate, apply it on a copy and resolve allegiances and seats. Record immediate utility.
+2. For each candidate, apply it on a copy and resolve allegiances and seats. Record immediate utility. Apply this interest’s current cap to both choices. The forecast holds time fixed, even on a review turn.
 3. On that copy, enumerate the same interest's legal choices again, including wait. Take the greatest utility obtainable after that second choice. Keep population, review history and the other interests fixed during the calculation.
 4. Maximize immediate plus follow-up utility. Break ties by higher immediate utility, then the first candidate enumerated.
 5. Commit only the first choice. Discard the hypothetical follow-up. Recompute on the rival's next actual period.
@@ -109,10 +109,14 @@ For example, if U waits on the first period, V moves one influence from P to S. 
 2. Apply the player's influence transfer if selected. Resolve group allegiance and seat ownership.
 3. Apply the active rival's one response and recompute. Record movement, change of allegiance and changes of seat as separate causes.
 4. On periods 4, 8, 12, 16, 20 and 24, award one point per held seat and one further point for holding the same seat as at the previous review. A vacancy breaks continuity. Save these awards as the new review history.
-5. After each review except the last, resolve **redistribution** in U, V, W order. If an interest has more than three influence on its most supported group, move one from that group to its least supported group. Break both ties in P, Q, R, S order. Resolve allegiance after each transfer. The snapshot used for the retention bonus remains the one from step 4.
-6. End after the sixth review. Otherwise advance the period. A just-sealed district still participates in every vote.
+5. Once the vote is scored, release every expiring cap. At period 24 end here. Otherwise resolve **redistribution** in U, V, W order. For each interest with more than three influence in its strongest group, move one from that group to its weakest. Break ties in P, Q, R, S order. Recompute allegiance after each move and leave the scored snapshot intact.
+6. Record the reduced amount as that interest’s **cap** in the source group through the next vote. Advance the period. Isolated sites still vote.
 
-Redistribution keeps concentrated power expensive to maintain. Compare the actual seat map to the recorded awards immediately after a review. Both should be available to the player.
+### A four-period ceiling
+
+The cap belongs to one interest in one group. The interest may move influence out and back up to that amount. No source can take it above the ceiling. Other interests can challenge the same group, subject to their own caps. Everyone keeps seven influence. A move from five to four sets a ceiling of four. If four remain through the next vote, the next redistribution brings four down to three and sets a fresh ceiling of three.
+
+Keep the last awards and the live map visible separately. A change after the count can affect the next retention bonus only through a future vote.
 
 **Campaign.** Periods 1–8 have many possible routes. Periods 9–17 determine the last movements and which districts can still influence one another physically. Periods 18–24 are entirely political. All preceding demographic decisions remain visible.
 
@@ -130,20 +134,24 @@ An alternative is to direct F to G. G then contains `1,2,2,2`. With the opening 
 
 Take an isolated site with two P, one Q, three R and zero S. U holds P and V holds Q. U and W have three influence each in R, and W is its incumbent. W wins the seat. If U moves one influence from S into R, R changes sides. The site now backs U by five to one. Its population, edges and previous review remain unchanged. Repeat for all sites in a single allegiance update.
 
+### The cost of concentrating
+
+On seed 0 play `QR QR SR ..`. The fourth-period count awards U four points. Redistribution takes U from `3,0,4,0` to `3,1,3,0`. R stays loyal on a tie. Both `QR` and `PR` are illegal throughout periods 5–8 while R is at three. If U waits, V ties at three in period 5 and takes R with a fourth pledge in period 7. U holds just A and E at the period 8 count. U may raise R again from period 9.
+
 ### Whole-run check
 
-Transfer Q to R on periods 1 and 2, S to R on period 3, then Q to R on periods 5, 9, 13, 17 and 21. On period 6 direct C to B. Wait otherwise. Check cumulative scores after each review against the following table.
+Read two site letters as a crossing, two group letters as a transfer and `..` as wait. Score after each vote, before applying new caps.
 
-| Period | U | V | W |
-|---|---:|---:|---:|
-| 4 | 4 | 4 | 0 |
-| 8 | 14 | 6 | 4 |
-| 12 | 27 | 8 | 5 |
-| 16 | 42 | 9 | 8 |
-| 20 | 56 | 15 | 8 |
-| 24 | 71 | 17 | 11 |
+| Periods | Orders | U | V | W |
+|---|---|---:|---:|---:|
+| 1–4 | EI QS QS HL | 8 | 0 | 2 |
+| 5–8 | PS GF RS EA | 25 | 2 | 2 |
+| 9–12 | SQ QS SP DC | 41 | 2 | 5 |
+| 13–16 | QP PS DH PS | 57 | 2 | 12 |
+| 17–20 | QP .. .. SP | 73 | 4 | 12 |
+| 21–24 | QS PQ PQ .. | 91 | 4 | 13 |
 
-U finishes with A, C, E, F, I, J, K and L. Replace only the directed movement with wait and the scores become 69, 12 and 9. The difference survives long after both boards close. Waiting for the entire run yields 19, 21 and 51.
+U finishes with A, B, D, E, F, G, H, I, J and L. A second line, `KG EI IJ PQ HL QP` followed by 18 waits, wins 64–11–21 with A, B, E, F, I and L. This quiet finish warrants a separate test for late decisions. Waiting throughout yields 19–21–47.
 
 ## 7. Portrait interaction
 
@@ -151,14 +159,14 @@ Keep the 4 × 3 board visible with a thin path for each open connection. A seale
 
 The bottom panel has four group controls. Tap source then destination to transfer influence. Show incumbent, margin to flip and affected sites before committing. To direct movement, tap a site then a highlighted neighbor. Always offer a list of destinations as an alternative. A two-step preview separates immediate changes from the rival's reply.
 
-At a review, allow switching between population, current seats and previous awards without moving the board. Explain the first seat that would be lost by leaving a concentrated investment exposed to redistribution. Once every connection closes, collapse the movement controls and keep the same geography.
+At a review, allow switching between population, current seats and previous awards without moving the board. Preview the reduced ceiling and its last vote before a concentration order. Keep the capped destination inspectable. Show the owner, remaining room and earliest period for restoring the old level. Once every connection closes, collapse the movement controls and keep the same geography.
 
 ## 8. Implementation and evaluation
 
-Save the period, 12 population vectors, open edge IDs, three influence vectors, group incumbents, previous awarded seats, scores and review history. Store each edge once with its lower ID first. Derive current seats and isolation. The incumbent vector is essential because tied influence counts alone cannot reconstruct allegiance.
+Save the period, 12 population vectors, open edge IDs, three influence vectors, each active cap (interest, group, limit and final vote period), group incumbents, previous awarded seats, scores and review history. Store each edge once with its lower ID first. Derive current seats and isolation. The incumbent vector is essential because tied influence counts alone cannot reconstruct allegiance.
 
 1. Build population movement and political resolution independently. Check all four global population totals after every action, seven influence per interest and exactly one fewer open edge in each of the first 17 periods.
-2. Add rival evaluation and reviews. Test an independent bloc, a tie excluding the incumbent, an empty component, a transfer that surrenders one group to win another, and redistribution reversing a just-scored majority. Match all three replay outcomes.
+2. Add rival evaluation and reviews. Test an independent bloc, a tie excluding the incumbent, an empty component, a transfer that surrenders one group to win another, and redistribution reversing a just-scored majority. Match all three replay outcomes. Reject a replacement pledge from every source at the ceiling, allow replacement up to the ceiling, and test consecutive caps, expiry after scoring and both rival projections.
 3. Build the two map views, interaction previews and offline history. Reopen a save immediately after redistribution and reproduce the next reply.
 4. Compare influence-only play, directed movement, dispersed investment and deliberate concentration. Record seats changed per transfer, changes after isolation, vacant seats and turns on which waiting is the best choice.
 

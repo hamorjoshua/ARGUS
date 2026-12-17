@@ -11,6 +11,7 @@
     "balance": "node tools/balance/balance.mjs",
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
+    "freeze": "node tools/balance/freeze.mjs",
     "predict": "node tools/balance/predict.mjs",
     "cards": "node tools/balance/predict.mjs --cards"
   }

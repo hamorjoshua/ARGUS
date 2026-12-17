@@ -26,8 +26,7 @@ function evaluate(rows) {
     sameImmediateResult:rows.filter(e=>JSON.stringify(e.predicted)===JSON.stringify(e.actual)).length,
     sameScalar:rows.filter(e=>count(e,e.predicted)===count(e,e.actual)).length,
     differentWithSameImmediateResult:rows.filter(e=>e.guess!==e.action &&
-      JSON.stringify(e.predicted)===JSON.stringify(e.actual)).length,
-    ...(islands?{}:{decisiveRule:[1,2,3,4,5,6,7].map(k=>rows.filter(e=>e.decisive===k).length)})};
+      JSON.stringify(e.predicted)===JSON.stringify(e.actual)).length};
 }
 function question(e,i) {
   const s=e.before;
@@ -39,6 +38,8 @@ function question(e,i) {
       'ABCDEFGHIJKL'[j]+' · '+s.n[j].join(' ')+' · '+letters[s.past[j]]).join(' | ')+' |');
     lines.push('','Influence in P, Q, R, S order','');
     for(const [j,b] of s.bids.entries()) lines.push('- '+letters[j]+' · '+b.join(' '));
+    const bans=s.freeze.map((f,j)=>f?letters[j]+' may hold at most '+f.limit+' in '+f.origin+' through vote '+f.through:null).filter(Boolean);
+    lines.push('',bans.length?bans.join('. ')+'.':'No pledge caps in force.');
     lines.push('','Guild incumbents in the same order are **'+s.a.map(x=>letters[x]).join(' ')+'**.');
   } else {
     lines.push('Pressure in A–F order is **'+s.p.join(' · ')+'**. Reserve is '+s.reserve+'.',
@@ -47,7 +48,7 @@ function question(e,i) {
   }
   lines.push('','Legal replies in neutral order','',e.legal.slice().sort().join(' · '),
     '','Record a reply, the resulting '+(islands?'seat count':'home pressure sum')+
-    ' for '+e.actor+', and confidence from 1 to 5.','');
+    ' for '+e.actor+', its best possible follow-up on this snapshot, and confidence from 1 to 5.','');
   return lines.join('\n');
 }
 const sample=Array.from({length:16},(_,i)=>decisions(i+5)).flat();
@@ -58,14 +59,14 @@ if (process.argv.includes('--cards')) {
     return options[(j*7+2)%options.length];
   });
   const intro=islands?
-    'Predict the rival’s first transfer or wait, then its seat count immediately after that reply, before any review. A dash denotes a vacancy or independent group. The current crossing has already happened.':
+    'Predict the rival’s first transfer or wait, then its seat count immediately after that reply, before any review. A dash denotes a vacancy or independent group. Any crossing has already happened. Caps apply to both hypothetical transfers during the rival’s evaluation.':
     'Predict the new order and the actor’s total home pressure after its entire sitting. V serves A and B. W serves E and F. The snapshot is immediately before inherited powers run.';
   writeFileSync('FORECAST.md','# '+g.game+' · Blind forecast\n\n'+intro+
     ' Refer to the rules if needed. Finish all cases before looking at the answers.\n\n'+
     cards.map(question).join('\n'));
   const key=cards.map((e,i)=>[i+1,e.seed,e.t,e.actor,e.action,count(e,e.actual),
-    e.decisive??e.now,e.total??''].join(','));
-  writeFileSync('KEY.csv','case,seed,period,actor,reply,result,'+(islands?'utility_now,utility_sum':'decisive_criterion,unused')+'\n'+key.join('\n')+'\n');
+    e.now,e.total,e.followUp].join(','));
+  writeFileSync('KEY.csv','case,seed,period,actor,reply,result,'+(islands?'utility_now,utility_sum,possible_follow_up':'decisive_criterion,unused')+'\n'+key.join('\n')+'\n');
 } else {
   const out={game:g.game,policy:islands?'Immediate utility only':'Home criteria then scope and verb',
     sample:'Seeds 5 to 20. One uniform legal player rollout per seed.',

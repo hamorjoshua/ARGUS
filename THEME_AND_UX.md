@@ -2,7 +2,7 @@
 
 Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Winter Parliament** is the recommended direction for a first prototype. The setting and title remain open.
 
-[Full five-game study](docs/Five-Games-Theme-and-Interface-Studies.pdf) · ARGUS occupies pages 8–12.
+[Original five-game study · earlier terminology and rules](docs/Five-Games-Theme-and-Interface-Studies.pdf) · ARGUS occupies pages 8–12.
 
 ## 1. The Winter Parliament
 
@@ -12,7 +12,11 @@ Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Winte
 
 Twelve islands are choosing a winter parliament. Four guilds send delegates. As each strait closes, its last packet carries one delegate from every guild present at the departing island. To book a crossing is to move your opponents too.
 
+Overcrowded harbours force the last crossings before the ice. The packet sails across the open strait with the greatest difference in crowds, toward the emptier shore.
+
 The guilds endorse slates over the telegraph. A bargain with the pilots can change the vote in four halls long after their boats have been hauled ashore. Six divisions reward winning seats and keeping them. The winter government needs support in all three island chains.
+
+After a division, each guild with four or more pledges from a slate releases one of them. It will accept at most the reduced total from that slate through the next vote. The freed pledge can be offered elsewhere. A different guild’s pledge cannot buy the old majority straight back.
 
 The freeze gives the campaign a visible end to travel. The telegraph leaves a second game alive on the same chart. A tied endorsement stays with its incumbent, giving the last deal a long memory.
 
@@ -70,6 +74,12 @@ Give the incumbent’s seal a visible impression on the guild register. At equal
 
 Let the first three periods run. The third boat travels from Alder to Eider. Civic then shifts one influence from the weavers to the pilots. It keeps the weavers on a tie and takes the pilots. Drift, Grey, Haven and Jetty switch to Civic. Cairn ends in a tie. No passenger on that boat visited any of those five islands.
 
+### A council refuses the fourth pledge
+
+Show the council’s receipt with the vote. “R released one Union pledge. Union may hold up to three here through the period 8 vote.” Put `3 / 3` on Union’s line alone. Leave the other slates’ offers visible. At two, allow Union to raise its offer to three again. Keep the explanation available by tapping the limit.
+
+In the worked opening, mark the loss of R to Civic in period 7 if Union waits. Show the date that Union can make a fourth offer again. Ask the player which other guild could defend the exposed seats in the meantime.
+
 ### After the freeze
 
 Once all 17 straits have closed, give the lower half of the screen to the endorsement register. Keep the islands at their familiar scale. A small imprint beneath the current seat shows the last recorded vote. The live map can already disagree with the review that just awarded points.
@@ -81,6 +91,10 @@ After period 1, Civic has tied the League for the pilots. Show its reason for sp
 ## First playtest
 
 > Give someone the third-period result. Can they identify a hall that changed hands without a passenger arriving, and say why the weavers stayed loyal?
+
+### At the first division
+
+Give the player the position after `QR QR SR ..`. Ask whether offering from P would work, who else can bid for R and which vote the limit still covers. Record the prediction before showing the reply.
 
 ### Before the first order
 

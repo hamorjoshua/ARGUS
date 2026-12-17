@@ -47,5 +47,5 @@ for (const r of reports) {
 const maxTransfer=Math.max(0,...portability.map(p=>p.wins.length));
 console.log('Best retained example transfers to',maxTransfer,'of',count,'boards including its own.');
 console.log('Counts are lower bounds. A missing win is inconclusive. Review candidates before release.');
-if(output) writeFileSync(output,JSON.stringify({game:g.game,version:1,params,checkpoint:g.checkpoint,
+if(output) writeFileSync(output,JSON.stringify({game:g.game,version:g.rulesVersion,params,checkpoint:g.checkpoint,
   probes,reports,portability},null,2)+'\n');

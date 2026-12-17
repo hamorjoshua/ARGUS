@@ -36,8 +36,8 @@ test('search discovers a winning route on a generated board and reproduces it',(
 });
 
 test('rivals, reviews, conservation and closure',()=>{
-  assert.deepEqual(play(Array(24).fill('..')).score,[19,21,51]);
-  assert.deepEqual(play(g.references[1]).score,[69,12,9]);
+  assert.deepEqual(play(Array(24).fill('..')).score,[19,21,47]);
+  assert.deepEqual(play(g.references[1]).score,[64,11,21]);
   let s=g.initial(z);
   for(const [i,m] of g.references[0].entries()) {
     s=g.step(s,m,i+1,z);
@@ -45,7 +45,7 @@ test('rivals, reviews, conservation and closure',()=>{
     assert.deepEqual(s.bids.map(b=>b.reduce((p,q)=>p+q)),[7,7,7]);
     assert.deepEqual([0,1,2,3].map(k=>s.n.reduce((v,row)=>v+row[k],0)),[13,11,13,12]);
   }
-  assert.deepEqual(s.score,[71,17,11]);
+  assert.deepEqual(s.score,[91,4,13]);
 });
 test('a quiet first reply prepares the next majority',()=>{
   const events=[];
@@ -54,4 +54,82 @@ test('a quiet first reply prepares the next majority',()=>{
   assert.deepEqual(events[0].actual,events[0].predicted);
   const before=play(['..','..']),after=play(['..','..','..']);
   assert.equal(g.seats(before).filter((x,i)=>x!==g.seats(after)[i]).length,5);
+});
+
+const opening=['QR','QR','SR','..'];
+test('review preserves awards and closes every route back through the fourth reply',()=>{
+  let s=play(opening);
+  assert.deepEqual(s.bids[0],[3,1,3,0]);
+  assert.deepEqual(s.freeze[0],{origin:'R',limit:3,through:8});
+  assert.deepEqual(s.score,[4,4,0]);
+  const saved=structuredClone(s);
+  assert.throws(()=>g.step(s,'QR',5,z),RangeError);
+  assert.throws(()=>g.step(s,'PR',5,z),RangeError);
+  assert.deepEqual(saved,s);
+  assert(g.transfers(s.bids[1],s.freeze[1]).includes('QR'));
+  for (let t=5;t<=8;t++) {
+    assert(!g.orders(s).some(m=>m.endsWith('R')));
+    s=g.step(s,'..',t,z);
+  }
+  // The rival can actually exploit the gap before U is allowed to repair it.
+  assert.equal(play([...opening,'..']).bids[1][2],3);
+  assert.equal(play([...opening,'..']).a[2],0);
+  assert.equal(play([...opening,'..','..','..']).a[2],1);
+  assert.deepEqual(s.score,[8,9,3]);
+  assert.equal(s.freeze[0],null);
+  assert(g.orders(s).includes('QR'));
+  assert.deepEqual(saved,play(opening));
+});
+test('withdrawn pledges can be replaced only up to the reduced ceiling',()=>{
+  const s=play([...opening,'RP']);
+  assert(g.orders(s).includes('QR'));
+  const back=g.step(s,'QR',6,z);
+  assert.equal(back.bids[0][2],3);
+  assert(!g.orders(back).includes('PR'));
+  assert.notEqual(g.key(back),g.key({...back,freeze:[null,null,null]}));
+});
+test('marked pledge follows a detour in unit mode and cannot return to its origin',()=>{
+  const unit=g.scenario(0,'unit');
+  const s=play(opening,unit);
+  assert(!g.orders(s).includes('QR'));
+  assert(g.orders(s).includes('PR'));
+  const mark=g.step(s,'QS',5,unit);
+  assert.equal(mark.freeze[0].at,'S');
+  assert(!g.orders(mark).includes('SR'));
+  const route=opening.concat(...Array(5).fill(['PR','..','QP','..']));
+  route[5]='CB';
+  assert.deepEqual(replay(route,unit).score,[72,20,9]);
+  assert.equal(replay(route,z).illegal,5);
+});
+test('rivals respect restrictions on both evaluated moves and awards stay immutable',()=>{
+  const plan=g.references[0];
+  let s=g.initial(z), active=0;
+  for (const [i,m] of plan.entries()) {
+    const before=structuredClone(s);
+    s=g.step(s,m,i+1,z,e=>{
+      const p=e.actor==='V'?1:2, mark=e.before.freeze[p];
+      if (!mark) return;
+      active++;
+      const b=e.before.bids[p].slice();
+      for (const order of [e.action,e.followUp]) {
+        assert(g.transfers(b,mark).includes(order));
+        if (order!=='..') {
+          b['PQRS'.indexOf(order[0])]--;
+          b['PQRS'.indexOf(order[1])]++;
+        }
+        assert(b['PQRS'.indexOf(mark.origin)]<=mark.limit);
+      }
+    });
+    if ((i+1)%4) assert.deepEqual(s.past,before.past);
+  }
+  assert(active>0);
+  assert.deepEqual(s.freeze,[null,null,null]);
+});
+test('crowding uses the greatest open difference rather than the absolute largest port',()=>{
+  const s=g.initial(z);
+  s.n=s.n.map((_,i)=>[[8,7,1,3,7,6,4,5,3,1,2,2][i],0,0,0]);
+  const after=g.step(s,'..',1,z);
+  assert(!after.edges.includes('BC'));
+  assert(after.edges.includes('AB'));
+  assert.deepEqual([after.n[1][0],after.n[2][0]],[6,2]);
 });

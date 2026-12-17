@@ -1,6 +1,6 @@
 # ARGUS · Scenario generation and balance
 
-[Current mechanics](DESIGN.md) · [Five-game findings](docs/Balance-Findings.md) · [Recorded results](docs/balance/)
+[Current mechanics](DESIGN.md) · [Original five-game findings · v1](docs/Balance-Findings.md) · [Recorded results](docs/balance/)
 
 ## What changes between runs
 
@@ -23,6 +23,7 @@ npm test
 npm run balance -- --start=0 --count=5 --width=48 --json=sample.json
 npm run transfer
 npm run stress
+npm run freeze
 ```
 
 Run `npm run predict` for the one-move comparison. `npm run cards` refreshes the blinded cards and separate answer key.
@@ -31,17 +32,23 @@ The default balance run uses a bounded forward search. It keeps high-ranked stat
 
 | Seed | Wins found | Positions at turn 4 on winning routes | Final states | First orders |
 |---|---:|---:|---:|---:|
-| 0 | 130 | 4 | 66 | 4 |
-| 1 | 203 | 5 | 109 | 5 |
-| 2 | 96 | 3 | 62 | 3 |
-| 3 | 166 | 4 | 131 | 4 |
-| 4 | 289 | 2 | 104 | 2 |
+| 0 | 171 | 3 | 69 | 3 |
+| 1 | 84 | 3 | 66 | 3 |
+| 2 | 78 | 3 | 66 | 3 |
+| 3 | 166 | 3 | 95 | 3 |
+| 4 | 100 | 4 | 43 | 4 |
 
-`npm run transfer` tests the reference scripts and selected examples across the entire catalog. `npm run stress` searches for a single reusable script. That script won 57/144 (39.6%) on layouts outside its first 48 training seeds. Failed and illegal scripts stay in the denominator. These statistics describe this generator and this search.
+### What the cap changes
+
+Use `npm run freeze` to compare the [two rules on the same layout](docs/balance/ARGUS-freeze.json). Both block the original period 5 reversal. Restricting just the released pledge allows a detour. Move a spare from P to R, then send the released pledge from Q to P. Repeating those two moves while keeping the period 6 boat wins 72–20–9. The **same-slate cap** blocks the first replacement from P. It applies through the period 8 count and to both steps of a rival projection. Only the cap is a playable rule. The unit variant remains in the test harness.
+
+The first reference has 24 winning single edits in 474 attempts, including 276 edits that make a later order illegal. The second has 258 winners in 570 attempts. Its 18 final waits are a useful counterexample to the idea that every winning route demands continuous bargaining.
+
+`npm run transfer` replays selected solutions unchanged. `npm run stress` improves one plan on the first 48 layouts and tests it on 144 unseen layouts. The retained plan wins 13/144 (9.0%), including 73 illegal runs in the denominator. This search can miss better reusable plans. Keep the six-action opening under review for long stretches of automatic play.
 
 ## Blind forecasts
 
-Give the player the [forecast cards](FORECAST.md) and record predictions before revealing any action. Keep the [answer key](KEY.csv) separate. Use different cases for post-reply explanations.
+Give the player the [forecast cards](FORECAST.md) and record predictions before revealing any action. Keep the [answer key](KEY.csv) separate. Use different cases for post-reply explanations. A one-move model gets 254 of 384 actions right. In 125 of the disagreements it still matches the immediate seats and allegiances. Ask what the second transfer threatens and which pledge cap could prevent it. Score the next threat separately from the map.
 
 ## Replay notation
 
@@ -49,4 +56,4 @@ Two site letters direct a boat. Two guild letters move an influence. Two dots wa
 
 ## Scope
 
-The model reproduces the rules required to test wins. It omits presentation, persistence and historical detail that cannot influence play. It validates player input through the replay path. Use `orders` before calling the lower-level `step` directly. Keep the provisional rule examples in developer tests.
+The model reproduces the rules required to test wins. It omits presentation, persistence and historical detail that cannot influence play. It validates player input through the replay path. Call `orders` to show legal actions. The step function rejects illegal transfers before changing a position. Keep the provisional rule examples in developer tests.
