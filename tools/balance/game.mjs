@@ -35,8 +35,37 @@ export function scenario(seed,policy=defaultPolicy) {
 export function winter(seed,booking=true,double=false) {
   return {...scenario(seed),booking,double};
 }
+export const assemblyVersion='assembly-1';
+export function assembly(seed) {
+  if(!Number.isSafeInteger(seed) || seed<0 || seed>=catalogSize)throw new RangeError('Invalid seed');
+  return {...scenario(seed),assembly:assemblyVersion,contest:true};
+}
+// A tied guild has no single hall. Several guilds can share the same site.
+export function guildHalls(s) {
+  const halls=[];
+  for(let guild=0;guild<4;guild++){
+    let high=0, hall=null;
+    for(let site=0;site<s.n.length;site++){
+      const members=s.n[site][guild];
+      if(members>high){
+        high=members;
+        hall=site;
+      } else if(members===high)hall=null;
+    }
+    halls.push(hall);
+  }
+  return halls;
+}
+export function hallRows(halls,owners) {
+  const rows=[false,false,false];
+  for(const site of halls){
+    if(site!==null && (!owners || owners[site]===0))rows[Math.floor(site/4)]=true;
+  }
+  return rows;
+}
 export function initial(z) {
-  return {...(z.booking?{booking:true}:{}),freeze:[null,null,null],n:z.rows.map(x=>[...x].map(Number)),edges:allEdges.slice(),
+  return {...(z.assembly?{assembly:z.assembly}:{}),...(z.booking?{booking:true}:{}),
+    freeze:[null,null,null],n:z.rows.map(x=>[...x].map(Number)),edges:allEdges.slice(),
     bids:[[3,2,1,1],[1,3,2,1],[1,1,3,2]],a:[0,1,2,2],past:Array(12).fill(3),score:[0,0,0]};
 }
 // Each slate has at most one restriction. In the unit comparison, unmarked pledges move first.
@@ -225,13 +254,27 @@ export function verdict(s,level='standard') {
   if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
   const target=targets[level];
   const rows=counts(s.past);
-  return {win:s.score[0]>=target && s.score[0]>Math.max(...s.score.slice(1)) && Math.min(...rows)>=2,
-    score:s.score,rows};
+  const win=s.score[0]>=target && s.score[0]>Math.max(...s.score.slice(1)) && Math.min(...rows)>=2;
+  if(s.assembly){
+    const mandates=hallRows(guildHalls(s),s.past);
+    return {win:win && mandates.every(Boolean),score:s.score,rows,mandates};
+  }
+  return {win,score:s.score,rows};
 }
 export function rank(s,t) {
   const current=seats(s), rows=counts(current);
   const continuity=current.filter((v,i)=>!v && !s.past[i]).length;
-  return s.score[0]-.3*Math.max(...s.score.slice(1)) + 2*rows.reduce((a,b)=>a+b,0)+continuity+
+  let bonus=0;
+  if(s.assembly){
+    const halls=guildHalls(s);
+    const available=hallRows(halls).filter(Boolean).length;
+    const controlled=hallRows(halls,current).filter(Boolean).length;
+    // Prioritize access before the last boats depart, then ownership at the final votes.
+    const accessWeight=t>=14?10:t*.35;
+    const controlWeight=t>=20?10:1.5;
+    bonus=accessWeight*available+controlWeight*controlled;
+  }
+  return bonus+s.score[0]-.3*Math.max(...s.score.slice(1)) + 2*rows.reduce((a,b)=>a+b,0)+continuity+
     (t>19?9:1.4)*Math.min(...rows)+s.a.filter(x=>!x).length;
 }
 export const key = s=>JSON.stringify(s);

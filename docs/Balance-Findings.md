@@ -1,5 +1,29 @@
 # ARGUS · How long must a slate keep playing?
 
+## Guild Assembly
+
+**At least 1,034 of 1,152 layouts require a directed crossing.** Automatic boats depend only on population and open straits. Any sequence of waits and transfers produces exactly the same geography as 17 waits. On 1,034 layouts that geography leaves at least one row without any guild’s unique largest settlement. Even perfect control of every seat cannot supply the missing hall. The remaining 118 layouts include 12 verified wins using only pledges and waits. The restriction remains unresolved on the other 106.
+
+Every layout has a [winning Standard route](balance/ARGUS-assembly.json) with all orders available. A separate bounded search supplied the candidate orders. Run `npm run assembly` to replay them with the game engine, recompute the geographic bound and repeat the late-game comparisons. The check uses the recorded witnesses. A different search may find other routes.
+
+### The last crossing on seed 195
+
+Open [the playtest](../assembly.html) or run the following command to reach period 17.
+
+```sh
+npm run winter -- assembly 195 HL QS QS DC RS CB PS HD SQ JK QP FB IE QS CG PS
+```
+
+Direct I to J and S keeps its hall at J with three members. Every other legal order sends the boat the other way, leaving F, J and L tied on two. The bottom row loses its only hall permanently. Finish with `PR SQ RP QS QP SP PQ` after either `IJ` or `..`. Both routes score 102–3–8 and award every seat identically. Only `IJ` wins.
+
+### Can the player still coast?
+
+All 167 recorded quiet wins from rules 3 fail the hall requirement with the original rival response. To test late pressure on the new boards, play the first 16 orders from each Assembly witness. Try **every** legal period 17 order and then wait through period 24. With ordinary replies, 17 layouts have a quiet win from that prefix. With the late challenge, five do. All five also have an ordinary quiet win.
+
+These are matched last-week tests. The prefixes came from winners against the challenge. Searching other openings could reveal more quiet wins.
+
+## Rules 3 baseline
+
 **A higher target removes the familiar six-order win. Other quiet wins survive.** The lesson still ends 64–11–21. At Standard, the same board can finish 81–9–9 with no intervention after period 14. The cap remains in force throughout the following vote. The former detour still fails on period 5.
 
 ## The endgame test

@@ -25,6 +25,7 @@
     "depth": "node tools/balance/depth.mjs",
     "automatic": "node tools/balance/automatic.mjs",
     "winter": "node tools/balance/winter.mjs",
+    "assembly": "node tools/balance/assembly-audit.mjs",
     "reading": "node tools/balance/reading.mjs"
   }
 }
