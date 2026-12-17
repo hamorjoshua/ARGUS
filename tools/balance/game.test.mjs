@@ -173,3 +173,48 @@ test('no published scenario has a known winning quiet ending',async()=>{
     assert(x.score.win);
   }
 });
+
+test('a booking moves only the named guild and public crossings stay mixed',()=>{
+  const z=g.winter(0,true,false),s=g.initial(z);
+  assert(!g.legal(s,'FG'));
+  assert(!g.legal(s,'FGS'));
+  assert(g.legal(s,'FGQ'));
+  const next=g.step(s,'FGQ',1,z);
+  assert.deepEqual(next.n[5],[1,1,2,0]);
+  assert.deepEqual(next.n[6],[0,2,1,2]);
+  assert(!g.legal(next,'GFQ'));
+  assert.deepEqual(g.step(s,'..',1,z).n,g.step(g.initial(g.scenario(0)),'..',1,g.scenario(0)).n);
+});
+test('two moves start after the last strait and preserve pledges',()=>{
+  const z=g.winter(0,true,true);
+  let s=g.initial(z);
+  for(let t=1;t<=24;t++){
+    let seen;
+    s=g.step(s,'..',t,z,e=>{seen=e;});
+    assert.equal(seen.twice,t>=18);
+    assert(s.bids.every(b=>b.every(n=>n>=0)&&b.reduce((a,b)=>a+b)===7));
+    for(const [i,mark] of s.freeze.entries())if(mark)assert(s.bids[i]['PQRS'.indexOf(mark.origin)]<=mark.limit);
+  }
+});
+
+test('automatic-only wins and quiet prefixes are actual full Standard victories',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {rows,summary}=JSON.parse(readFileSync(new URL('../../docs/balance/ARGUS-automatic.json',import.meta.url)));
+  assert.equal(rows.length,g.catalogSize);
+  assert.equal(rows.filter(x=>x.automatic).length,summary.automatic);
+  assert.equal(rows.filter(x=>x.coast).length,summary.coast);
+  for(const [i,row] of rows.entries()){
+    assert.equal(i,row.seed);
+    if(row.automatic){
+      const plan=row.automatic.split(' ');
+      assert(!plan.some(m=>/^[A-L]/.test(m)));
+      assert(replay(plan,g.scenario(i)).win);
+    }
+    if(row.coast){
+      const {plan,cutoff}=row.coast;
+      assert(cutoff<=17);
+      assert(plan.split(' ').slice(cutoff).every(m=>m==='..'));
+      assert(replay(plan.split(' '),g.scenario(i)).win);
+    }
+  }
+});

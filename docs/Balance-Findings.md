@@ -29,3 +29,25 @@ A narrow pooled search understated the options. Whether a person recognizes more
 A rival using only immediate utility matched 242 of 384 replies on the current layouts. In 137 of 142 mistakes, the immediate affiliations and seats were identical. On [the blind cards](../FORECAST.md) score transfer, seats and possible follow-up separately. Give half the cases the [threat aid](../AID.md). Reverse the assignment for the next player. The possible follow-up holds the map and other bids still. It can change after intervention.
 
 [Quiet wins](balance/ARGUS-quiet.json) · [Opening proofs](balance/ARGUS-openings.json) · [Cap and individual freeze](balance/ARGUS-freeze.json) · [Reply comparison](balance/ARGUS-predictions.json) · [How to reproduce](../BALANCE.md)
+
+## Is it necessary to steer the map?
+
+Already **1,028 of 1,152 layouts** have a verified Standard win using only pledge transfers and waits. [The extra search](balance/ARGUS-automatic.json) reuses known examples and searches the rest at width 48 without directed crossings. The remaining 124 are unresolved under this restriction. Every board has [an unrestricted win](balance/ARGUS-certified.json). Combined evidence also supplies 167 wins with a quiet finish after period 17 or earlier. These are minimum counts. The 12 curated lessons are never used as a denominator.
+
+## Can single-guild bookings or extra rival moves fix it?
+
+The [paired study](balance/ARGUS-straits.json) checks every layout at width 12. In each row the three late-game treatments start from the same retained paths through period 17. At each of periods 6, 10, 14 and 17 the player tries waiting to the end. All reported quiet routes replay. Numbers count boards with a quiet win, including any that also have an active win.
+
+| Crossing rule | One move | Two moves | Challenge the leader |
+|---|---:|---:|---:|
+| Mixed booking | 119 | 141 | 84 |
+| One specified guild | 200 | 228 | 165 |
+| Automatic only | 10 | 17 | 3 |
+
+Single-guild booking fixes the literal problem. On seed zero, FGQ sends one Q from F to G, leaving the P and R members behind. The public crossing still takes one of every guild present. The pledge cap survives every treatment.
+
+With that booking, the double reply preserved 195 of 200 known coastable boards in the paired search, missed five and exposed 33 others. Challenging the highest-scoring opposing slate preserved 164 and exposed one. With mixed boats the challenge gave the smallest number of quiet wins among directed modes. It also reduced all found wins from 391 to 340. Some apparent improvement may be search difficulty.
+
+The [width-48 comparison](balance/ARGUS-depth.json) found wins on 15 of the first 16 boards with automatic boats, 15 mixed, 14 booked, 10 booked with double moves and 11 booked with challenges. A narrower search can miss most wins. Compare arms at matching effort. Keep both proposals experimental. A player able to pick a guild still needs an electoral reason to care where it lands.
+
+Try [two past decisions and a third forecast](../READING.md). The clues show the pledge ledger and what the next unanswered move threatens. V either builds its own seats or cares about its margin over the strongest opponent. Record the actual move predicted and which guild the player would defend.

@@ -2,6 +2,7 @@
 import {writeFileSync} from 'node:fs';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
+import {certify} from './deal.mjs';
 const size=12;
 const quiet=g.game==='ARGUS'?await import('./quiet.mjs'):null;
 const checks=[];
@@ -42,6 +43,7 @@ for(let seed=0;seed<48 && boards.length<size;seed++){
     }
   }
   if(choices.length<2){skipped.push(seed);continue;}
+  for(const x of choices)certify(seed,x.plan);
   boards.push({seed,scenario:z,distinctionVerified:choices.some(x=>x.distinction)});
   proofs.push({seed,routes:choices.map(({plan,score})=>({plan:plan.join(' '),score}))});
 }

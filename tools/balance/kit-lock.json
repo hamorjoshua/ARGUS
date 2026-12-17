@@ -22,11 +22,19 @@
     },
     "catalog.mjs": {
       "source": "MIDAS",
-      "sha256": "252e9021fdfc72505f8fb2ff7d66e430e2be0f799eac8095e4f817f96f3f0404"
+      "sha256": "41ff04ce0818184f251b1de8ebb6a953765712af120623878729a8f5b44441f6"
+    },
+    "deal.mjs": {
+      "source": "MIDAS",
+      "sha256": "11e1b4e16dfe6671727fa61a87ec2ca6043077ff981cc0c9ce34b1828c93e1a9"
+    },
+    "audit.mjs": {
+      "source": "MIDAS",
+      "sha256": "5d3114a3b28add370d0f330f08b0bee6e5cc4e3940c3aef30d30ff321c32e8f3"
     },
     "report.mjs": {
       "source": "MIDAS",
-      "sha256": "f7fbbd3e15ebbb46b042b4378874046a669275a097d383c625f3579a4d6e0440"
+      "sha256": "d9e0ad5510add230d079a4f3be584f02a8616390bd14dcf7a06257c08c0c2f72"
     },
     "validation.mjs": {
       "source": "MIDAS",
@@ -34,7 +42,15 @@
     },
     "suite.test.mjs": {
       "source": "MIDAS",
-      "sha256": "ffff98a2a9d7d7b4d29b0a1ad8f4ca7f827c67e02df33d1b482d33d43b1ce077"
+      "sha256": "edd4572642e06b9f56dab33865a6cf3780576da4c18d4c64562a73bc2fd385a3"
+    },
+    "reading.mjs": {
+      "source": "MIDAS",
+      "sha256": "538283247c3646859bcad1782f2319f3b207bcdea85d6b3faadc6b737a9f705a"
+    },
+    "reading.html": {
+      "source": "MIDAS",
+      "sha256": "00507493292ab26786a819c493aeea0aba8f0b83841c33bfd1eb80a77a6cd868"
     },
     "predict.mjs": {
       "source": "ARGUS",

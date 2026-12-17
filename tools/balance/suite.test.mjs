@@ -86,3 +86,97 @@ test('the runbook and target labels agree with the checked evidence',async()=>{
     assert.equal(data(doc).version,g.rulesVersion);
   }
 });
+
+import {deal,openProof,certify,fromCover,family} from './deal.mjs';
+test('every audit entry replays against the requested seed and objective',()=>{
+  const sample=data('certified');
+  assert.equal(sample.version,g.rulesVersion);
+  assert.deepEqual(sample.targets,g.targets);
+  assert.equal(sample.population,g.catalogSize);
+  const expected=['MIDAS','ARGUS'].includes(g.game)?Array.from({length:g.catalogSize},(_,i)=>i):split().unseen;
+  assert.deepEqual(sample.verified.map(p=>p.seed),expected);
+  assert.equal(sample.standard,expected.length);
+  assert.equal(sample.attempted,expected.length);
+  assert.deepEqual(sample.unresolved,[]);
+  for(const p of sample.verified){
+    const result=deal(p.seed,p);
+    assert.equal(result.status,'verified');
+    assert(result.board.standardVerified);
+    assert.equal(result.board.seed,p.seed);
+    assert(!('orders' in result.board));
+    assert.deepEqual(result.board.scenario,g.scenario(p.seed));
+  }
+});
+test('fail closed on wrong, stale or illegal evidence',()=>{
+  const p=data('certified').verified[0];
+  for(const seed of [-1,g.catalogSize,0.5])assert.throws(()=>deal(seed));
+  assert.throws(()=>deal(p.seed+1,p));
+  assert.throws(()=>openProof({...p,version:0}));
+  assert.throws(()=>openProof({...p,game:'OTHER'}));
+  assert.throws(()=>certify(p.seed,[]));
+  assert.throws(()=>certify(p.seed,Array(g.horizon).fill('!')));
+});
+if(['ATLAS','DAEDALUS','THEMIS'].includes(g.game)){
+  test('full catalogue coverage and reconstruction beyond the shelf',()=>{
+    const summary=data('cover');
+    assert.equal(summary.rules,g.rulesVersion);
+    assert.equal(summary.verified??summary.replayed,g.catalogSize);
+    assert.equal(summary.misses??summary.unresolved??0,0);
+    const loaded=new Map();
+    for(const seed of [0,1,g.catalogSize-1,...split().unseen.slice(0,36)]){
+      if(g.game==='THEMIS'){
+        assert(deal(seed).board.standardVerified);
+        continue;
+      }
+      let part=summary;
+      if(g.game==='ATLAS'){
+        assert.equal(summary.withAge,0);
+        const id='lines-'+family(g.scenario(seed)).slice(-3);
+        if(!loaded.has(id))loaded.set(id,data(id));
+        part=loaded.get(id);
+      }
+      const proof=fromCover(seed,part);
+      assert(proof);
+      assert(deal(seed,proof).board.standardVerified);
+    }
+  });
+}
+if(['MIDAS','ARGUS','THEMIS'].includes(g.game)){
+  test('each rival keeps a single motive for three matched comparisons',async()=>{
+    const {generate,render,page}=await import('./reading.mjs');
+    const packet=generate();
+    assert.deepEqual(packet,data('reading'));
+    assert.equal(page([packet]),read('../../rival.html').toString());
+    assert.equal(render(packet),read('../../READING.md').toString());
+    for(const x of packet.deck){
+      assert.equal(x.events.length,3);
+      for(const e of x.events)assert.notEqual(e.options[0].label,e.options[1].label);
+    }
+  });
+}
+
+if(['MIDAS','ARGUS','THEMIS'].includes(g.game)){
+  test('both motive trials keep the answer hidden until the forecast',async()=>{
+    const {runInNewContext}=await import('node:vm');
+    const html=read('../../rival.html').toString();
+    const elems={};
+    const el=id=>elems[id]??={focus(){},setAttribute(){}};
+    el('decks').textContent=html.match(/id="decks" type="application\/json">([\s\S]+?)<\/script>/)[1];
+    const code=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+    const c={document:{getElementById:el,body:{style:{setProperty(){},removeProperty(){}}}},window:{scrollTo(){}}};
+    runInNewContext(code,c);
+    for(const i of [0,1]){
+      runInNewContext('start(0,'+i+')',c);
+      assert(!el('page').innerHTML.includes('Motive ·'));
+      el('p00').onclick();
+      el('p11').onclick();
+      assert(el('reveal').disabled);
+      el('p23').onclick();
+      assert(!el('reveal').disabled);
+      el('reveal').onclick();
+      assert(el('page').innerHTML.includes('Confidence 4/5'));
+      assert(el('page').innerHTML.includes('Case '+(i+1)+' ·'));
+      el('menu').onclick();
+    }
+  });
+}
