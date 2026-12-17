@@ -10,11 +10,8 @@
 <body>
 <main>
   <header>
-    <div class="edition">
-      <span>ARGUS</span>
-      <button id="settings" aria-haspopup="dialog">Layout</button>
-    </div>
-    <h1>The Winter<br>Parliament</h1>
+    <button id="cover" aria-label="Title screen"><img alt="" src="ship.svg">The Winter Parliament</button>
+    <button id="settings" aria-haspopup="dialog">Layout</button>
   </header>
   <dialog id="setup" aria-label="Choose a layout">
     <div class="line"><h2>New parliament</h2><button id="close">Close</button></div>
@@ -34,31 +31,27 @@
         <div class="sea">
           <div class="line"><b id="caption"></b><button id="compare"></button></div>
           <div id="map" aria-label="Island seats and straits"></div>
-          <div id="mandates"></div>
+          <div class="line" id="course"><b id="selection"></b><button id="wait">Wait</button></div>
         </div>
-        <div id="ledger"></div>
       </div>
       <div class="desk">
+        <section id="chamber"><h2>Parliament</h2><div id="mandates"></div></section>
+        <div id="ledger"></div>
         <div id="order">
-          <p class="counter" id="wait"></p>
-          <div class="division">
-            <div class="line"><h2>Division paper</h2><b id="selection"></b></div>
-            <div id="move" aria-label="Draft an order"></div>
-            <div id="forecast" aria-live="polite"></div>
-            <p id="risk" role="alert"></p>
-            <div class="actions"><button id="undo">Undo</button><button id="commit" class="primary">Confirm</button></div>
-          </div>
+          <div id="forecast" aria-live="polite"></div>
+          <p id="risk" role="alert"></p>
+          <div class="actions"><button id="undo">Undo</button><button id="commit" class="primary">Confirm</button></div>
         </div>
         <p id="finish" role="status"></p>
         <button id="reopen" hidden>Undo final vote</button>
-        <details>
+        <details data-wide>
           <summary>Straits, hall sites and replies</summary>
           <div id="record"></div>
-          <p>Choose Boat and tap islands to change the route. The amber boat marks the crossing. Ice closes a strait. The four cubes on each island follow the same order as the pledge ledger. A peaked roof marks a hall.</p>
+          <p>Tap two connected islands or drag across open water. A pale ship marks the automatic packet. The outlined travelers go with it. Each closed strait turns to ice. Colored figures match the guild ropes. A peaked bench holds a hall. Tied guilds have no hall.</p>
         </details>
         <details>
           <summary>How crossings and votes work</summary>
-          <p>You are U. Civic is V and League is W. A dash marks a vacancy. Tap Current to check seats and pledges before the draft.</p>
+          <p>You are U. Civic is V and League is W. A dash marks a vacancy. Tap a rope to take a pledge, then a second rope to give it. A clamp marks a cap. Tap Current to check seats and pledges before the draft.</p>
           <p>Each guild puts its hall on the island with the most members. A tie leaves it without a hall. Win that island’s seat to represent its row. Several guilds may share one hall site.</p>
           <p>A boat carries one member of every guild present at the origin, then shuts that strait forever. Wait or move a pledge to accept the automatic boat. Direct a boat to choose the route yourself. After period 17, only pledges can change hands.</p>
           <p>The most pledges wins a guild. A tied incumbent stays. Without an incumbent among the leaders, the guild is independent. Each island’s largest bloc wins its seat. A tie or independent win leaves a vacancy.</p>
@@ -69,6 +62,13 @@
     </div>
   </section>
 </main>
+<dialog id="intro" aria-labelledby="bookTitle">
+  <div class="painting"><span>ARGUS</span><h1 id="bookTitle">The Winter Parliament</h1></div>
+  <p>Spend a crossing before the ice does. Lead with 72 points and take two seats including a hall in every row.</p>
+  <p class="tip">Tap two islands to sail, or two ropes to move a pledge. A pale ship shows the automatic crossing.</p>
+  <button class="primary" autofocus>Chart a course</button>
+</dialog>
+<button id="skip" hidden>Skip animation</button>
 <script type="module" src="parliament.mjs"></script>
 </body>
 </html>
