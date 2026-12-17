@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 360" fill="none" stroke="#95c1ca">
+  <defs>
+    <pattern id="sea" width="42" height="18" patternUnits="userSpaceOnUse">
+      <path d="M5 2q6 4 12 0t12 0M3 6h9m5 0h4m11 6h7m-21 2h9" stroke-width=".6"/>
+    </pattern>
+    <path id="rose" d="M-300 0h600M0 -300v600M-220 -220l440 440M220 -220l-440 440"/>
+  </defs>
+  <rect width="380" height="360" fill="url(#sea)" opacity=".32"/>
+  <g opacity=".34" transform="translate(190 180)" stroke-width=".8">
+    <use href="#rose"/><use href="#rose" transform="rotate(22.5)"/>
+    <circle r="137"/><circle r="140" stroke-dasharray="1 4" stroke-width="6"/>
+    <circle r="60"/><circle r="53"/>
+    <path d="M0-88L12-12 88 0 12 12 0 88-12 12-88 0-12-12Z" fill="#8ea9a766"/>
+  </g>
+</svg>
