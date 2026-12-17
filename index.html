@@ -3,61 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="ship.svg" type="image/svg+xml">
 <title>The Winter Parliament · ARGUS</title>
 <link rel="stylesheet" href="board.css">
 </head>
 <body>
 <main>
-<header>
-  <div><small>Argus · North Sea</small><h1>The Winter Parliament</h1></div>
-  <button id="settings" aria-haspopup="dialog">Layout ▾</button>
-</header>
-<dialog id="setup" aria-label="Choose a layout">
-  <div class="line"><h2>New parliament</h2><button id="close">Close</button></div>
-  <form id="deal">
-    <label for="seed">Seed</label>
-    <input id="seed" type="number" min="0" max="1151" value="195" required>
-    <button id="start" disabled>New game</button>
-  </form>
-  <button id="lesson">Last crossing</button>
-</dialog>
-<p id="status" role="alert">Checking this layout…</p>
-<section id="game" hidden>
-  <div class="line"><b id="period"></b><b id="points"></b></div>
-  <p id="stakes">Lead with 72+ points. Take two seats per row, including a hall.</p>
-  <div class="sea">
-    <div class="line"><b id="caption"></b><button id="compare"></button></div>
-    <div id="map" aria-label="Island seats and straits"></div>
-    <div id="mandates"></div>
-  </div>
-  <div id="ledger"></div>
-  <div id="order">
-    <p class="counter" id="wait"></p>
-    <div class="division">
-      <div class="line"><h2>Division paper</h2><b id="selection"></b></div>
-      <div id="move" aria-label="Draft an order"></div>
-      <div id="forecast" aria-live="polite"></div>
-      <p id="risk" role="alert"></p>
-      <div class="actions"><button id="undo">Undo</button><button id="commit" class="primary">Confirm</button></div>
+  <header>
+    <div class="edition">
+      <span>ARGUS</span>
+      <button id="settings" aria-haspopup="dialog">Layout</button>
     </div>
-  </div>
-  <p id="finish" role="status"></p>
-  <button id="reopen" hidden>Undo final vote</button>
-  <details>
-    <summary>Straits, hall sites and replies</summary>
-    <div id="record"></div>
-    <p>Choose Boat and tap islands to change the route. The amber boat marks the crossing. Ice closes a strait. The four cubes on each island follow the same order as the pledge ledger. A peaked roof marks a hall.</p>
-  </details>
-  <details>
-    <summary>How crossings and votes work</summary>
-    <p>You are U. Civic is V and League is W. A dash marks a vacancy. Tap Current to check seats and pledges before the draft.</p>
-    <p>Each guild puts its hall on the island with the most members. A tie leaves it without a hall. Win that island’s seat to represent its row. Several guilds may share one hall site.</p>
-    <p>A boat carries one member of every guild present at the origin, then shuts that strait forever. Wait or move a pledge to accept the automatic boat. Direct a boat to choose the route yourself. After period 17, only pledges can change hands.</p>
-    <p>The most pledges wins a guild. A tied incumbent stays. Without an incumbent among the leaders, the guild is independent. Each island’s largest bloc wins its seat. A tie or independent win leaves a vacancy.</p>
-    <p>V replies in odd periods, W in even ones. Both value each row where they hold a hall. The preview includes the reply.</p>
-    <p>Every fourth period, each seat scores one point plus one for holding it at the previous vote. A bid above three in the strongest guild then gives up a pledge to the weakest, capping that bid through the next vote.</p>
-  </details>
-</section>
+    <h1>The Winter<br>Parliament</h1>
+  </header>
+  <dialog id="setup" aria-label="Choose a layout">
+    <div class="line"><h2>New parliament</h2><button id="close">Close</button></div>
+    <form id="deal">
+      <label for="seed">Seed</label>
+      <input id="seed" type="number" min="0" max="1151" value="195" required>
+      <button id="start" disabled>New game</button>
+    </form>
+    <button id="lesson">Last crossing</button>
+  </dialog>
+  <p id="status" role="alert">Checking this layout…</p>
+  <section id="game" hidden>
+    <div class="play">
+      <div class="board">
+        <div class="line"><b id="period"></b><b id="points"></b></div>
+        <p id="stakes">Lead with 72+ points. Take two seats per row, including a hall.</p>
+        <div class="sea">
+          <div class="line"><b id="caption"></b><button id="compare"></button></div>
+          <div id="map" aria-label="Island seats and straits"></div>
+          <div id="mandates"></div>
+        </div>
+        <div id="ledger"></div>
+      </div>
+      <div class="desk">
+        <div id="order">
+          <p class="counter" id="wait"></p>
+          <div class="division">
+            <div class="line"><h2>Division paper</h2><b id="selection"></b></div>
+            <div id="move" aria-label="Draft an order"></div>
+            <div id="forecast" aria-live="polite"></div>
+            <p id="risk" role="alert"></p>
+            <div class="actions"><button id="undo">Undo</button><button id="commit" class="primary">Confirm</button></div>
+          </div>
+        </div>
+        <p id="finish" role="status"></p>
+        <button id="reopen" hidden>Undo final vote</button>
+        <details>
+          <summary>Straits, hall sites and replies</summary>
+          <div id="record"></div>
+          <p>Choose Boat and tap islands to change the route. The amber boat marks the crossing. Ice closes a strait. The four cubes on each island follow the same order as the pledge ledger. A peaked roof marks a hall.</p>
+        </details>
+        <details>
+          <summary>How crossings and votes work</summary>
+          <p>You are U. Civic is V and League is W. A dash marks a vacancy. Tap Current to check seats and pledges before the draft.</p>
+          <p>Each guild puts its hall on the island with the most members. A tie leaves it without a hall. Win that island’s seat to represent its row. Several guilds may share one hall site.</p>
+          <p>A boat carries one member of every guild present at the origin, then shuts that strait forever. Wait or move a pledge to accept the automatic boat. Direct a boat to choose the route yourself. After period 17, only pledges can change hands.</p>
+          <p>The most pledges wins a guild. A tied incumbent stays. Without an incumbent among the leaders, the guild is independent. Each island’s largest bloc wins its seat. A tie or independent win leaves a vacancy.</p>
+          <p>V replies in odd periods, W in even ones. Both value each row where they hold a hall. The preview includes the reply.</p>
+          <p>Every fourth period, each seat scores one point plus one for holding it at the previous vote. A bid above three in the strongest guild then gives up a pledge to the weakest, capping that bid through the next vote.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 <script type="module" src="parliament.mjs"></script>
 </body>
