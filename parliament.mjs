@@ -36,9 +36,14 @@ function choose(m){
   current=false;
   const options=orders(history.at(-1));
   const boat=x=>sites.includes(x[0]);
-  const button=(x,text,selected)=>'<button data-m="'+x+'" aria-pressed="'+selected+'">'+text+'</button>';
+  const button=(x,text,selected,kind)=>`<button data-m="${x}" aria-pressed="${selected}"
+    ${kind?'data-kind="'+kind+'"':'class="'+text+'"'}>${text}</button>`;
   const types=['..',options.find(x=>x!=='..'&&!boat(x)),options.find(boat)];
-  let buttons='<div>'+types.map((x,i)=>x?button(x,['Wait','Pledge','Boat'][i],m==='..'?i===0:i===(boat(m)?2:1)):'').join('')+'</div>';
+  const active=m==='..'?0:boat(m)?2:1;
+  let buttons='<div>'+types.map((x,i)=>{
+    const title=['Wait','Pledge','Boat'][i];
+    return x?button(x,title,i===active,title.toLowerCase()):'';
+  }).join('')+'</div>';
   if(m!=='..'&&!boat(m)){
     const routes=options.filter(x=>x!=='..'&&!boat(x));
     const origins=[...new Set(routes.map(x=>x[0]))].sort();
@@ -128,7 +133,7 @@ function drawMap(state,route,finished=false){
   const cap=state.freeze[0];
   el('ledger').innerHTML=`<div class="line"><b>Pledges · You / V / W</b>
     <span>${cap?'U cap '+cap.origin+' '+cap.limit+' through '+cap.through:'U · You / V · Civic / W · League'}</span></div>
-    <div class="guilds">${[...guilds].map((g,j)=>`<div class="${g}"><b>${g} · ${trades[j]}</b>
+    <div class="guilds">${[...guilds].map((g,j)=>`<div class="${g}"><b>${g} ${trades[j]}</b>
       <small>Lead · ${slates[state.a[j]]}</small>${state.bids.map(b=>b[j]).join(' / ')}</div>`).join('')}</div>`;
 }
 
