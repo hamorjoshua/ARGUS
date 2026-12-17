@@ -110,7 +110,6 @@ main { max-width:610px; background:#deecee }
 .party2 { --party:#41437a }
 .party3 { --party:#4e6270 }
 .coast,.hall:not(:empty) { background:#071e2be8; padding:1px 4px; border-radius:3px; white-space:nowrap; text-shadow:0 1px #031018 }
-.flag { background:var(--party); border:1px solid #ffffff80; display:inline-block; padding:0 2px; margin-right:3px }
 .people { display:flex; align-items:flex-end; gap:1px; margin-top:auto; justify-content:center; min-height:40px }
 .people>span { display:flex; justify-content:center }
 .P { --trade:#ae331d; --guild:0% }
@@ -122,21 +121,18 @@ main { max-width:610px; background:#deecee }
 .pawn:before { inset:35% 0 0; border-radius:50% 50% 22% 22% }
 .pawn:after { inset:0 15% 54% }
 .pawn+.pawn { margin-left:-4px }
-.outlined { filter:drop-shadow(0 0 2px #ffce58) }
 .gone { opacity:.55 }
 .hall { font:bold 11px var(--text); min-height:16px }
 .hall b { background:var(--trade); display:inline-block; padding:0 3px }
 .lane { position:absolute; z-index:-1; background:repeating-linear-gradient(110deg,#92d8ee77 0 2px,transparent 2px 5px); pointer-events:none }
 .lane.east { width:48%; height:7%; left:76%; top:50% }
 .lane.south { width:9%; height:49%; left:46%; top:77% }
-.lane.ice { background:url(ice.svg) center/100% 100% }
 .ice.east { height:19%; top:43% }
 .ice.south { width:22%; left:39%; background-size:100% 48%; background-repeat:repeat-y }
 .ice { filter:drop-shadow(0 0 3px #88d9ec) }
 .lane:has(.ship) { z-index:2 }
 .ship,.knot { display:block; background:url(isles.webp) 0 100%/300% 300%; width:34px; height:34px; filter:drop-shadow(0 1px 2px #001927) }
 .lane .ship { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) }
-.ship.phantom { background-position:50% 100%; opacity:.79 }
 .knot { background-position:100% 100% }
 #course { color:#fff; font:700 15px var(--text) }
 #wait[aria-pressed=true] { border-color:#ffd288; border-radius:22px }
@@ -201,3 +197,50 @@ h2 small { margin-left:10px; font:600 14px var(--text) }
 #ledger h2 small { font-size:13px }
 #record .census { display:grid; grid-template-columns:repeat(2,1fr); gap:3px 8px; margin-top:7px }
 #record .census span { font-variant-numeric:tabular-nums }
+#intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
+#intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
+#skip { bottom:12px }
+.flying { line-height:1 }
+.lane.closing { z-index:1 }
+.flying .pawn { width:20px }
+.banner { display:inline-grid; place-items:center; background:var(--trade); color:white; width:24px; height:29px; clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); font:bold 14px var(--text) }
+.lane.ice { background:#a8e0f1; border-radius:35%; box-shadow:0 0 4px #bcf6ff }
+.lane.ice:after { content:''; position:absolute; inset:-14%; background:url(pieces/floe.webp) center/100% 100% no-repeat }
+.lane.ice.south:after { transform:rotate(90deg); width:260%; height:50%; left:-80%; top:25% }
+.ship.phantom { background:transparent url(pieces/packet.webp) center/contain no-repeat; width:38px; height:38px; opacity:.76; filter:drop-shadow(0 0 2px #fff) drop-shadow(1px 2px #051729) }
+.flag,.hall .banner,.banner { position:relative; isolation:isolate; line-height:1; background:none; border:none; padding:0; clip-path:none; color:white; text-shadow:1px 1px 2px #171621; text-align:center }
+.flag { display:inline-block; width:23px; height:23px; margin:-5px 1px -4px -5px; line-height:20px; font-size:12px; vertical-align:middle }
+.flag:before,.banner:before { content:''; position:absolute; inset:-3px; z-index:-1; background:url(pieces/rosette.webp) center/100% 100% no-repeat; filter:hue-rotate(var(--hue,0deg)) }
+.party1 { --hue:196deg }
+.party2 { --hue:94deg }
+.party3 .flag:before { filter:grayscale(1) }
+.hall:not(:empty) { background:none; padding:0; height:21px }
+.banner:before { background-image:url(pieces/banner.webp); inset:0 }
+.banner.Q { --hue:166deg }
+.banner.R { --hue:296deg }
+.banner.S { --hue:210deg }
+.hall .banner { display:inline-block; width:19px; height:22px; font:700 12px/20px var(--display) }
+.plain .banner,.plain .flag { background:var(--trade,var(--party)); border:1px solid white; border-radius:50% }
+.plain .banner:before,.plain .flag:before { display:none }
+.winter { display:inline-block; vertical-align:middle; margin-left:4px; width:clamp(55px,16vw,146px); height:12px; background:repeating-linear-gradient(90deg,transparent 0 5%,#10364977 5% 5.882%),linear-gradient(90deg,#1fb8db var(--open),#d1ebff var(--open)); border:1px solid #cfebeb; border-radius:6px }
+.tie { display:inline-flex; vertical-align:top }
+.tie .banner { width:14px; height:19px; margin:0 -.5px }
+.hall { white-space:nowrap; display:flex; justify-content:center }
+.hall:has(>:nth-child(3)) .banner { width:12px; font-size:10px }
+.guilds span { --size:clamp(25px,7vw,34px); height:28px; display:block; margin:0 5px; align-self:center }
+.guilds span:before { left:0; height:7px; box-shadow:0 1px 2px #3721128c }
+.guilds i { position:absolute; padding:0; font-size:13px; line-height:22px; width:var(--size); height:26px; top:1px; left:calc(var(--index)*var(--size) + var(--pos)*(100% - 3*var(--size))); box-shadow:0 2px 2px #67311977 }
+.guilds .clamp { position:absolute; bottom:-6px; right:-4px; margin:0; background:#ffcd58; box-shadow:0 0 0 1px white }
+.guilds .clamp:before { border-color:#593c23 }
+.guilds b { width:31% }
+.guilds strong { min-width:22px; font:700 18px var(--display) }
+@media(max-width:360px){ .winter { display:block; margin:2px 0; width:100% } }
+#course { font:700 15px var(--display); gap:4px; padding:7px }
+#course #selection { text-align:center; flex:1 }
+#course button { padding:4px 6px; color:#ffdda8; background:#194153 }
+#course #commit { flex:none; color:#122b36; background:#ffc673; border-color:#805135 }
+.ship.phantom:after { content:attr(data-direction); position:absolute; right:-6px; top:9px; background:#073645; color:white; font:bold 17px/19px sans-serif; text-align:center; border-radius:50%; width:19px }
+.lane:has(.ship+.ship) .phantom { margin-left:-13px }
+.lane:has(.ship+.ship) .ship+.ship { margin-left:12px }
+.outlined { outline:1.5px dashed #ffeb9b; border-radius:6px; outline-offset:1px; opacity:.78; filter:drop-shadow(0 0 2px #fff) }
+@media(max-width:380px){ #commit:before { display:none } #course { font-size:14px } }

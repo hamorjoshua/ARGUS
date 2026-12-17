@@ -31,22 +31,21 @@
         <div class="sea">
           <div class="line"><b id="caption"></b><button id="compare"></button></div>
           <div id="map" aria-label="Island seats and straits"></div>
-          <div class="line" id="course"><b id="selection"></b><button id="wait">Wait</button></div>
         </div>
       </div>
       <div class="desk">
         <section id="chamber"><h2>Parliament</h2><div id="mandates"></div></section>
         <div id="ledger"></div>
         <div id="order">
-          <div id="forecast" aria-live="polite"></div>
           <p id="risk" role="alert"></p>
-          <div class="actions"><button id="undo">Undo</button><button id="commit" class="primary">Confirm</button></div>
+          <div class="actions" id="course"><button id="undo">Undo</button><button id="wait">Wait</button>
+            <b id="selection" aria-live="polite"></b><button id="commit" class="primary">Confirm</button></div>
         </div>
         <p id="finish" role="status"></p>
         <button id="reopen" hidden>Undo final vote</button>
         <details data-wide>
           <summary>Straits, hall sites and replies</summary>
-          <div id="record"></div>
+          <div id="forecast"></div><div id="record"></div>
           <p>Tap two connected islands or drag across open water. A pale ship marks the automatic packet. The outlined travelers go with it. Each closed strait turns to ice. Colored figures match the guild ropes. A peaked bench holds a hall. Tied guilds have no hall.</p>
         </details>
         <details>
