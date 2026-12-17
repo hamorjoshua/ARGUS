@@ -1,59 +1,62 @@
-# ARGUS · Scenario generation and balance
+# ARGUS · Scenario checks under rules 3
 
-[Current mechanics](DESIGN.md) · [Original five-game findings · v1](docs/Balance-Findings.md) · [Recorded results](docs/balance/)
+[Rules](DESIGN.md) · [What the results mean](docs/Balance-Findings.md) · [Recorded runs](docs/balance/)
 
-## What changes between runs
+## Provisional targets
 
-Rotate the three population rows and offset each row cyclically against the fixed straits. Preserve the twelve population vectors, guild totals, one-use crossings, initial bids and seat objectives.
+Lesson 60 · Standard 75 · Distinction 90
 
-The proposed first catalog has 192 distinct input configurations. Seed 0 is the original reference board. Keep the selected configuration, rules version and seed in the save. Show the whole schedule from turn one. Every action and reply thereafter is deterministic.
+All additional victory tests still apply. The [trial set](scenarios.json) uses 12 of 1,152 possible generator inputs. Each has two [verified routes](docs/balance/ARGUS-routes.json) with different opening orders and different positions at turn 4. In this set 5 boards have a recorded Distinction route. An unverified medal can still be possible.
 
-## Before committing to interface work
+## Reproduce the checks
 
-Run the prediction test before building the electoral map. Ask which guild the rival is preparing to win, even when the immediate map stays almost identical. Separately try a second crossing only if the late contest lacks meaning.
-
-Keep the current thresholds for this comparison. An automatically found win demonstrates feasibility. For a release candidate, inspect two or more substantially different early decisions, assess recovery after a poor order, and look for a fixed script that trivializes many seeds. A failed search requires more investigation. The developer records include solutions and should stay outside the playable build.
-
-## Run locally
-
-Use Node 20 or newer with npm. No dependency installation is needed.
+Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.
 
 ```sh
 npm test
-npm run balance -- --start=0 --count=5 --width=48 --json=sample.json
-npm run transfer
-npm run stress
-npm run freeze
+npm run balance
+npm run balance -- --start=0 --count=5 --width=48 --json=docs/balance/ARGUS.json
+npm run --silent stress > docs/balance/ARGUS-stress.json
+npm run --silent transfer > docs/balance/ARGUS-transfer.json
+npm run --silent openings > docs/balance/ARGUS-openings.json
+npm run --silent validation > docs/balance/ARGUS-validation.json
+npm run catalog
+npm run report
+npm test
 ```
 
-Run `npm run predict` for the one-move comparison. `npm run cards` refreshes the blinded cards and separate answer key.
+Run `npm run openings` before rebuilding the catalog. The catalog also checks forced waits after periods 6, 10, 14 and 17. `npm run quiet` repeats that full check. Use `npm run freeze` to compare a single frozen pledge with the adopted slate cap. The detour scores 72 under the individual freeze, enough for the lesson.
 
-The default balance run uses a bounded forward search. It keeps high-ranked states plus a sample of alternative first orders. It deduplicates positions at each depth and checks each surviving winning route by replay. It counts a single representative for identical last-step outcomes from a given prefix. It can miss wins. The same prefix can lead to several successes.
+## Search results
 
-| Seed | Wins found | Positions at turn 4 on winning routes | Final states | First orders |
-|---|---:|---:|---:|---:|
-| 0 | 171 | 3 | 69 | 3 |
-| 1 | 84 | 3 | 66 | 3 |
-| 2 | 78 | 3 | 66 | 3 |
-| 3 | 166 | 3 | 95 | 3 |
-| 4 | 100 | 4 | 43 | 4 |
+| Seed | Search | Wins | Structural lines | First orders | Checkpoint positions | Final positions |
+|---|---|---:|---:|---:|---:|---:|
+| 0 | pooled | 152 | 152 | 1 | 1 | 50 |
+| 1 | pooled | 4 | 4 | 1 | 1 | 4 |
+| 2 | opening .. at 12 | 53 | 53 | 1 | 1 | 26 |
+| 3 | pooled | 39 | 39 | 1 | 1 | 10 |
+| 4 | pooled | 37 | 37 | 1 | 1 | 32 |
 
-### What the cap changes
+The pooled beam keeps up to 48 states per pass and reserves some space for different starts. It merges equivalent positions and counts one final outcome per retained prefix and final position. It replays every reported victory. Structural lines ignore priority suffixes. If a pooled search misses every win, the report shows the first successful opening-specific retry alone. All these counts are lower bounds. A search miss leaves the board unresolved.
 
-Use `npm run freeze` to compare the [two rules on the same layout](docs/balance/ARGUS-freeze.json). Both block the original period 5 reversal. Restricting just the released pledge allows a detour. Move a spare from P to R, then send the released pledge from Q to P. Repeating those two moves while keeping the period 6 boat wins 72–20–9. The **same-slate cap** blocks the first replacement from P. It applies through the period 8 count and to both steps of a rival projection. Only the cap is a playable rule. The unit variant remains in the test harness.
+## Can a plan travel?
 
-The first reference has 24 winning single edits in 474 attempts, including 276 edits that make a later order illegal. The second has 258 winners in 570 attempts. Its 18 final waits are a useful counterexample to the idea that every winning route demands continuous bargaining.
+Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on 480 other boards produced **12 wins**, 207 losses and 261 illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.
 
-`npm run transfer` replays selected solutions unchanged. `npm run stress` improves one plan on the first 48 layouts and tests it on 144 unseen layouts. The retained plan wins 13/144 (9.0%), including 73 illegal runs in the denominator. This search can miss better reusable plans. Keep the six-action opening under review for long stretches of automatic play.
+Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 
-## Blind forecasts
+Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the selected script produced 0 wins, 11 losses and 13 illegal continuations. The [independent lines](docs/balance/ARGUS-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.
 
-Give the player the [forecast cards](FORECAST.md) and record predictions before revealing any action. Keep the [answer key](KEY.csv) separate. Use different cases for post-reply explanations. A one-move model gets 254 of 384 actions right. In 125 of the disagreements it still matches the immediate seats and allegiances. Ask what the second transfer threatens and which pledge cap could prevent it. Score the next threat separately from the map.
+## First play
 
-## Replay notation
+Use `npm run predict` for the simpler rival comparison. Regenerate [the blind cards](FORECAST.md), [optional aid](AID.md) and facilitator key with `npm run cards`. Hide the key until all predictions are recorded.
 
-Two site letters direct a boat. Two guild letters move an influence. Two dots wait. In the evidence, affiliations and seats use 0, 1, 2 and 3 for U, V, W and independent or vacant respectively.
+## Reading the results
 
-## Scope
+Two site letters direct a boat. Two guild letters transfer one pledge. Two dots wait. In the evidence, 0, 1, 2 and 3 mean U, V, W and independent or vacant.
 
-The model reproduces the rules required to test wins. It omits presentation, persistence and historical detail that cannot influence play. It validates player input through the replay path. Call `orders` to show legal actions. The step function rejects illegal transfers before changing a position. Keep the provisional rule examples in developer tests.
+These are machine trials. Keep the keys and winning routes away from participants. The archived five-game PDF predates these rules.
+
+## Maintaining the tools
+
+Each checkout runs offline. Tests check the shared modules against [their pinned hashes](tools/balance/kit-lock.json). The source for the common search and report code lives in MIDAS. ARGUS maintains the matched opening and rival probes. Local rules and findings remain game-specific.

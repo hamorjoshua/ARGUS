@@ -1,7 +1,7 @@
 import * as game from './game.mjs';
 
 // The same transition function is used for search, independent replay and perturbations.
-export function replay(plan,z,observe,initial=game.initial(z),start=0) {
+export function replay(plan,z,observe,initial=game.initial(z),start=0,level='standard') {
   let state=initial;
   for (let i=start;i<plan.length;i++) {
     const m=game.normalize?.(state,plan[i])??plan[i];
@@ -10,7 +10,7 @@ export function replay(plan,z,observe,initial=game.initial(z),start=0) {
     if (state.lost) return {win:false,failed:i+1};
   }
   if (plan.length!==game.horizon) throw Error('Incomplete route');
-  return game.verdict(state);
+  return game.verdict(state,level);
 }
 
 // One distinct replacement position at a time. The player gets no new choices later.
@@ -59,31 +59,38 @@ function shortlist(candidates,width) {
   return keep;
 }
 
-export function search(z,width) {
+export function search(z,width,{opening,allow,visit,level='standard',lanes=game.lanes??[undefined]}={}) {
+  const tiers=Object.fromEntries(Object.keys(game.targets).map(k=>[k,0]));
+  const structural=new Set();
   let transitions=0;
   const paths=new Set();
   const wins=[],terminal=new Set(),openings=new Set(),first=new Set();
-  for(const lane of game.lanes??[undefined]) {
+  for(const lane of lanes) {
     let beam=[{s:game.initial(z),plan:[],family:null}];
     for (let t=1;t<=game.horizon;t++) {
       const candidates=[],seen=new Set();
       for (const parent of beam) {
         for (const m of game.orders(parent.s,t,z)) {
+          if(t===1 && opening!==undefined && m!==opening) continue;
+          if(allow && !allow(parent.s,m,t,z)) continue;
           const s=game.step(parent.s,m,t,z);
           transitions++;
           if (s.lost || game.impossible?.(s,t)) continue;
           const id=game.key(s,t);
           const origin=t===game.checkpoint?id:parent.origin;
           if (t===game.horizon) {
-            const score=game.verdict(s);
-            if (!score.win) continue;
+            const score=game.verdict(s,level);
             // One path per retained prefix and distinct final position.
             const last=parent.plan.join(' ')+'|'+id;
             if (paths.has(last)) continue;
             paths.add(last);
             const plan=[...parent.plan,m];
-            const replayed=replay(plan,z);
+            for(const k of Object.keys(tiers)) if(game.verdict(s,k).win) tiers[k]++;
+            if(!score.win) continue;
+            const replayed=replay(plan,z,undefined,game.initial(z),0,level);
             if (JSON.stringify(score)!==JSON.stringify(replayed)) throw Error('Replay mismatch');
+            structural.add(plan.map(m=>m.split(':')[0]).join(' '));
+            if(visit) visit(plan,score);
             wins.push({plan,score,rank:game.rank(s,t,z),origin});
             openings.add(origin);
             first.add(parent.family);
@@ -108,6 +115,6 @@ export function search(z,width) {
     examples.push({plan,score});
     if (examples.length===4) break;
   }
-  return {transitions,found:wins.length,terminalStates:terminal.size,
+  return {transitions,found:wins.length,structuralPlans:structural.size,tiers,terminalStates:terminal.size,
     checkpointStates:openings.size,firstOrders:[...first].sort(),examples};
 }

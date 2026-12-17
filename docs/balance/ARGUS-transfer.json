@@ -1,7 +1,13 @@
 {
   "game": "ARGUS",
-  "size": 192,
-  "references": 2,
+  "version": 3,
+  "size": 1152,
+  "targets": {
+    "lesson": 60,
+    "standard": 75,
+    "distinction": 90
+  },
+  "unseen": 480,
   "stats": [
     {
       "plan": [
@@ -30,9 +36,26 @@
         "PQ",
         ".."
       ],
-      "wins": 12,
-      "illegal": 97,
-      "losses": 83
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 20,
+          "illegal": 261,
+          "losses": 199
+        },
+        "standard": {
+          "total": 480,
+          "wins": 10,
+          "illegal": 261,
+          "losses": 209
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 261,
+          "losses": 219
+        }
+      }
     },
     {
       "plan": [
@@ -61,9 +84,26 @@
         "..",
         ".."
       ],
-      "wins": 6,
-      "illegal": 0,
-      "losses": 186
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 7,
+          "illegal": 0,
+          "losses": 473
+        },
+        "standard": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 0,
+          "losses": 480
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 0,
+          "losses": 480
+        }
+      }
     },
     {
       "plan": [
@@ -89,74 +129,29 @@
         "SP",
         "QS",
         "PQ",
-        "PQ",
+        "QP",
         ".."
       ],
-      "wins": 12,
-      "illegal": 97,
-      "losses": 83
-    },
-    {
-      "plan": [
-        "KG",
-        "EI",
-        "IJ",
-        "PQ",
-        "HL",
-        "QP",
-        "AB",
-        "GC",
-        "BC",
-        "AE",
-        "..",
-        "DH",
-        "BF",
-        "..",
-        "FJ",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        ".."
-      ],
-      "wins": 2,
-      "illegal": 0,
-      "losses": 190
-    },
-    {
-      "plan": [
-        "PR",
-        "EI",
-        "HL",
-        "QP",
-        "IJ",
-        "PQ",
-        "QP",
-        "BC",
-        "PQ",
-        "..",
-        "QP",
-        "SR",
-        "RP",
-        "..",
-        "RP",
-        "KJ",
-        "PQ",
-        "QP",
-        "RQ",
-        "..",
-        "..",
-        "..",
-        "SR",
-        ".."
-      ],
-      "wins": 1,
-      "illegal": 155,
-      "losses": 36
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 26,
+          "illegal": 261,
+          "losses": 193
+        },
+        "standard": {
+          "total": 480,
+          "wins": 5,
+          "illegal": 261,
+          "losses": 214
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 261,
+          "losses": 219
+        }
+      }
     }
   ]
 }

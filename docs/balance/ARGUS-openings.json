@@ -1,0 +1,2659 @@
+{
+  "widthPerOpening": 12,
+  "rows": [
+    {
+      "seed": 0,
+      "legal": 47,
+      "wins": 23,
+      "checkpointStates": 22,
+      "tailPassWins": 1,
+      "lastOrder": [
+        {
+          "opening": "GH",
+          "lastOrderBy": 14
+        }
+      ],
+      "lateTransfers": 95,
+      "proof": [
+        {
+          "opening": "PQ",
+          "plan": "PQ RQ BC QP SP EI .. QP QR LH PR .. PR GF PQ QR RP SR RP .. RP .. RP ..",
+          "score": {
+            "win": true,
+            "score": [
+              85,
+              6,
+              19
+            ],
+            "rows": [
+              3,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "PR",
+          "plan": "PR QS QS RP RS EI PS PS QP GH HL FJ SQ QP CD KL PQ .. QP .. SP QS .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              5,
+              12
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "QP",
+          "plan": "QP PS PS HL PS GF QP RS PQ CB DC SQ QP GC PS QS QP RQ PQ SP .. .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              94,
+              3,
+              13
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "QR",
+          "plan": "QR PS QS RP RS EI PS PS QP GH HL FJ SQ QP CD KL PQ .. QP .. SP QS .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              5,
+              12
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "QS",
+          "plan": "QS EI QS HL PS GC PS RP SQ QS QP .. PQ CD QP HD QP .. .. .. PS QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              5,
+              18
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "RP",
+          "plan": "RP PS PS HL PS EI QP QS QP GF SQ PQ PS GC QS QP BC .. SP .. SP SR SR QP",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              7,
+              13
+            ],
+            "rows": [
+              2,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "RS",
+          "plan": "RS EI QS HL PS GC PS QP SQ QS QP .. PQ CD QP HD QP .. .. .. PS QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              5,
+              18
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "SP",
+          "plan": "SP IE HL PQ .. QR QR BC PR RQ QP GC RP .. RP .. SQ PR .. PR PR QP RP ..",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              8,
+              13
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "BA",
+          "plan": "BA QS PS HL PS GF QP RS PQ BC CD LK RP JK .. HG QS .. PQ SP .. .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              6,
+              11
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "AE",
+          "plan": "AE QS QS HL PS GC RS BC SQ QP GH QS FE PQ QP FG QS SQ PQ PQ QS QP .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              1,
+              16
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "EA",
+          "plan": "EA QS PS HL RS PQ QS GC RP SQ GF QP PS EI PS QS PQ SP QP SP QS PQ .. SP",
+          "score": {
+            "win": true,
+            "score": [
+              99,
+              0,
+              19
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "BF",
+          "plan": "BF AE HL PQ FJ IJ KG AB CB CD HD QP .. QP RP SP PQ .. PQ RP PQ .. .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              13,
+              9
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "CD",
+          "plan": "CD EI HL RQ BC AB GH GK BF .. PQ SQ .. QP RP QP PQ QP PQ PR RQ QP .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              10,
+              18
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "CG",
+          "plan": "CG EI AB RQ HL QS PS GF PS BF QP LK SR SP SR HD RP RP .. RQ .. .. PQ ..",
+          "score": {
+            "win": true,
+            "score": [
+              76,
+              7,
+              16
+            ],
+            "rows": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "EF",
+          "plan": "EF QS PS HL PS GC BC JI PQ RP SP KG PS QS SP JF PS PS PS SQ QP .. .. PQ",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              8,
+              9
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FE",
+          "plan": "FE QS PS HL RS PQ QS GC RP SQ EI QP PS DC QS PS SP SQ SP .. SP SR PR ..",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              3,
+              12
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "EI",
+          "plan": "EI QS QS HL PS GF PS JK QP RP EA CD HD PQ BC .. QS SP QP .. .. PS .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              5,
+              10
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "IE",
+          "plan": "IE QS QS HL PS GC RS JI SQ QP HG QS QP PQ FJ PQ EF QS SP .. PQ QP .. PQ",
+          "score": {
+            "win": true,
+            "score": [
+              85,
+              6,
+              9
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "GH",
+          "plan": "GH EI IJ RQ HL .. AB BC BF FG FJ AE .. GC .. .. .. .. .. .. .. .. .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              9,
+              9
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "HL",
+          "plan": "HL QS QS EI PS GF RS BC SQ JF QP .. AB PQ PS KJ QP .. RQ QP PS QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              95,
+              3,
+              13
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "IJ",
+          "plan": "IJ QS QS EI PS GH RS HL SQ FG QP EF KL PQ .. QP DC SP PQ SP PQ .. RQ SP",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              12,
+              10
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JK",
+          "plan": "JK QS QS HL PS EI BC RS BF SQ QP .. SP SP SP PQ AE PQ QR PR .. .. QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              75,
+              1,
+              20
+            ],
+            "rows": [
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "KL",
+          "plan": "KL PS QS QP EI .. GF PS RQ PQ BF QP SP PS GC PS .. .. QP RP PS .. PQ ..",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              9,
+              13
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "legal": 47,
+      "wins": 36,
+      "checkpointStates": 34,
+      "tailPassWins": 1,
+      "lastOrder": [
+        {
+          "opening": "LK",
+          "lastOrderBy": 17
+        }
+      ],
+      "lateTransfers": 168,
+      "proof": [
+        {
+          "opening": "..",
+          "plan": ".. QS PS EF PS IJ QP RS SQ GK QP .. FB PQ PS QS .. RP SQ .. SP PS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              2,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "PS",
+          "plan": "PS QS QP KG PS GC PS JF RQ SP .. QP SP SQ KL .. .. .. PQ SR PQ QP PR QR",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              2,
+              9
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "QP",
+          "plan": "QP PS PS EF PS IJ QP RS SQ GK QP .. FB PQ PS QS .. RP SQ .. SP PS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              2,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "QR",
+          "plan": "QR QS PS EF PS IJ RP RS SQ GK QP .. FB PQ PS QS .. RP SQ .. SP PS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              2,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "QS",
+          "plan": "QS DC QS EF PS CB .. RS SQ .. JF PQ QP .. PS CG QP RP .. PQ QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              100,
+              3,
+              9
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "RP",
+          "plan": "RP PS PS FG PS GC QS QS PQ IE AB EF QP KG PQ SQ PS QP SP QP PS .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              85,
+              3,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "RS",
+          "plan": "RS DC QS EF PS CB .. QS SQ .. JF PQ QP .. PS CG QP RP .. PQ QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              100,
+              3,
+              9
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "SR",
+          "plan": "SR EA DC RQ FJ KL GC GH KG AB PQ RQ FE QP RP QP PR .. PR .. PR .. QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              5,
+              17
+            ],
+            "rows": [
+              3,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "AE",
+          "plan": "AE QS QS DC PS .. .. RS SQ .. IE .. JF QS FG SP PS .. PS QS PQ SP QP QP",
+          "score": {
+            "win": true,
+            "score": [
+              105,
+              7,
+              9
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "EA",
+          "plan": "EA QS PS JF PS RQ GC QS RP SQ FB KG PQ JK QS QS QP RQ PQ QP SR SR SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              93,
+              1,
+              11
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "BC",
+          "plan": "BC QS PS EF QP RS KG IJ AB CG JF FG PQ SQ QP QS SP .. PQ .. .. .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              4,
+              12
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "CB",
+          "plan": "CB QS QS CD PS DH KG RS SQ EI QP QS PQ QP FJ PQ QS .. SP .. PS PQ .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              2,
+              10
+            ],
+            "rows": [
+              3,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "BF",
+          "plan": "BF QS QS CD PS DH .. RS SQ GK IE FJ JK QS JI SP QS SP PQ SQ PS .. .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              6,
+              10
+            ],
+            "rows": [
+              2,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "FB",
+          "plan": "FB QS PS DC PS QP RS JF PQ HG QP KJ RQ EI QP KL .. SQ SP PQ SP PQ QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              85,
+              5,
+              7
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "CD",
+          "plan": "CD QS QS EF PS IJ PS RP SQ QS GK PQ QP RQ KL QP QS SP .. .. .. PQ PQ ..",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              4,
+              5
+            ],
+            "rows": [
+              2,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "GC",
+          "plan": "GC PS RS EF SQ QS FB QP PS DC PQ QS QP RP SQ PQ .. SP .. .. .. .. PS QS",
+          "score": {
+            "win": true,
+            "score": [
+              102,
+              4,
+              7
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "DH",
+          "plan": "DH QS PS EF PS IJ QS RP SQ QS GK PQ KL RP KJ QP QS SP .. PQ .. QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              6,
+              10
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "HD",
+          "plan": "HD QS PS EF PS IJ QP RS BF SQ QP KG .. PQ PS .. QP .. RQ .. .. .. .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              88,
+              4,
+              7
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "EF",
+          "plan": "EF QS QS DC PS .. PS RP SQ KG QP .. PQ CG PS GH QP .. RQ QP PS QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              96,
+              4,
+              9
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "FE",
+          "plan": "FE QS QS DC PS .. RS JF SQ QS SP JK QP PS HL PS .. PR RQ SP QS .. SP PQ",
+          "score": {
+            "win": true,
+            "score": [
+              88,
+              4,
+              12
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "EI",
+          "plan": "EI QS QS CD PS .. BA RS SQ BC GK FB JK QS EA SP QS SP PQ SQ PS .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              4,
+              5
+            ],
+            "rows": [
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "IE",
+          "plan": "IE QS PS DC PS CB GC HD PQ .. FE RP QS HL SP JI PS SQ .. QP .. SP .. PQ",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              10,
+              7
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FG",
+          "plan": "FG QS PS DC PS RQ QP EA KL SR SR SP IE PQ JI KJ RQ .. PQ .. QP SR PQ QR",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              6,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "GF",
+          "plan": "GF QS QS DC PS EI HD RS SQ GH QP .. HL PQ QS SP .. SP PQ SP PQ .. RQ SP",
+          "score": {
+            "win": true,
+            "score": [
+              89,
+              18,
+              10
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FJ",
+          "plan": "FJ QS PS DC PS RQ QP FG SP KG KJ EA PQ .. QP RS PS .. QP SQ PS QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              6,
+              10
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JF",
+          "plan": "JF QS QS DC PS CB RS HD IE PQ HG QP KG RQ KL .. QS .. PQ QS RP SQ QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              97,
+              4,
+              2
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "GH",
+          "plan": "GH QS PS EF PS JI QS RP SQ QS BC PQ .. RP QP SP PQ .. QP .. SP SP PR PR",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              12,
+              10
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "HG",
+          "plan": "HG QS PS DC PS RQ QP KL IJ RP FB KG PQ FG PS QS RP .. .. SP .. QS PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              107,
+              1,
+              7
+            ],
+            "rows": [
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "HL",
+          "plan": "HL QS PS HD PS IE JF QS RP SQ BF PS GC KJ QP RP IJ PS .. PS RP SQ PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              10,
+              10
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "LH",
+          "plan": "LH QS PS EF PS IJ QP RS SQ GK QP .. FB PQ PS QS .. RP SQ .. SP PS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              2,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "IJ",
+          "plan": "IJ QS QS CD PS DH BA RS SQ GC QP KG PQ KL QP EA SP QS PQ SQ .. PS .. PQ",
+          "score": {
+            "win": true,
+            "score": [
+              99,
+              3,
+              9
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JI",
+          "plan": "JI QS QS CD PS EF PS RP HG SQ QP KG PS SQ QP .. QS PQ .. SP PS SQ QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              103,
+              2,
+              3
+            ],
+            "rows": [
+              2,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "JK",
+          "plan": "JK QS PS EF PS QP DC RS PQ QP BA SQ IE PS KL PS SR SP SR QP SQ PR .. PR",
+          "score": {
+            "win": true,
+            "score": [
+              98,
+              4,
+              5
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "KJ",
+          "plan": "KJ EA DC RQ FG .. CG KG .. PQ .. QP CB EI SP QP .. .. PR PR QR QP .. RP",
+          "score": {
+            "win": true,
+            "score": [
+              80,
+              17,
+              18
+            ],
+            "rows": [
+              3,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "KL",
+          "plan": "KL QS QS EF PS IJ PS FB QP .. RQ PQ QP GC GH RP PS .. QP PS SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              76,
+              9,
+              4
+            ],
+            "rows": [
+              3,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "LK",
+          "plan": "LK QS PS EF PS IJ QP RS SQ GH .. DC QS BF SP JK PS .. .. PS RP .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              99,
+              2,
+              16
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "legal": 47,
+      "wins": 36,
+      "checkpointStates": 30,
+      "tailPassWins": 0,
+      "lastOrder": [],
+      "lateTransfers": 173,
+      "proof": [
+        {
+          "opening": "..",
+          "plan": ".. QS QS DH PS JI RS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "PR",
+          "plan": "PR QR QR BF PQ HD SP PQ QP FJ QP .. RP HL GF PR PQ QR .. PR RP SQ .. PR",
+          "score": {
+            "win": true,
+            "score": [
+              98,
+              6,
+              4
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "PS",
+          "plan": "PS QS PS DH BF HG .. RQ QS JK SP EF SP .. PR SR RP QP PR SR PQ QP .. RQ",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "QP",
+          "plan": "QP PS QS DH PS JI RS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "QR",
+          "plan": "QR QS RS DH PS JI RS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "QS",
+          "plan": "QS PS PS DH BF HG .. RQ QS JK SP EF SP .. PR SR RP QP PR SR PQ QP .. RQ",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "RP",
+          "plan": "RP PS QS DH PS JI QS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "RQ",
+          "plan": "RQ QS QS DH PS JI QS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "RS",
+          "plan": "RS PS QS DH CD FE BF HG PS .. RP SQ QP PQ QS QS QP .. .. SP .. .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              5,
+              16
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "SQ",
+          "plan": "SQ RQ DH IJ EA .. FE FG .. PR QR QP RQ PQ KL PR QP QR PR .. RP SQ .. PR",
+          "score": {
+            "win": true,
+            "score": [
+              76,
+              6,
+              13
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "SR",
+          "plan": "SR PR QR BF FE .. CD PQ SP KJ QR QP QP HD GH HL PR QP .. .. PQ RQ QP PQ",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              8,
+              10
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "AB",
+          "plan": "AB QS QS DH PS FJ BC RS SQ QP KG .. EI PQ PS HL QP .. RQ QP PS QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              4,
+              7
+            ],
+            "rows": [
+              4,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "BA",
+          "plan": "BA QS QS DH PS BF .. RS SQ QP KG HG PS SQ QP JI QS PQ QP SP PS SQ QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              93,
+              3,
+              11
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "EA",
+          "plan": "EA QS QS DH PS .. BC RS SQ KG QP KL .. PQ PS HL QP .. RQ .. QP .. .. PQ",
+          "score": {
+            "win": true,
+            "score": [
+              95,
+              5,
+              8
+            ],
+            "rows": [
+              4,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "BC",
+          "plan": "BC QS PS EA PS RQ QP QS JI QP PQ SQ KG QS .. PS RQ SP QS SP PQ PS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              89,
+              3,
+              12
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "CB",
+          "plan": "CB QS QS DH PS JI RS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "BF",
+          "plan": "BF QS QS DH PS BA .. RS SQ KL QP KG PS SQ QP EI SP .. .. .. PQ RQ SQ QP",
+          "score": {
+            "win": true,
+            "score": [
+              88,
+              6,
+              9
+            ],
+            "rows": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "FB",
+          "plan": "FB QS QS DH PS JI RS IE SQ KG QP .. BC PQ PS HL QP .. RQ .. QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              92,
+              4,
+              11
+            ],
+            "rows": [
+              4,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "CD",
+          "plan": "CD QS PS AE QS JF JI RS SQ .. QP FG PQ KL PS BC QP .. RQ QP PS QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              5,
+              11
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "DC",
+          "plan": "DC QS QS FE PS JI PS RP SQ KG GH KJ CG QS QP HL .. QP PQ SQ PS SP QS PQ",
+          "score": {
+            "win": true,
+            "score": [
+              89,
+              5,
+              16
+            ],
+            "rows": [
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "CG",
+          "plan": "CG QS PS DH PS RQ QP .. RP IJ SQ EA AB PS QS HL RP PQ SP QS PS PQ SP QS",
+          "score": {
+            "win": true,
+            "score": [
+              88,
+              5,
+              9
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "GC",
+          "plan": "GC QS PS DH QS JF PS FE QP RP BF DC PQ KJ HL QP PS QP PQ SQ PS QP SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              6,
+              8
+            ],
+            "rows": [
+              3,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "HD",
+          "plan": "HD QS PS AE QS JF BC RS GK SQ HL LK QS .. SP .. QS PQ PQ QS QP .. PQ RQ",
+          "score": {
+            "win": true,
+            "score": [
+              101,
+              4,
+              9
+            ],
+            "rows": [
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "EF",
+          "plan": "EF QS QS DH PS JF PS RP SQ QP KG FG PQ HL QP BC QP .. .. .. PS QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              93,
+              5,
+              10
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FE",
+          "plan": "FE QS QS DH PS JI PS RP SQ KG QP BC PS SQ QP LK QS SP PS SP .. PQ PS SQ",
+          "score": {
+            "win": true,
+            "score": [
+              101,
+              4,
+              9
+            ],
+            "rows": [
+              4,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "IE",
+          "plan": "IE QS QS DH PS FJ RS BC SQ KG QP HL PQ EF QP HG QP .. .. .. QS .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              11
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "GF",
+          "plan": "GF QS PS DH EF RQ QP GK SP JF SP QS .. LH PS .. LK QP PS SP PS QP PQ SQ",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              8,
+              6
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FJ",
+          "plan": "FJ QS QS DH PS AE PS RP SQ KG QP FG HL PQ PS QS QP RQ PQ SP .. .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              97,
+              3,
+              10
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JF",
+          "plan": "JF QS PS QP PS DH PS RP SQ KG QP PR IJ RQ QP IE .. QP PS SP PQ QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              4,
+              13
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "GH",
+          "plan": "GH FE PS QS DH RQ QP .. SP FG QP BC DC JK QS EI QS .. PQ SQ PS QP .. SP",
+          "score": {
+            "win": true,
+            "score": [
+              89,
+              10,
+              2
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "HG",
+          "plan": "HG QS QS AE PS DH BC RS SQ QP KG PQ QS IE SP LH .. PS .. PS RP .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              101,
+              3,
+              12
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "KG",
+          "plan": "KG QS PS DH PS JI .. CB PQ IE CD RP QS GH SP GC PS .. SP PQ QP QS PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              7,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "JI",
+          "plan": "JI QS QS DH PS FE PS RP SQ KG QP BC PS SQ QP LK QS SP PS SP .. PQ PS SQ",
+          "score": {
+            "win": true,
+            "score": [
+              99,
+              4,
+              9
+            ],
+            "rows": [
+              4,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "JK",
+          "plan": "JK QS QS AE PS BC .. RS CG SQ QP GH .. PQ PS EI .. QP RQ .. QS .. .. SP",
+          "score": {
+            "win": true,
+            "score": [
+              84,
+              7,
+              12
+            ],
+            "rows": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "KJ",
+          "plan": "KJ QS PS AE DH RQ QP FG SP LH PS EI PS BC QS SP PQ .. QP .. .. .. PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              97,
+              4,
+              11
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "KL",
+          "plan": "KL QS PS AE QS JF BC RS SQ QS SQ FG IJ IE QS QS .. PQ SQ QP .. .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              84,
+              5,
+              13
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "legal": 47,
+      "wins": 26,
+      "checkpointStates": 26,
+      "tailPassWins": 0,
+      "lastOrder": [],
+      "lateTransfers": 113,
+      "proof": [
+        {
+          "opening": "QR",
+          "plan": "QR QS PS GK PS FJ RS RS SP FE PQ PS QP CD SP LK PS .. PQ QS RP QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              92,
+              4,
+              14
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "AB",
+          "plan": "AB QS PS GK PS RQ PS FB SP .. QP CD PS PR PR RS PQ .. RQ SP QP QS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              8,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "BA",
+          "plan": "BA QS QS GK PS FE PS RS SP LK PQ PS QP EA SP CG PS .. QP PS SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              5,
+              8
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "AE",
+          "plan": "AE QS QS GK PS FJ RS CB SQ KL .. .. QS .. SP .. .. PS .. PS RP .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              102,
+              4,
+              16
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "BC",
+          "plan": "BC QS PS LK PS RQ QP FJ HG RP AE PQ FB KJ PS QS RP .. .. SP PQ .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              101,
+              0,
+              15
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "BF",
+          "plan": "BF QS PS FJ .. RQ QP GK SP HD PS .. HG PQ QP IE PS SQ QP .. .. PQ QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              101,
+              3,
+              12
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "FB",
+          "plan": "FB QS PS FJ QS GF KL RS SQ .. QP .. .. PQ QS PS RP SQ PQ .. QP QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              2,
+              20
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "CD",
+          "plan": "CD QS QS CB PS FE RS GK SQ QS SP PQ PS QP QP SP PQ .. PS SQ QP .. QS SP",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              5,
+              4
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "GC",
+          "plan": "GC QS QS LK PS FE FJ RS SQ QS SP PQ .. QR RQ SP .. QP .. PS PS SQ QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              95,
+              4,
+              9
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "HD",
+          "plan": "HD QS RS GK PS PQ SP BF QS SP .. HL PS FJ PQ QS QP RP SQ PQ QS .. QS SP",
+          "score": {
+            "win": true,
+            "score": [
+              96,
+              5,
+              6
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FE",
+          "plan": "FE QS QS FJ PS CB RS GK SQ QP CG .. GF PQ QS QS IE PQ .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              3,
+              11
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "EI",
+          "plan": "EI QS RS GK PS PQ PS CB SP .. QP EF PS PR PR RS PQ .. RQ SP QP QS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              80,
+              9,
+              11
+            ],
+            "rows": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "IE",
+          "plan": "IE QS RS GK PS PQ PS FE SP CD QP BF PS .. PQ QS IJ RP .. SP PQ .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              97,
+              4,
+              11
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "FG",
+          "plan": "FG QS QS AB PS PS FJ RP SQ EA QP QS PQ QP PQ KL QP QS SQ .. SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              5,
+              16
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "GF",
+          "plan": "GF QS QS CB PS .. PS CD RP PQ KG GH QP DH RP CG .. PS .. PS .. RP .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              75,
+              8,
+              10
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "FJ",
+          "plan": "FJ PS RS GK SQ QS PS BA QP PQ RP QP QS AE PQ SQ PS QP PS .. RP .. .. PQ",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              7,
+              7
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "GH",
+          "plan": "GH QS QS AB PS FE RS LK SQ QP BC GK FJ PQ PS .. QP .. RQ .. QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              4,
+              9
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "HG",
+          "plan": "HG QS QS GK PS LK PS RS QP EA SP HL SQ SP PQ SP .. .. PR QR .. QP .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              84,
+              4,
+              6
+            ],
+            "rows": [
+              3,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "GK",
+          "plan": "GK QS QS LK PS FB PS RP SQ .. QP .. CD PQ PS .. QP .. PQ RP QS .. PQ ..",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              2,
+              8
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "KG",
+          "plan": "KG QS QS KL PS FJ PS RP SQ BF QP .. PS SQ QP LH PS SP PQ .. QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              3,
+              8
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "HL",
+          "plan": "HL QS QS AB PS GF RS FJ FE SQ BC DC DH QS EI QP .. SP PS .. PQ .. QS SP",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              10,
+              9
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "LH",
+          "plan": "LH QS QS GK PS FJ RS CB SQ FG QP AE PQ JI PQ QS .. .. QP RP QS PQ PQ ..",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              3,
+              8
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "IJ",
+          "plan": "IJ PS RS GK SQ QS PQ QS RP PQ CD .. QS GH QP SQ PS QP .. PS PQ RP QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              7,
+              8
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JI",
+          "plan": "JI QS PS AB PS GF QP CB PQ .. HL QP QS GK .. RS PQ .. .. SP QP QS PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              7,
+              9
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JK",
+          "plan": "JK QS QS AB PS GF PS RP SQ FE QP EI PQ CB QP .. PQ QS .. .. RQ .. .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              7,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "KL",
+          "plan": "KL QS QS AB PS FG FJ RS SQ QP GH BC PQ FE PS .. QP .. RQ .. QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              4,
+              10
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "legal": 47,
+      "wins": 31,
+      "checkpointStates": 27,
+      "tailPassWins": 0,
+      "lastOrder": [
+        {
+          "opening": "BA",
+          "lastOrderBy": 14
+        }
+      ],
+      "lateTransfers": 158,
+      "proof": [
+        {
+          "opening": "..",
+          "plan": ".. PS QS QP PS IE PS BC RQ SP QP KG QS PQ PQ SP QS QS PS SP SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "PQ",
+          "plan": "PQ QS QS QP PS IE PS BC RQ SP QP KG QS PQ PQ SP QS QS PS SP SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "PR",
+          "plan": "PR QS QS RP PS IE PS BC RQ SP QP KG QS PQ PQ SP QS QS PS SP SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "PS",
+          "plan": "PS GC QS QP PS EF PS LH RQ SP IE QP PS .. HG SP PQ SR QP SR RP SQ PR ..",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              5,
+              16
+            ],
+            "rows": [
+              2,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "QP",
+          "plan": "QP PS PS IE PS KJ QS BC RP SQ HD PS RP HL LK QP QS .. PQ SQ .. QS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              80,
+              6,
+              7
+            ],
+            "rows": [
+              3,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "QR",
+          "plan": "QR PS QS RP PS IE PS BC RQ SP QP KG QS PQ PQ SP QS QS PS SP SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "QS",
+          "plan": "QS GC PS IE PS CD QP RS PQ QP AB SQ PS QP AE PS RP .. QR PQ RQ .. .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              80,
+              4,
+              12
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "RP",
+          "plan": "RP PS PS CG PS DC QP QS IE QP KJ .. SP PQ HL SP PR SP PR .. PR QP .. RP",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              8,
+              9
+            ],
+            "rows": [
+              3,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "RS",
+          "plan": "RS GC PS IE PS .. QP QS QP DC KL SP PS HG PQ QS RP .. SP QP PQ QP PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              4,
+              17
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "SR",
+          "plan": "SR PR QR DC IJ CG SQ GK HD QR RP HL RP CB JK PR PQ QR RP PR RQ SR QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              103,
+              5,
+              4
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "AB",
+          "plan": "AB GC HG RQ HL EI CB CD HD FG PQ SQ .. QP RP QP PR QP .. PR PQ PR .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              75,
+              7,
+              23
+            ],
+            "rows": [
+              4,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "BA",
+          "plan": "BA DC .. RQ CG EI HL BF .. PQ QP GK JK QP EA .. PR QR PR RP SQ QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              93,
+              4,
+              21
+            ],
+            "rows": [
+              3,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "CB",
+          "plan": "CB QS QS CG PS IE RS DC SP PQ GF KJ KG QS SP QS PQ SP .. QS PS SQ .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              93,
+              8,
+              5
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "BF",
+          "plan": "BF DC .. RQ CG EI HL AB FG .. PQ SQ QP RP KG .. PQ .. QP QR RP .. PQ ..",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              4,
+              22
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "CD",
+          "plan": "CD QS QS IE PS KG PS RP SP PQ .. BC QS FE SP HL PS .. SP PQ .. PQ QS QP",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              4,
+              10
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "CG",
+          "plan": "CG QS PS QP PS LK IE RS SQ QS SP FJ .. BA QS PS SQ PS .. SP QS .. SP ..",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              4,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "GC",
+          "plan": "GC QS PS QP PS IE PS RP BF SQ QP KG PQ CD QP .. SP QS .. .. PS SQ QP PQ",
+          "score": {
+            "win": true,
+            "score": [
+              95,
+              4,
+              10
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "EF",
+          "plan": "EF DC .. RQ HD HL CG GF .. PQ QP EI .. QP PR PR SR .. QP .. RP QP RQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              3,
+              17
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "FE",
+          "plan": "FE PS QS QP RS HG PS PS QP KJ IE FG SQ LK QP FB .. .. PS PS RP SQ .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              6,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "EI",
+          "plan": "EI QS PS CG QS GF RS BC SQ DH QP .. PQ LH QP KJ PS .. QP PS SQ .. QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              3,
+              13
+            ],
+            "rows": [
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "IE",
+          "plan": "IE QS PS CG PS RQ QP GF RP HL HD LK PS SP KJ PQ .. PQ QS SP .. .. QS SP",
+          "score": {
+            "win": true,
+            "score": [
+              99,
+              4,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "FG",
+          "plan": "FG PS QS IE AE RQ QP HG SP BF PS KJ PS CD SP SP PQ RP PQ .. PQ .. QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              12,
+              6
+            ],
+            "rows": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening": "GF",
+          "plan": "GF DC .. RQ HL EI BA CB BF PQ .. QP JF QP EA KJ PR QR SP .. RP RQ QR RP",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              4,
+              18
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JF",
+          "plan": "JF PS QS QP PS IE PS BC RQ SP QP KG QS PQ PQ SP QS QS PS SP SQ PS .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              4,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "GH",
+          "plan": "GH QS QS IE PS LK BC RS SQ FG QP .. BF PQ PS AE QP .. RQ QP PS QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              92,
+              3,
+              6
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "HG",
+          "plan": "HG QS QS DC PS KJ PS BF RP SQ HD PS QP EF RQ KL QS .. SP PQ QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              94,
+              4,
+              6
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "GK",
+          "plan": "GK DC QS QS EF IE HG PS BA LK RP BF PS FG PQ SP QS QP SP .. PQ QS QP ..",
+          "score": {
+            "win": true,
+            "score": [
+              94,
+              10,
+              3
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "opening": "LH",
+          "plan": "LH QS QS IE PS PS GC EF QP KJ RQ PQ KL QP SQ SP JF QR SP .. .. SQ PR ..",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              7,
+              9
+            ],
+            "rows": [
+              2,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "IJ",
+          "plan": "IJ QS PS CG PS GF QS AB RP SQ JK PS QP HL .. LK PS RP PQ SP .. PS SQ QP",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              5,
+              20
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "JI",
+          "plan": "JI QS PS CG PS RQ QP GF RP HD EF HL PS SQ PQ QP QS .. PQ QS RP SQ QS SP",
+          "score": {
+            "win": true,
+            "score": [
+              89,
+              4,
+              9
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening": "KL",
+          "plan": "KL GC HG RQ CD IE GK EF .. BA BF CB PQ JF QP DH QP .. .. .. SR QR PR QP",
+          "score": {
+            "win": true,
+            "score": [
+              75,
+              7,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

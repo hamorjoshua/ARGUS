@@ -1,11 +1,14 @@
+export const rulesVersion=3, catalogSize=1152;
+export const targets=Object.freeze({"lesson":60,"standard":75,"distinction":90});
 export const game='ARGUS', horizon=24, checkpoint=4;
-export const rulesVersion=2;
 export const defaultPolicy='cap';
 const sites='ABCDEFGHIJKL', groups='PQRS', parties='UVW';
-export const references=[
+export const fixtures=[
   'EI QS QS HL PS GF RS EA SQ QS SP DC QP PS DH PS QP .. .. SP QS PQ PQ ..'.split(' '),
   ['KG','EI','IJ','PQ','HL','QP',...Array(18).fill('..')]
 ];
+export const references=[fixtures[0]];
+export const lesson=fixtures[1];
 const start='3100 1201 0121 0013 2011 1220 0112 1102 2200 1012 0130 2020'.split(' ');
 const allEdges=[];
 for(let i=0;i<12;i++) {
@@ -16,9 +19,15 @@ export function scenario(seed,policy=defaultPolicy) {
   if (!['unit','cap'].includes(policy)) throw new RangeError('Unknown redistribution policy');
   // Rotate rows as blocks and offset each row on the fixed grid.
   const k=seed*101%192;
+  // A ring of six alternatives exchanges one founding population across
+  // rows. The original row rotations and offsets still give 192 layouts.
+  const source=start.slice();
+  const swap=[[0,0],[0,4],[1,6],[2,8],[3,11],[5,9]][(Math.floor(seed/192)+seed%192)%6];
+  const [a,b]=swap;
+  [source[a],source[b]]=[source[b],source[a]];
   return {policy,rows:Array.from({length:12},(_,i)=>{
     const row=Math.floor(i/4), shift=Math.floor(k/3/4**row)%4;
-    return start[(row+k%3)%3*4+(i+shift)%4];
+    return source[(row+k%3)%3*4+(i+shift)%4];
   })};
 }
 export function initial(z) {
@@ -116,6 +125,7 @@ export function response(s,p,observe) {
     return points;
   }
   let best,greedy;
+  const threats=[];
   for (const m of choices) {
     const nextMark=movedMark(s.bids[p],s.freeze[p],m);
     const a=transfer(s.bids,s.a,p,m), now=value(a);
@@ -128,12 +138,20 @@ export function response(s,p,observe) {
     }
     undo(s.bids,p,m);
     const both=now+later, plan={m,a,now,both,followUp};
+    if(observe){
+      // The first move is undone above. Recreate each line on a scratch ledger.
+      const trial=s.bids.map(row=>row.slice());
+      const immediate=transfer(trial,s.a,p,m);
+      const end=transfer(trial,immediate,p,followUp);
+      const gained=[...groups].filter((_,j)=>end[j]===p && immediate[j]!==p).join('');
+      threats.push({first:m,followUp,gained});
+    }
     if(!greedy || now>greedy.now) greedy=plan;
     if(!best || both>best.both || (both===best.both && now>best.now)) best=plan;
   }
   if(observe) {
     const result=x=>({affiliations:x.a,seats:seats(s,x.a)});
-    observe({before:structuredClone(s),actor:parties[p],legal:choices,action:best.m,
+    observe({before:structuredClone(s),actor:parties[p],legal:choices,threats,action:best.m,
       guess:greedy.m,actual:result(best),predicted:result(greedy),now:best.now,total:best.both,followUp:best.followUp});
   }
   return best.m;
@@ -171,9 +189,11 @@ export function step(prev,m,t,z,observe) {
 function counts(owners) {
   return [0,4,8].map(i=>owners.slice(i,i+4).filter(x=>x===0).length);
 }
-export function verdict(s) {
+export function verdict(s,level='standard') {
+  if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
+  const target=targets[level];
   const rows=counts(s.past);
-  return {win:s.score[0]>=60 && s.score[0]>Math.max(...s.score.slice(1)) && Math.min(...rows)>=2,
+  return {win:s.score[0]>=target && s.score[0]>Math.max(...s.score.slice(1)) && Math.min(...rows)>=2,
     score:s.score,rows};
 }
 export function rank(s,t) {
@@ -183,3 +203,6 @@ export function rank(s,t) {
     (t>19?9:1.4)*Math.min(...rows)+s.a.filter(x=>!x).length;
 }
 export const key = s=>JSON.stringify(s);
+
+// Previously published stress plan, retained for comparisons.
+export const previousPlan='EI QS QS HL PS GF RS EA SQ QS SP DC QP PS DH PS QP .. .. SP QS PQ QP ..'.split(' ');
