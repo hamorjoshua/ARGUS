@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Winter Parliament · Guild Assembly</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f35;--green:#165746;--paper:#f6f2e7;--line:#c9c6b8;--rust:#8d3a20}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:16px 14px 36px}
+header,.spread,form,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:10px}
+h1,h2{font:normal 1.65rem/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}
+h2{font-size:1.3rem}
+p{margin:9px 0}
+small,label,.label{font-size:.82rem;font-weight:600}
+button,select,input{font:inherit;color:inherit;min-height:44px;padding:6px 10px;border:1px solid #868d80;background:#fffef8;border-radius:5px}
+button,select,summary{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b65c23;outline-offset:2px}
+input{width:5.2rem}
+select{display:block;width:100%;margin:5px 0}
+#score{margin:15px 0 10px;font-variant-numeric:tabular-nums}
+#map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#cadbd8;padding:7px;border-radius:6px}
+.island{padding:7px 9px;background:#fffef8;border-radius:4px;border:1px solid #b4c9c6;font-size:.88rem}
+.island b{font:600 1.22rem Georgia,serif}
+.island.mine{background:#e0efe3;border-color:var(--green);color:#104538}
+.people{font:.87rem/1.65 ui-monospace,monospace;letter-spacing:.02em}
+.hall{display:block;min-height:1.25em;font-size:.78rem;color:var(--rust);font-weight:700}
+#ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border-block:1px solid var(--line);padding:8px 0;font-size:.88rem}
+#ledger b,#ledger small{display:block}
+#order{margin-top:16px}
+#forecast{padding:10px 12px;background:#e8e5d9;border-left:3px solid #686e61;margin:10px 0}
+#forecast strong,#finish{display:block;color:var(--rust)}
+#commit{background:var(--green);color:white;border-color:var(--green);flex:1;min-width:7rem;font-weight:600}
+#finish{font-weight:bold}
+details{margin-top:14px;border-top:1px solid var(--line)}
+summary{padding:12px 0;font-weight:600;color:var(--green)}
+details p{margin-top:0}
+@media(max-width:460px){
+  main{padding:12px 10px 24px}
+  #map{padding:4px;gap:4px}
+  .island{padding:4px}
+  .people{font-size:clamp(.68rem,3.65vw,.87rem);letter-spacing:0}
+  #ledger{font-size:.8rem}
+  .hall{font-size:.7rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><small>The Winter Parliament</small><h1>Guild Assembly</h1></div>
+  <form id="deal">
+    <label for="seed">Seed</label>
+    <input id="seed" type="number" min="0" max="1151" value="195" required>
+    <button id="start" disabled>New game</button>
+  </form>
+</header>
+<p id="status" role="alert">Loading the assembly…</p>
+<section id="game" hidden>
+  <div class="spread" id="score"><h2 id="period"></h2><b id="points"></b></div>
+  <p>You play U. Lead with 75+ points and win two seats in each row, including a guild hall.</p>
+  <div id="map" aria-label="Island seats"></div>
+  <p class="label">Island · seat owner &nbsp; / &nbsp; Members in P, Q, R, S order</p>
+  <div id="ledger"></div>
+  <small>Guild · allegiance &nbsp; / &nbsp; Pledges from U, V, W</small>
+  <div id="order">
+    <label for="move">Draft an order</label>
+    <select id="move"></select>
+    <div id="forecast" aria-live="polite"></div>
+  </div>
+  <p id="finish" role="status"></p>
+  <div class="actions">
+    <button id="undo">Undo</button>
+    <button id="commit">Confirm</button>
+    <button id="lesson">Last crossing</button>
+  </div>
+  <details>
+    <summary>How crossings and votes work</summary>
+    <p>Each guild puts its hall on the island with the most members. A tie leaves it without a hall. Win that island’s seat to represent its row. Several guilds may share one hall site.</p>
+    <p>A boat carries one member of every guild present at the origin, then shuts that strait forever. Wait or move a pledge to accept the automatic boat. Direct a boat to choose the route yourself. After period 17, only pledges can change hands.</p>
+    <p>The most pledges wins a guild. A tied incumbent stays. Without an incumbent among the leaders, the guild is independent. Each island’s largest bloc wins its seat. A tie or independent win leaves a vacancy.</p>
+    <p>V replies in odd periods, W in even ones. After the last crossing each challenges the opposing slate with the most points. The preview includes the reply.</p>
+    <p>Every fourth period, each seat scores one point plus one for holding it at the previous vote. A bid above three in the strongest guild then gives up a pledge to the weakest, capping that bid through the next vote.</p>
+  </details>
+</section>
+</main>
+<script type="module" src="assembly.mjs"></script>
+</body>
+</html>

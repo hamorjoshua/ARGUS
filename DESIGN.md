@@ -14,6 +14,15 @@ A district that loses its final connection keeps exactly the same population for
 
 **Baseline.** The board, movement amounts, rival preferences, timing and scoring below are a reproducible starting scenario. Values are provisional. Connections close permanently and allegiance changes apply across the map. Standard uses mixed crossings. The single-guild trial below tests deliberate concentration.
 
+### Guild Assembly
+
+The [browser game](assembly.html) uses `assembly-1`. Start from the rules 3 board, mixed crossings, pledge cap, targets and review schedule below. Two changes apply.
+
+1. Each guild has a hall at its uniquely largest settlement. Ties leave the guild without a hall. A site can host several halls and still awards just one seat. At the final vote, at least one of U’s two or more seats in **each** row must host a hall. The local seat winner represents the hall regardless of which slate the guild endorses. This requirement applies at every target level.
+2. From period 18 each rival evaluates its own utility minus the same utility calculated for its highest-scoring opponent. Choose the opponent using the latest cumulative scores, breaking ties in U, V, W order. Evaluate both steps against that opponent. Commit one reply.
+
+Use [dealAssembly](tools/balance/assembly.mjs) with the [Assembly proofs](docs/balance/ARGUS-assembly.json) for this mode. It replays the requested seed before dealing. The shared dealer, teaching fixtures and worked campaign below use rules 3.
+
 ### Core scenario generation
 
 Choose the original population or exchange the founding populations at A/E, B/G, C/I, D/L or F/J. Rotate the three rows as a block, then offset each row independently on the fixed grid. Preserve all twelve populations, global guild totals, straits, initial influence, review dates and the cap through the following vote.
@@ -182,7 +191,7 @@ Save the period, 12 population vectors, open edge IDs, three influence vectors, 
 
 Run `npm run winter -- single 0 FGQ` to send one Q delegate from F to G. A booking uses the whole period and seals the strait. The automatic crossing stays mixed. Append further orders to the command to continue. Use `mixed` for the normal campaign and omit the guild letter. In `double` and `challenge` bookings are single-guild. After period 17 the first variant executes the rival’s planned second move before the vote. The second variant evaluates both the rival’s position and the damage to its highest-scoring opponent, taking one action. Neither variant lifts the redistribution cap.
 
-The [full comparison](docs/Balance-Findings.md) found more coasting with double replies. Standard retains mixed boats and one reply. A single booking lets a player concentrate a guild. A reason to care about directing it is still missing. In a separate [reading exercise](rival.html), V can challenge the leader from the start. Its motive stays fixed for the case.
+The [full comparison](docs/Balance-Findings.md) found more coasting with double replies. Standard retains mixed boats and one reply. Use `npm run winter -- assembly 195` for the hall mandate and late challenge together. In a separate [reading exercise](rival.html), V can challenge the leader from the start. Its motive stays fixed for the case.
 
 ### Longer campaign experiment
 
