@@ -75,11 +75,23 @@ el('wait').onclick=()=>choose('..');
 
 function lane(state,i,offset,route,auto){
   const edge=sites[i]+sites[i+offset];
-  const active=route?.edge===edge,ghost=auto?.edge===edge;
+  const active=route?.edge===edge,ghost=auto?.edge===edge&&auto.origin;
   const ice=!state.edges.includes(edge);
-  return `<i aria-hidden="true" class="lane ${offset===4?'south':'east'} ${active?'chosen':''} ${ice?'ice':''}">
-    ${ghost?'<i class="ship phantom"></i>':''}
+  return `<i aria-hidden="true" data-edge="${edge}" class="lane ${offset===4?'south':'east'} ${active?'chosen':''} ${ice?'ice':''}">
+    ${ghost?`<i class="ship phantom" data-direction="${offset===4?auto.origin===edge[0]?'↓':'↑':auto.origin===edge[0]?'→':'←'}"></i>`:''}
     ${active&&sites.includes(move[0])?'<i class="ship"></i>':''}</i>`;
+}
+// Reserve the width of each knot first. Equal bids touch, and the
+// remaining length of the rope measures distance from the leading bid.
+function rope(state,g,j){
+  const bids=state.bids.map((row,k)=>({party:k,n:row[j]})).sort((a,b)=>b.n-a.n);
+  const high=bids[0].n;
+  return bids.map(({party,n},index)=>{
+    const lock=state.freeze[party];
+    const clamp=lock?.origin===g?`<em class="clamp" title="Cap ${lock.limit} through ${lock.through}"></em>`:'';
+    const position=(high-n)/Math.max(3,high);
+    return `<i class="party${party}" style="--pos:${position};--index:${index}">${slates[party]}${n}${clamp}</i>`;
+  }).join('');
 }
 function drawMap(state,route,finished=false,auto=null){
   const owners=seats(state),halls=guildHalls(state),top=leaders(state);
@@ -90,7 +102,10 @@ function drawMap(state,route,finished=false,auto=null){
     return `data-token="${x}" aria-pressed="${pending?x===pending:move.includes(x)}"
       ${enabled?'':'disabled'} ${target?'data-target':''}`;
   };
-  el('caption').textContent=(finished?'Final':current?'Current':'After reply')+' · '+state.edges.length+' straits left';
+  const open=(route?before:state).edges.length;
+  const stage=finished?'Final':current?'Current':'After reply';
+  el('caption').innerHTML=`${stage} · ${open?open+' period'+(open===1?'':'s')+' to freeze':'Frozen'}
+    <span class="winter" aria-hidden="true" style="--open:${100*open/17}%"></span>`;
   el('compare').textContent=current?'Preview':'Current';
   el('map').style.setProperty('--frost',(17-state.edges.length)*1.9+'px');
   el('map').innerHTML=state.n.map((population,i)=>{
@@ -104,11 +119,12 @@ function drawMap(state,route,finished=false,auto=null){
         `<i class="pawn ${moving&&!k?'outlined':''} ${ghosts&&!k?'gone':''}"></i>`).join('');
       return `<span class="${guilds[j]}">${pawns}</span>`;
     }).join('');
-    const badge=resident.map(g=>`<b class="${g}">${g}</b>`).join('')+(ties.length?' ='+ties.join(''):'');
+    const flag=g=>`<b class="banner ${g}">${g}</b>`;
+    const badge=resident.map(flag).join('')+ties.map(g=>`<span class="tie" title="${g} tied">${flag(g)}${flag(g)}</span>`).join('');
     const description=[site,islands[i],owner==='–'?'vacant':owner,...population.map((n,j)=>n+' '+trades[j]),
       ...resident.map(g=>g+' hall'),...ties.map(g=>g+' tied')].join(', ');
     return `<div class="berth">
-      ${i%4===3?'':lane(before,i,1,route,auto)}${i>=8?'':lane(before,i,4,route,auto)}
+      ${i%4===3?'':lane(route?before:state,i,1,route,auto)}${i>=8?'':lane(route?before:state,i,4,route,auto)}
       <button class="island party${owners[i]}" data-site="${site}" ${token(site)}
         title="${description}" aria-label="${description}" style="--x:${i%3*50}%;--y:${resident.length?50:0}%">
         <span class="coast"><b class="flag">${owner}</b>${islands[i]}</span>
@@ -122,10 +138,10 @@ function drawMap(state,route,finished=false,auto=null){
   }).join('');
   el('ledger').innerHTML=`<h2>Guilds <small>${finished?'Final pledges':'Tap or drag between ropes'}</small></h2>
     <div class="guilds">${[...guilds].map((g,j)=>{
-      const knots=state.bids.map((b,k)=>`<i class="party${k}">${slates[k]} ${b[j]}</i>`).join('');
+      const knots=rope(state,g,j);
       return `<button class="${g}" ${token(g)} aria-label="${g} ${trades[j]}, leads ${slates[state.a[j]]}, pledges U V W ${state.bids.map(b=>b[j]).join(' ')}">
         <b>${g} ${trades[j]}</b><span>${knots}</span>
-        <strong>${state.freeze[0]?.origin===g?'<i class="clamp"></i>':''}${slates[state.a[j]]}</strong></button>`;
+        <strong>${slates[state.a[j]]}</strong></button>`;
     }).join('')}</div>`;
 }
 function preview(){
@@ -155,7 +171,7 @@ function preview(){
   const response=reply.action==='..'?'waits':'pledges '+reply.action[0]+' → '+reply.action[1];
   const vote=period%4===0;
   el('selection').textContent=pending?(sites.includes(pending)?'Sail from ':'Pledge from ')+pending+' → pick destination':
-    label(move)+(auto&&!sites.includes(move[0])?' · Packet '+auto.text:'');
+    move==='..'&&auto?'Packet '+auto.text:label(move);
   el('commit').disabled=!!pending;
   el('wait').setAttribute('aria-pressed',!pending&&move==='..');
   el('forecast').textContent='Reply · '+reply.actor+' '+response+' · '+hallCount(after)+'/3 hall rows'+(vote?' · '+points(after):'');
@@ -166,7 +182,7 @@ function preview(){
   const census=(current?state:after).n.map((pop,i)=>
     `<span>${sites[i]} · ${pop.join(' / ')}</span>`).join('');
   el('record').insertAdjacentHTML('beforeend',`<p>${current?'Current':'Projected'} island counts · P / Q / R / S</p><div class="census">${census}</div>`);
-  el('commit').textContent=blocked.length?'Play anyway':sites.includes(move[0])?'Set sail · '+route.text:move==='..'?'Let it pass':'Tie pledge · '+move[0]+' → '+move[1];
+  el('commit').textContent=blocked.length?'Play anyway':sites.includes(move[0])?'Set sail':move==='..'?'Let it pass':'Tie pledge';
 }
 
 function points(state){
@@ -206,28 +222,66 @@ function render(){
 }
 
 
+// One short, decaying burst. Silent if Web Audio is unavailable.
+let audio;
+function crack(){
+  if(!audio||audio.state!=='running')return;
+  const sample=audio.createBuffer(1,Math.floor(audio.sampleRate*.105),audio.sampleRate);
+  const wave=sample.getChannelData(0);
+  for(let i=0;i<wave.length;i++)wave[i]=.18*(Math.random()-.5)*Math.exp(-5*i/wave.length);
+  const source=audio.createBufferSource();
+  source.buffer=sample;
+  source.connect(audio.destination);
+  source.start();
+}
 el('commit').onclick=()=>{
   const before=history.at(-1);
   let reply;
-  const after=step(before,move,history.length,board,e=>{reply=e.action});
+  const after=step(before,move,history.length,board,e=>{reply=e});
   const route=crossing(before,after);
   const token=x=>document.querySelector('[data-token="'+x+'"]');
-  play((fly,animate)=>{
-    if(route?.origin){
-      const from=token(route.origin),to=token(route.dest);
-      fly(from,to,'<i class="ship"></i>',0,560);
-      before.n[sites.indexOf(route.origin)].forEach((v,j)=>{
-        if(v)fly(from,to,'<i class="pawn '+guilds[j]+'"></i>',120+j*55,475);
-      });
-      animate(document.querySelector('.chosen'),[{background:'#fefefe',opacity:0},{background:'#eaffff',opacity:1}],360,450);
+  play(el('map'),({at,fly,animate})=>{
+    drawMap(before,null);
+    if(route){
+      try{if(window.AudioContext)audio??=new AudioContext()}catch{/* Visual crack only. */}
+      const lane=document.querySelector('[data-edge="'+route.edge+'"]');
+      if(route.origin){
+        const from=token(route.origin),to=token(route.dest);
+        fly(from,to,'<i class="ship"></i>',0,315);
+        before.n[sites.indexOf(route.origin)].forEach((v,j)=>{
+          if(v)fly(lane,to.querySelector('.'+guilds[j]),`<i class="pawn ${guilds[j]}"></i>`,232+22*j,168);
+        });
+      }
+      at(420,()=>{lane.classList.add('ice','closing');crack()});
+      animate(lane,[{clipPath:'inset(0 49%)'},{clipPath:'inset(0)'}],174,420);
     }
-    if(guilds.includes(move[0]))fly(token(move[0]),token(move[1]),'<i class="knot"></i>',0,400);
-    if(reply!=='..')fly(token(reply[0]),token(reply[1]),'<i class="knot"></i>',510,400);
-    const was=seats(before);
-    seats(after).forEach((who,i)=>{
-      if(who!==was[i])animate(document.querySelectorAll('.chair')[i],[{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],310,630);
+    function tug(action,party,start){
+      if(!guilds.includes(action[0]))return;
+      const [from,to]=[...action].map(g=>token(g).querySelector('.party'+party));
+      fly(from,to,'<i class="knot"></i>',start,205);
+      for(const knot of [from,to]){
+        animate(knot.parentElement,[{translate:'0'},{translate:'-10px'},{translate:'3px'},{translate:'0'}],225,start);
+      }
+    }
+    tug(move,0,55);
+    const was=seats(before),oldHalls=guildHalls(before),halls=guildHalls(after);
+    const changed=seats(after).flatMap((who,i)=>who!==was[i]||oldHalls.includes(i)!==halls.includes(i)?[i]:[]);
+    const flip=(a,b)=>changed.forEach(i=>animate(document.querySelectorAll('.chair')[i],
+      [{transform:'rotateX('+a+'deg)'},{transform:'rotateX('+b+'deg)'}],104));
+    at(500,()=>flip(0,90));
+    halls.forEach((site,j)=>{
+      const old=oldHalls[j],g=guilds[j];
+      const from=old===null?token(g):token(sites[old]),to=site===null?token(g):token(sites[site]);
+      const banner=`<b class="banner ${g}">${g}</b>`;
+      if(site!==old)fly(from,to,banner,515,275);
+      if(site!==null&&was[site]!==seats(after)[site])
+        fly(to,document.querySelectorAll('.chair')[site],banner,550,235);
     });
-    animate(el('chamber'),[{filter:'brightness(1.2)'},{filter:'none'}],300,650);
+    at(605,()=>{
+      drawMap(after,null);
+      flip(-90,0);
+      tug(reply.action,slates.indexOf(reply.actor),0);
+    });
   },()=>{history.push(after);render()});
 };
 el('undo').onclick=el('reopen').onclick=()=>{
