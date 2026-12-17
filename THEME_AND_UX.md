@@ -12,6 +12,8 @@ Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Winte
 
 Twelve islands are choosing a winter parliament. Four guilds send delegates. As each strait closes, its last packet carries one delegate from every guild present at the departing island. To book a crossing is to move your opponents too.
 
+In the single-guild experiment add a booking slip after the player chooses a direction. Show each eligible guild, its count left behind and who gets the destination if allegiance holds. A preview of the same transfer under a new allegiance should stay one tap away. Keep the boat icon out of the political ledger after the freeze.
+
 Overcrowded harbours force the last crossings before the ice. The packet sails across the open strait with the greatest difference in crowds, toward the emptier shore.
 
 The guilds endorse slates over the telegraph. A bargain with the pilots can change the vote in four halls long after their boats have been hauled ashore. Six divisions reward winning seats and keeping them. The winter government needs support in all three island chains.
@@ -61,6 +63,8 @@ Drift changes from League to Civic. Four seats switch to Civic and Cairn falls v
 A wash of party color encourages the player to remember Drift as a permanently blue island. Let the island carry a stable name and four little guild counts. Give the seat to a removable printed mark. Use one set of signs for professions and another for parties.
 
 ### Two ways to read the same change
+
+In the [motive trial](rival.html) keep the four pledge totals beside the map. When no seats change, highlight the pledge that moved and ask which guild a second transfer could take. Treat that second step as conditional. A vote, cap or intervening order can invalidate it.
 
 Tap a strait to see the passenger list, the group left behind and the seats that change before the rival acts. Tap a guild and trace its holdings across every hall, including isolated ones. In both views the same place occupies the same pixels.
 

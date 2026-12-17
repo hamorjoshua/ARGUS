@@ -1,0 +1,137 @@
+{
+  "game": "ARGUS",
+  "version": 3,
+  "rule": "V looks one transfer beyond the immediate vote.",
+  "motives": [
+    "Build the strongest delegation for V.",
+    "Widen the gap against the strongest opponent, even at a cost to V."
+  ],
+  "deck": [
+    {
+      "seed": 2,
+      "profile": 0,
+      "orders": [
+        "EI",
+        "QS",
+        "QS",
+        "HL",
+        "PS",
+        "GF",
+        "RS",
+        "EA",
+        "SQ",
+        "QS",
+        "SP",
+        "DC",
+        "QP",
+        "PS",
+        "KJ"
+      ],
+      "events": [
+        {
+          "t": 7,
+          "context": "Points U/V/W 5/0/2. V pledges P/Q/R/S 0/1/2/4.",
+          "options": [
+            {
+              "label": "Q → R",
+              "impact": "V pledges P/Q/R/S 0/0/3/4. Seats U/V/W 6/2/0. If unanswered, no stronger second move."
+            },
+            {
+              "label": "Q → S",
+              "impact": "V pledges P/Q/R/S 0/0/2/5. Seats U/V/W 4/0/3. If unanswered, RS could take S."
+            }
+          ]
+        },
+        {
+          "t": 13,
+          "context": "Points U/V/W 23/2/7. V pledges P/Q/R/S 3/0/2/2.",
+          "options": [
+            {
+              "label": "P → R",
+              "impact": "V pledges P/Q/R/S 2/0/3/2. Seats U/V/W 4/0/4. If unanswered, PR could take R."
+            },
+            {
+              "label": "P → S",
+              "impact": "V pledges P/Q/R/S 2/0/2/3. Seats U/V/W 4/0/4. If unanswered, PS could take S."
+            }
+          ]
+        },
+        {
+          "t": 15,
+          "context": "Points U/V/W 23/2/7. V pledges P/Q/R/S 2/0/3/2.",
+          "options": [
+            {
+              "label": "P → R",
+              "impact": "V pledges P/Q/R/S 1/0/4/2. Seats U/V/W 5/2/1. If unanswered, no stronger second move."
+            },
+            {
+              "label": "R → P",
+              "impact": "V pledges P/Q/R/S 3/0/2/2. Seats U/V/W 4/0/5. If unanswered, RP could take P."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "profile": 1,
+      "orders": [
+        "EI",
+        "QS",
+        "QS",
+        "HL",
+        "PS",
+        "GF",
+        "RS",
+        "EA",
+        "SQ",
+        "QS",
+        "SP"
+      ],
+      "events": [
+        {
+          "t": 5,
+          "context": "Points U/V/W 6/0/2. V pledges P/Q/R/S 0/2/2/3.",
+          "options": [
+            {
+              "label": "Q → R",
+              "impact": "V pledges P/Q/R/S 0/1/3/3. Seats U/V/W 6/0/3. If unanswered, SR could take R."
+            },
+            {
+              "label": "Q → S",
+              "impact": "V pledges P/Q/R/S 0/1/2/4. Seats U/V/W 6/0/3. If unanswered, RS could take S."
+            }
+          ]
+        },
+        {
+          "t": 7,
+          "context": "Points U/V/W 6/0/2. V pledges P/Q/R/S 0/1/2/4.",
+          "options": [
+            {
+              "label": "Q → R",
+              "impact": "V pledges P/Q/R/S 0/0/3/4. Seats U/V/W 6/2/1. If unanswered, no stronger second move."
+            },
+            {
+              "label": "Q → S",
+              "impact": "V pledges P/Q/R/S 0/0/2/5. Seats U/V/W 5/0/5. If unanswered, RS could take S."
+            }
+          ]
+        },
+        {
+          "t": 11,
+          "context": "Points U/V/W 16/0/9. V pledges P/Q/R/S 0/0/3/4.",
+          "options": [
+            {
+              "label": "S → Q",
+              "impact": "V pledges P/Q/R/S 0/1/3/3. Seats U/V/W 1/6/1. If unanswered, SQ could take Q."
+            },
+            {
+              "label": "Wait",
+              "impact": "V pledges P/Q/R/S 0/0/3/4. Seats U/V/W 1/6/1. If unanswered, no stronger second move."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

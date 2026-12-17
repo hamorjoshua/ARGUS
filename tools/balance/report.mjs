@@ -35,6 +35,18 @@ export function render(){
   const b=report(''),s=report('-stress'),v=report('-validation'),shelf=read('scenarios.json');
   if([b,s,v].some(x=>x.version!==g.rulesVersion) || shelf.rules!==g.rulesVersion)throw Error('Refresh the evidence');
   const held=s.strict.heldOut;
+  const full=['MIDAS','ARGUS'].includes(id),key=full?'-certified':'-cover';
+  const audit=report(key);
+  const count=full?audit.standard:(audit.verified??audit.replayed);
+  const population=g.catalogSize.toLocaleString('en-US');
+  const command=full?'audit':'cover';
+  const study={
+    ATLAS:'Run `npm run bench` to remove Age and to silence frontier judges one at a time. The six proof files are indexed by founding dates. The cover command replays all of them. The much slower rebuild command searches from scratch and writes a separate report.',
+    THEMIS:'The cover command rebuilds a solution for every calendar, reusing only identical prefixes. It also computes a first-round bound for the previous founding orders.',
+    ARGUS:'Use `npm run straits` for all nine treatments, `npm run straits -- --check` to replay, `npm run depth` for the first 16 boards and `npm run automatic` to look further for no-booking wins. Try `npm run winter -- single 0 FGQ` to book just one guild.',
+    MIDAS:'Use `npm run alternatives` for fresh searches with restricted privileges, a four-district objective and the founder comparison.',
+    DAEDALUS:'Use `npm run head` to test both draw orders and inspect the full-production bound. The cover command builds a per-clock dictionary and replays a Standard route on each seed.'
+  };
   const play=shelf.boards;
   const doc=readFileSync(file('DESIGN.md'),'utf8');
   const goal=doc.split('\n').find(x=>x.startsWith('Lesson '));
@@ -49,6 +61,11 @@ export function render(){
     '## Provisional targets',
     goal,
     'All additional victory tests still apply. The [trial set](scenarios.json) uses '+play.length+' of '+g.catalogSize.toLocaleString('en-US')+' possible generator inputs. Each has two [verified routes](docs/balance/'+id+'-routes.json) with different opening orders and different positions at turn '+g.checkpoint+'. In this set '+play.filter(x=>x.distinctionVerified).length+' boards have a recorded Distinction route. An unverified medal can still be possible.',
+    '## Generated campaigns',
+    'A legal Standard route was verified for **'+count.toLocaleString('en-US')+' of '+population+'** inputs. See [the full result](docs/balance/'+id+key+'.json). The 12 training fixtures serve a different purpose. The full check includes every seed, even when a particular strategy makes it easy.',
+    'Use `npm run deal -- 0` with any seed in range. The dealer checks the exact board and withholds the solution. A verified Distinction is sufficient evidence to offer it. A missing medal is inconclusive. A failed check never replaces a requested seed. Run `npm run '+command+'` for the full catalogue.'+(full?'':' The separate `npm run audit` stores the 480 evaluation routes.'),
+    study[id],
+    ...(['MIDAS','ARGUS','THEMIS'].includes(id)?['Try [reading a rival](rival.html) with a fresh player. Keep the [paper key](READING.md) aside. Use `npm run reading` to regenerate both cases. The two motives are an experiment. Published scores use the usual rivals.']:[]),
     '## Reproduce the checks',
     'Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.',
     ['```sh','npm test','npm run balance','npm run balance -- --start=0 --count=5 --width=48 --json=docs/balance/'+id+'.json',
@@ -63,7 +80,7 @@ export function render(){
     '## Can a plan travel?',
     'Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on '+held.total+' other boards produced **'+held.wins+' wins**, '+held.losses+' losses and '+held.illegal+' illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.',
     'Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.',
-    'Independent searches verified wins on '+v.verified+' of the first '+v.checked+' evaluation boards. On those boards '+mode+' produced '+v.wins+' wins, '+v.legalLosses+' losses and '+v.illegal+' illegal continuations. The [independent lines](docs/balance/'+id+'-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.',
+    'Independent searches verified wins on '+v.verified+' of the first '+v.checked+' evaluation boards. On those boards '+mode+' produced '+v.wins+' wins, '+v.legalLosses+' losses and '+v.illegal+' illegal continuations. The [independent lines](docs/balance/'+id+'-validation.json) let a reviewer replay an alternative when a script fails. The full catalogue audit above checks existence separately.',
     '## First play',
     field(),
     '## Reading the results',

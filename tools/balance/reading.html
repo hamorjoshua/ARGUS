@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading a rival</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e5;color:#202d2f;font:16px/1.5 system-ui,sans-serif;--accent:#20534a;--light:#e1ebe2}
+main{max-width:590px;margin:auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid;padding-bottom:10px}
+small,.mark{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.09;margin:18px 0 10px}
+h1{font-size:37px;letter-spacing:-.045em}h2{font-size:25px}h3{font-size:20px}
+p{margin:8px 0 13px}
+button{background:#fffdf7;color:inherit;border:1px solid #afac9d;border-radius:5px;min-height:48px;padding:12px;margin:4px 0;font:inherit;text-align:left;width:100%;cursor:pointer}
+button:focus-visible{outline:3px solid #bc6923;outline-offset:2px}
+button[aria-pressed=true]{background:var(--light);border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+button span{display:block;font:24px Georgia,serif;color:var(--accent);margin:5px 0}
+button.primary{margin-top:15px;background:var(--accent);color:white;border-color:var(--accent);text-align:center;font-weight:650}
+button:disabled{background:#ddd9cc;color:#605d52;border-color:transparent;cursor:auto}
+header button{background:transparent;width:auto;font-size:14px;padding:6px 10px}
+article{border-top:1px solid #b4b7ab;padding:12px 0 4px;margin-top:16px}
+.option{padding:10px 12px;border-left:3px solid #d9d5c8;margin:6px 0;background:#fffdf7}
+.option b{display:block;margin:0 0 4px}
+.actual{border-left-color:var(--accent);background:var(--light)}
+.line{display:flex;gap:6px}.line button{text-align:center;flex:1}
+.note{color:#4c5654;font-size:14px}
+details{margin:12px 0}summary{cursor:pointer;padding:9px 0;color:var(--accent)}
+ul{margin:6px 0;padding-left:20px}li{margin-bottom:6px}
+</style></head>
+<body><main><header><div class="mark">Council records &nbsp; / &nbsp; 01</div><button id="reset">Start over</button></header>
+<section id="page" tabindex="-1"></section></main>
+<script id="decks" type="application/json">%%DECKS%%</script>
+<script>
+const decks=JSON.parse(document.getElementById('decks').textContent);
+const names={MIDAS:'A Name in Stone',ARGUS:'The Winter Parliament',THEMIS:'Until Further Notice'};
+const guidance={
+ MIDAS:'You are U. The last patron to sign owns the whole stack. Taking a project pays its old patron one coin. If any building is unfinished at a deadline, every owner in its district takes the blame.',
+ ARGUS:'You are U. One pledge moves between guilds P, Q, R and S. A transfer such as RS moves one from R to S. A guild changing sides can flip many seats. The possible second move assumes you leave the threat unanswered.',
+ THEMIS:'North acts before South. L raises reserves, R pumps water and T moves water. The number of shifts on North’s order limits South’s next order. South also executes the order it inherits. Lower water is better.'
+};
+const prompts={MIDAS:'Which project would you leave open for V?',THEMIS:'Which order will South inherit, and how many crews can it call?',ARGUS:'Which guild would you defend before the vote?'};
+const page=document.getElementById('page');
+const show=html=>{page.innerHTML=html;page.focus();window.scrollTo(0,0)};
+const reset=document.getElementById('reset');
+function menu(){
+ document.body.style.removeProperty('--accent');
+ show('<h1>Reading a rival</h1><p>Watch two choices by one rival. Work out what they care about, then call their next move.</p>'+
+ decks.map((d,i)=>'<button id="g'+i+'"><small>'+d.game+'</small><span>'+names[d.game]+'</span>'+d.rule+'</button>').join('')+
+ '<p class="note">Two cases per game. Each case follows one consistent motive. Answers stay here until you start over or close the page.</p>');
+ decks.forEach((d,i)=>document.getElementById('g'+i).onclick=()=>start(i,Math.floor(Math.random()*2)));
+}
+function start(index,caseNo){
+ const d=decks[index],x=d.deck[caseNo],third=x.events[2],game=d.game;
+ const orders=x.events.map(()=>Math.random()<.5?[0,1]:[1,0]);
+ const picks=[null,null,null];
+ document.body.style.setProperty('--accent',{MIDAS:'#793f29',THEMIS:'#13574f',ARGUS:'#2d4765'}[game]);
+ const history=x.events.slice(0,2).map((e,i)=>'<article><small>Record '+(i+1)+' · Turn '+e.t+'</small><p>'+e.context+'</p>'+
+ orders[i].map(j=>'<div class="option '+(j===x.profile?'actual':'')+'"><small>'+(j===x.profile?'Chose':'Passed over')+'</small><b>'+e.options[j].label+'</b>'+e.options[j].impact+'</div>').join('')+'</article>').join('');
+ const group=(id,choices)=>'<div class="'+(id===2?'line':'')+'">'+choices.map((m,i)=>'<button id="p'+id+i+'" aria-pressed="false">'+m+'</button>').join('')+'</div>';
+ const choices=[d.motives,orders[2].map(j=>third.options[j].label),[1,2,3,4,5]];
+ show('<h1>'+names[game]+'</h1><p>'+guidance[game]+'</p><p><strong>'+d.rule+'</strong></p><ul>'+d.motives.map(m=>'<li>'+m+'</li>').join('')+'</ul>'+history+
+ '<article><small>Your forecast · Turn '+third.t+'</small><p>'+third.context+'</p><h2>What matters to them?</h2>'+group(0,choices[0])+
+ '<h2>What comes next?</h2>'+group(1,choices[1])+'<h3>How sure are you?</h3><small>1 · Guessing &nbsp; 5 · Certain</small>'+group(2,choices[2])+
+ '<p>'+prompts[game]+' Say your answer before you look.</p><button class="primary" id="reveal" disabled>Read the decision</button></article>');
+ const reveal=document.getElementById('reveal');
+ choices.forEach((group,i)=>group.forEach((_,j)=>{
+   document.getElementById('p'+i+j).onclick=()=>{
+     picks[i]=j;
+     group.forEach((_,k)=>document.getElementById('p'+i+k).setAttribute('aria-pressed',String(j===k)));
+     reveal.disabled=picks.includes(null);
+   };
+ }));
+ reveal.onclick=()=>{
+   if(picks.includes(null))return;
+   const choice=third.options[x.profile],other=third.options[1-x.profile];
+   const outcome=(p)=>p===x.profile?'Matched':'Missed';
+   show('<h1>'+choice.label+'</h1><p>'+choice.impact+'</p><article><small>Motive · '+outcome(picks[0])+'</small><p>'+d.motives[x.profile]+'</p><small>Move · '+outcome(orders[2][picks[1]])+' · Confidence '+(1+picks[2])+'/5</small><p>You predicted '+choices[1][picks[1]]+'.</p></article>'+
+     '<article><small>The other motive</small><h2>'+other.label+'</h2><p>'+other.impact+'</p></article><details><summary>Review the clues</summary>'+history+'</details>'+
+     '<p>Which clue changed your mind? What would you do differently before this turn?</p><p class="note">'+game+' · Case '+(caseNo+1)+' · Seed '+x.seed+'</p>'+
+     '<button id="second" class="primary">Try the other case</button><button id="menu">Back to the games</button>');
+   document.getElementById('second').onclick=()=>start(index,1-caseNo);
+   document.getElementById('menu').onclick=menu;
+ };
+}
+reset.onclick=menu;
+menu();
+</script></body></html>

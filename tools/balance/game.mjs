@@ -30,8 +30,13 @@ export function scenario(seed,policy=defaultPolicy) {
     return source[(row+k%3)%3*4+(i+shift)%4];
   })};
 }
+// Explicit comparisons keep v3 fixtures usable. The booked action sends
+// one member of one chosen guild. Public crossings always take a mixed load.
+export function winter(seed,booking=true,double=false) {
+  return {...scenario(seed),booking,double};
+}
 export function initial(z) {
-  return {freeze:[null,null,null],n:z.rows.map(x=>[...x].map(Number)),edges:allEdges.slice(),
+  return {...(z.booking?{booking:true}:{}),freeze:[null,null,null],n:z.rows.map(x=>[...x].map(Number)),edges:allEdges.slice(),
     bids:[[3,2,1,1],[1,3,2,1],[1,1,3,2]],a:[0,1,2,2],past:Array(12).fill(3),score:[0,0,0]};
 }
 // Each slate has at most one restriction. In the unit comparison, unmarked pledges move first.
@@ -53,14 +58,19 @@ export function transfers(b,mark=null) {
 export function orders(s) {
   const legal=transfers(s.bids[0],s.freeze[0]);
   for (const edge of s.edges) {
-    if (s.n[sites.indexOf(edge[0])].some(Boolean)) legal.push(edge);
-    if (s.n[sites.indexOf(edge[1])].some(Boolean)) legal.push(edge[1]+edge[0]);
+    for(const route of [edge,edge[1]+edge[0]]) {
+      const src=s.n[sites.indexOf(route[0])];
+      if(s.booking) {
+        for(let j=0;j<4;j++) if(src[j]) legal.push(route+groups[j]);
+      } else if(src.some(Boolean))legal.push(route);
+    }
   }
   return legal;
 }
 function migrate(s,m) {
   if (!s.edges.length) return;
-  let path=m;
+  const selected=m.length===3?groups.indexOf(m[2]):-1;
+  let path=m.slice(0,2);
   if(!sites.includes(m[0])) {
     const people=s.n.map(a=>a[0]+a[1]+a[2]+a[3]);
     let top=-Infinity;
@@ -75,7 +85,7 @@ function migrate(s,m) {
   const from=sites.indexOf(path[0]),to=sites.indexOf(path[1]);
   s.edges=s.edges.filter(ab=>ab!==(from<to?path:path[1]+path[0]));
   s.n[from]=s.n[from].slice(); s.n[to]=s.n[to].slice();
-  for(let j=0;j<4;j++) if(s.n[from][j]) {s.n[from][j]--;s.n[to][j]++;}
+  for(let j=0;j<4;j++) if((selected<0||j===selected)&&s.n[from][j]) {s.n[from][j]--;s.n[to][j]++;}
 }
 function allegiance(b,a,j) {
   const top=Math.max(b[0][j],b[1][j],b[2][j]);
@@ -110,9 +120,13 @@ export function seats(s,a=s.a) {
     return votes.lastIndexOf(high)===i?i:3;
   });
 }
-export function response(s,p,observe) {
+export function response(s,p,observe,twice=false,contest=false) {
   // Utility depends on affiliation only while geography and review history are fixed.
   const cache=new Map(), choices=transfers(s.bids[p],s.freeze[p]);
+  // Once travel ends, a contested slate can challenge the strongest
+  // opposing delegation. The current score and tie order are public.
+  const rivals=p===1?[0,2]:[0,1];
+  const threat=contest?(s.score[rivals[0]]>=s.score[rivals[1]]?rivals[0]:rivals[1]):-1;
   function value(a) {
     const key=64*a[0]+16*a[1]+4*a[2]+a[3];
     if(cache.has(key)) return cache.get(key);
@@ -121,6 +135,10 @@ export function response(s,p,observe) {
     for(let i=0;i<12;i++) if (winners[i]===p)
       points+=p===1?4+2*(s.past[i]===p):1;
     for(let j=0;j<4;j++) if (a[j]===p) points+=p===1?1:[13,11,13,12][j];
+    if(contest){
+      for(let i=0;i<12;i++)if(winners[i]===threat)points-=p===1?4+2*(s.past[i]===threat):1;
+      for(let j=0;j<4;j++)if(a[j]===threat)points-=p===1?1:[13,11,13,12][j];
+    }
     cache.set(key,points);
     return points;
   }
@@ -151,23 +169,37 @@ export function response(s,p,observe) {
   }
   if(observe) {
     const result=x=>({affiliations:x.a,seats:seats(s,x.a)});
-    observe({before:structuredClone(s),actor:parties[p],legal:choices,threats,action:best.m,
+    observe({before:structuredClone(s),actor:parties[p],legal:choices,threats,action:best.m,twice,threat,
       guess:greedy.m,actual:result(best),predicted:result(greedy),now:best.now,total:best.both,followUp:best.followUp});
   }
-  return best.m;
+  return twice?[best.m,best.followUp]:best.m;
 }
 function commit(s,p,m) {
   s.freeze[p]=movedMark(s.bids[p],s.freeze[p],m);
   s.a=transfer(s.bids,s.a,p,m);
 }
 
+export function legal(s,m){
+  if(!sites.includes(m[0]))return transfers(s.bids[0],s.freeze[0]).includes(m);
+  if(m.length!==(s.booking?3:2))return false;
+  const a=m[0],b=m[1];
+  if(!s.edges.includes(a<b?a+b:b+a))return false;
+  const pop=s.n[sites.indexOf(a)];
+  return s.booking?pop[groups.indexOf(m[2])]>0:pop.some(Boolean);
+}
+
 export function step(prev,m,t,z,observe) {
-  if (!orders(prev).includes(m)) throw new RangeError('Illegal order '+m+' in period '+t);
+  if (!legal(prev,m)) throw new RangeError('Illegal order '+m+' in period '+t);
   const s={...prev,freeze:prev.freeze.slice(),n:prev.n.slice(),bids:prev.bids.map(x=>x.slice()),score:prev.score.slice()};
   migrate(s,m);
   if(!sites.includes(m[0])) commit(s,0,m);
   const rival=t%2?1:2;
-  commit(s,rival,response(s,rival,observe));
+  // Resolve the existing best two-pledge plan with no intervening turn.
+  // Its second action was evaluated under the same still-active ceiling.
+  const twice=!!z.double && t>17;
+  const reply=response(s,rival,observe,twice,(z.contest && t>17)||(z.mandate==='challenge' && rival===1));
+  if(twice)for(const move of reply)commit(s,rival,move);
+  else commit(s,rival,reply);
   if(t%4===0) {
     const current=seats(s);
     for(let j=0;j<12;j++) if(current[j]<3) s.score[current[j]]+=1+ +(current[j]===s.past[j]);

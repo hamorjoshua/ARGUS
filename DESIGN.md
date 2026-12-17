@@ -1,6 +1,6 @@
 # ARGUS · Allegiance and irreversible movement
 
-> Where should you concentrate a group whose allegiance you may lose?
+> Which crossing should you close while the guilds can still change sides?
 
 ARGUS is a repository codename. Letters, rows, seats and influence are functional labels. Setting, political identities, title, illustration and writing remain open. This document specifies a proposed original single-player game.
 
@@ -12,7 +12,7 @@ There are two distinct decisions in a period. The player can decide where the ne
 
 A district that loses its final connection keeps exactly the same population for the rest of the campaign. Who wins its seat can change many times. The player should have reasons to isolate a fragile majority, disrupt a rival's concentration or deliberately spread a group before trying to win it over.
 
-**Baseline.** The board, movement amounts, rival preferences, timing and scoring below are a reproducible starting scenario. Values are provisional. Permanent loss of connections, mixed movement and map-wide allegiance changes are the design commitments.
+**Baseline.** The board, movement amounts, rival preferences, timing and scoring below are a reproducible starting scenario. Values are provisional. Connections close permanently and allegiance changes apply across the map. Standard uses mixed crossings. The single-guild trial below tests deliberate concentration.
 
 ### Core scenario generation
 
@@ -28,9 +28,9 @@ Standard is the default for balance tests. All other victory conditions apply at
 
 ### Before building the interface
 
-Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/ARGUS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
+For a generated campaign use `deal(seed, proof)` from [the verified dealer](tools/balance/deal.mjs). Show the requested board only after a legal Standard win replays. On a search miss report the seed as unresolved. Never silently reroll. Keep the 12 [verified playtest boards](scenarios.json) as teaching fixtures. Each has [two winning lines](docs/balance/ARGUS-routes.json) with different opening orders and different positions at the first checkpoint. See [the audit](BALANCE.md) for coverage beyond those fixtures. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
-Exclude a candidate from the first playtest if the endgame search finds a win without political intervention after period 17. Preserve that route as a regression case. Use [blind forecasts](FORECAST.md) to test whether the player can see a threat before the vote.
+The older 12-board teaching set deliberately excludes known coasting wins. For the first endgame study include seed zero and unfiltered generated boards. Record wins that stop acting before period 18, alongside the routes that keep acting. Use [blind forecasts](FORECAST.md) to test whether the player can see a threat before the vote.
 
 ## 2. Two maps on one screen
 
@@ -178,7 +178,11 @@ Save the period, 12 population vectors, open edge IDs, three influence vectors, 
 3. Build the two map views, interaction previews and offline history. Reopen a save immediately after redistribution and reproduce the next reply.
 4. Compare influence-only play, directed movement, dispersed investment and deliberate concentration. Record seats changed per transfer, changes after isolation, vacant seats and turns on which waiting is the best choice.
 
-**Optional rule experiment.** Try a second crossing separately. Compare the duration of purely political play with the one-use network.
+### Booking and the last week
+
+Run `npm run winter -- single 0 FGQ` to send one Q delegate from F to G. A booking uses the whole period and seals the strait. The automatic crossing stays mixed. Append further orders to the command to continue. Use `mixed` for the normal campaign and omit the guild letter. In `double` and `challenge` bookings are single-guild. After period 17 the first variant executes the rival’s planned second move before the vote. The second variant evaluates both the rival’s position and the damage to its highest-scoring opponent, taking one action. Neither variant lifts the redistribution cap.
+
+The [full comparison](docs/Balance-Findings.md) found more coasting with double replies. Standard retains mixed boats and one reply. A single booking lets a player concentrate a guild. A reason to care about directing it is still missing. In a separate [reading exercise](rival.html), V can challenge the leader from the start. Its motive stays fixed for the case.
 
 ### Longer campaign experiment
 

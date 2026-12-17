@@ -8,6 +8,16 @@ Lesson 60 · Standard 75 · Distinction 90
 
 All additional victory tests still apply. The [trial set](scenarios.json) uses 12 of 1,152 possible generator inputs. Each has two [verified routes](docs/balance/ARGUS-routes.json) with different opening orders and different positions at turn 4. In this set 5 boards have a recorded Distinction route. An unverified medal can still be possible.
 
+## Generated campaigns
+
+A legal Standard route was verified for **1,152 of 1,152** inputs. See [the full result](docs/balance/ARGUS-certified.json). The 12 training fixtures serve a different purpose. The full check includes every seed, even when a particular strategy makes it easy.
+
+Use `npm run deal -- 0` with any seed in range. The dealer checks the exact board and withholds the solution. A verified Distinction is sufficient evidence to offer it. A missing medal is inconclusive. A failed check never replaces a requested seed. Run `npm run audit` for the full catalogue.
+
+Use `npm run straits` for all nine treatments, `npm run straits -- --check` to replay, `npm run depth` for the first 16 boards and `npm run automatic` to look further for no-booking wins. Try `npm run winter -- single 0 FGQ` to book just one guild.
+
+Try [reading a rival](rival.html) with a fresh player. Keep the [paper key](READING.md) aside. Use `npm run reading` to regenerate both cases. The two motives are an experiment. Published scores use the usual rivals.
+
 ## Reproduce the checks
 
 Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.
@@ -45,7 +55,7 @@ Choose a script on seeds 0–47 from the reference and comparison pool and try u
 
 Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 
-Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the selected script produced 0 wins, 11 losses and 13 illegal continuations. The [independent lines](docs/balance/ARGUS-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.
+Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the selected script produced 0 wins, 11 losses and 13 illegal continuations. The [independent lines](docs/balance/ARGUS-validation.json) let a reviewer replay an alternative when a script fails. The full catalogue audit above checks existence separately.
 
 ## First play
 
