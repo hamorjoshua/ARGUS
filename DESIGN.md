@@ -16,13 +16,21 @@ A district that loses its final connection keeps exactly the same population for
 
 ### Core scenario generation
 
-Seed zero preserves the reference campaign below. Rotate the three population rows and offset each row cyclically against the fixed straits. Preserve the twelve population vectors, guild totals, one-use crossings, initial bids and seat objectives. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+Choose the original population or exchange the founding populations at A/E, B/G, C/I, D/L or F/J. Rotate the three rows as a block, then offset each row independently on the fixed grid. Preserve all twelve populations, global guild totals, straits, initial influence, review dates and the cap through the following vote.
+
+The generator has 1,152 candidate configurations under rules version 3. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+
+**Provisional objectives, in points**
+
+Lesson 60 · Standard 75 · Distinction 90
+
+Standard is the default for balance tests. All other victory conditions apply at every level. Offer Distinction only when a replay on this board has earned it.
 
 ### Before building the interface
 
-Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/ARGUS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
-Use the blind cases in FORECAST.md before showing a reply. Record the transfer, current seat count and guild threatened on the next move. Compare against the simpler one-move model. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+Exclude a candidate from the first playtest if the endgame search finds a win without political intervention after period 17. Preserve that route as a regression case. Use [blind forecasts](FORECAST.md) to test whether the player can see a threat before the vote.
 
 ## 2. Two maps on one screen
 
@@ -120,7 +128,7 @@ Keep the last awards and the live map visible separately. A change after the cou
 
 **Campaign.** Periods 1–8 have many possible routes. Periods 9–17 determine the last movements and which districts can still influence one another physically. Periods 18–24 are entirely political. All preceding demographic decisions remain visible.
 
-**Success.** At the final review U must lead both rivals strictly in cumulative points, earn at least 60 points and hold at least two seats in each row at that review. A tie with the highest rival fails the lead condition. Report all three conditions separately. An optional distinction at 70 points rewards efficient geographic intervention. No early elimination occurs.
+**Success.** At the final review U must lead both rivals strictly in cumulative points, earn at least 75 points on Standard and hold at least two seats in each row at that review. A tie with the highest rival fails the lead condition. Report all three conditions separately. An optional distinction at 90 points rewards efficient geographic intervention. No early elimination occurs.
 
 ## 6. Worked decisions and regression positions
 
@@ -151,7 +159,7 @@ Read two site letters as a crossing, two group letters as a transfer and `..` as
 | 17–20 | QP .. .. SP | 73 | 4 | 12 |
 | 21–24 | QS PQ PQ .. | 91 | 4 | 13 |
 
-U finishes with A, B, D, E, F, G, H, I, J and L. A second line, `KG EI IJ PQ HL QP` followed by 18 waits, wins 64–11–21 with A, B, E, F, I and L. This quiet finish warrants a separate test for late decisions. Waiting throughout yields 19–21–47.
+U finishes with A, B, D, E, F, G, H, I, J and L. A second line, `KG EI IJ PQ HL QP` followed by 18 waits, finishes 64–11–21 with A, B, E, F, I and L. It wins the lesson and misses Standard by 11. A separate search forces waits after periods 6, 10, 14 and 17 to catch other early finishes. Waiting throughout yields 19–21–47.
 
 ## 7. Portrait interaction
 

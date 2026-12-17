@@ -1,6 +1,57 @@
 {
   "game": "ARGUS",
-  "plan": [
+  "version": 3,
+  "size": 1152,
+  "targets": {
+    "lesson": 60,
+    "standard": 75,
+    "distinction": 90
+  },
+  "strict": {
+    "plan": [
+      "EI",
+      "QS",
+      "QS",
+      "HL",
+      "PS",
+      "GF",
+      "RS",
+      "EA",
+      "SQ",
+      "QS",
+      "SP",
+      "DC",
+      "QP",
+      "PS",
+      "HD",
+      "PS",
+      "QP",
+      "..",
+      "..",
+      "SP",
+      "QS",
+      "PQ",
+      "PQ",
+      ".."
+    ],
+    "progress": [
+      2,
+      3
+    ],
+    "training": {
+      "total": 48,
+      "wins": 3,
+      "illegal": 21,
+      "losses": 24
+    },
+    "heldOut": {
+      "total": 480,
+      "wins": 12,
+      "illegal": 261,
+      "losses": 207
+    }
+  },
+  "previousPlan": [
     "EI",
     "QS",
     "QS",
@@ -26,14 +77,10 @@
     "QP",
     ".."
   ],
-  "progress": [
-    3,
-    6
-  ],
-  "training": 48,
-  "heldOut": 144,
-  "heldOutWins": 13,
-  "heldOutIllegal": 73,
-  "total": 192,
-  "totalWins": 19
+  "previousOnNewBoards": {
+    "total": 480,
+    "wins": 5,
+    "illegal": 261,
+    "losses": 214
+  }
 }

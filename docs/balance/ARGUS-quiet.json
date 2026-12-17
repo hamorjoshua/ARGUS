@@ -1,0 +1,348 @@
+{
+  "solved": 14,
+  "rows": [
+    {
+      "seed": 0,
+      "firstVerified": {
+        "cutoff": 14,
+        "source": "opening audit",
+        "plan": "GH EI IJ RQ HL .. AB BC BF FG FJ AE .. GC .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            81,
+            9,
+            9
+          ],
+          "rows": [
+            3,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "firstVerified": {
+        "cutoff": 17,
+        "source": "opening audit",
+        "plan": "LK QS PS EF PS IJ QP RS SQ GH .. DC QS BF SP JK PS .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            91,
+            5,
+            16
+          ],
+          "rows": [
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "firstVerified": null
+    },
+    {
+      "seed": 3,
+      "firstVerified": null
+    },
+    {
+      "seed": 4,
+      "firstVerified": {
+        "cutoff": 14,
+        "width": 48,
+        "plan": "DC QS QS CG PS GH RS FG SQ BF QP .. PQ KG .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            80,
+            10,
+            13
+          ],
+          "rows": [
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "firstVerified": {
+        "cutoff": 6,
+        "width": 48,
+        "plan": "RQ SQ GF AB LH .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            75,
+            11,
+            21
+          ],
+          "rows": [
+            2,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "firstVerified": null
+    },
+    {
+      "seed": 7,
+      "firstVerified": {
+        "cutoff": 17,
+        "width": 48,
+        "plan": "GC QS QS EA PS IJ RS DC SQ FB QP .. HL PQ PS KJ RP .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            93,
+            5,
+            8
+          ],
+          "rows": [
+            2,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "firstVerified": {
+        "cutoff": 10,
+        "width": 48,
+        "plan": "QP DC EF IE PQ EA FJ GK .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            76,
+            13,
+            10
+          ],
+          "rows": [
+            3,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "firstVerified": null
+    },
+    {
+      "seed": 10,
+      "firstVerified": null
+    },
+    {
+      "seed": 11,
+      "firstVerified": {
+        "cutoff": 6,
+        "width": 48,
+        "plan": "SP CB AB PQ CG EA .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            76,
+            10,
+            11
+          ],
+          "rows": [
+            3,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "firstVerified": null
+    },
+    {
+      "seed": 13,
+      "firstVerified": {
+        "cutoff": 14,
+        "width": 12,
+        "opening": "..",
+        "plan": ".. HD DC RQ EI JK KL JF BA AE EF HL .. BC .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            80,
+            8,
+            8
+          ],
+          "rows": [
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "firstVerified": {
+        "cutoff": 17,
+        "width": 48,
+        "plan": "QR QR SR GH JF IJ CD HD PQ FE QP .. QP RQ LK PR QR .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            83,
+            6,
+            7
+          ],
+          "rows": [
+            2,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "firstVerified": {
+        "cutoff": 14,
+        "width": 48,
+        "plan": "CB GC .. PQ FJ QP DH GK FB .. CD IE .. HL .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            79,
+            8,
+            8
+          ],
+          "rows": [
+            3,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 16,
+      "firstVerified": {
+        "cutoff": 10,
+        "width": 48,
+        "plan": "EF DC CB PQ GF QP HL GK .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            80,
+            7,
+            21
+          ],
+          "rows": [
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "firstVerified": {
+        "cutoff": 6,
+        "width": 48,
+        "plan": ".. AB .. RQ KG FE .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            75,
+            10,
+            10
+          ],
+          "rows": [
+            2,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 18,
+      "firstVerified": null
+    },
+    {
+      "seed": 19,
+      "firstVerified": {
+        "cutoff": 10,
+        "width": 48,
+        "plan": "RQ SQ BA JI JK FB BC HD GH DC .. .. .. .. .. .. .. .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            86,
+            7,
+            6
+          ],
+          "rows": [
+            3,
+            4,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20,
+      "firstVerified": null
+    },
+    {
+      "seed": 21,
+      "firstVerified": {
+        "cutoff": 17,
+        "width": 48,
+        "plan": "SR EA HL PQ DH PQ QR QR SP IJ QP CG RP KJ .. PR QP .. .. .. .. .. .. ..",
+        "score": {
+          "win": true,
+          "score": [
+            93,
+            7,
+            7
+          ],
+          "rows": [
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "firstVerified": null
+    },
+    {
+      "seed": 23,
+      "firstVerified": null
+    },
+    {
+      "seed": 24,
+      "firstVerified": null
+    },
+    {
+      "seed": 25,
+      "firstVerified": null
+    }
+  ]
+}

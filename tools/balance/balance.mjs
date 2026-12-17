@@ -2,7 +2,7 @@ import * as g from './game.mjs';
 import {search,perturb,replay} from './search.mjs';
 import {writeFileSync} from 'node:fs';
 
-const limit={ATLAS:1296,ARGUS:192,THEMIS:72,MIDAS:1792,DAEDALUS:5005}[g.game];
+const limit=g.catalogSize;
 const params={start:0,count:5,width:48};
 let output;
 for (const a of process.argv.slice(2)) {
@@ -27,11 +27,18 @@ const probes=g.references.map((p,i)=>{
 });
 for (let seed=start;seed<start+count;seed++) {
   const z=g.scenario(seed);
-  const result=search(z,width);
+  let result=search(z,width),retry=null;
+  if(!result.found) {
+    // Narrow beams can discard every winning opening. Do not count two searches together.
+    for(const opening of g.orders(g.initial(z),1,z)){
+      const attempted=search(z,Math.min(width,12),{opening});
+      if(attempted.found){result=attempted;retry={opening,width:Math.min(width,12)};break;}
+    }
+  }
   const referenceResults=g.references.map(plan=>replay(plan,z));
   const witnessed=result.found>0 || referenceResults.some(r=>r.win);
   const label=!witnessed?'unresolved':result.checkpointStates<2?'review':'candidate';
-  reports.push({seed,scenario:z,...result,referenceResults,label});
+  reports.push({seed,scenario:z,retry,...result,referenceResults,label});
   console.log('Seed',seed,label,'verified routes',result.found,'checkpoint states',
     result.checkpointStates,'terminal states',result.terminalStates,'first orders',
     result.firstOrders.length,'reference',referenceResults.map(x=>x.win?'win':x.illegal?'illegal':'loss').join('/'));
@@ -47,5 +54,5 @@ for (const r of reports) {
 const maxTransfer=Math.max(0,...portability.map(p=>p.wins.length));
 console.log('Best retained example transfers to',maxTransfer,'of',count,'boards including its own.');
 console.log('Counts are lower bounds. A missing win is inconclusive. Review candidates before release.');
-if(output) writeFileSync(output,JSON.stringify({game:g.game,version:g.rulesVersion,params,checkpoint:g.checkpoint,
+if(output) writeFileSync(output,JSON.stringify({game:g.game,version:g.rulesVersion,targets:g.targets,catalogSize:limit,params,checkpoint:g.checkpoint,
   probes,reports,portability},null,2)+'\n');

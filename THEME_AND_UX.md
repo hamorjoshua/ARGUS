@@ -90,6 +90,12 @@ After period 1, Civic has tied the League for the pilots. Show its reason for sp
 
 ## First playtest
 
+### A threat before the map changes
+
+At a transfer, keep the current seats in place. Let a player inspect the possible next pledge and the guild it could take if the other pledges stood still. Apply that slate’s cap to both steps. Label the second transfer “could follow”. It is a plan evaluated on the present map. The rival recalculates after the next intervention.
+
+Use [blind forecasts](FORECAST.md) and the [optional threat table](AID.md) on different cases. Score the first pledge, immediate seats and possible follow-up separately. A seat prediction alone can look correct while the whole threat goes unseen. On the final strait, ask which pledge the player would defend before the next vote.
+
 > Give someone the third-period result. Can they identify a hall that changed hands without a passenger arriving, and say why the weavers stayed loyal?
 
 ### At the first division
@@ -112,7 +118,7 @@ Resume a saved position with two decisions already in motion. Ask the player to 
 
 ### One place worth remembering
 
-Crown & Shire lets a particular reeve remember an injury. Trucks & Stuff lets a carrier’s performance in a different market change the patience of this one. In each game a place acquires a past. On return, show the name, the pressure and the earlier choice that produced it.
+When a player returns to an island, preserve the previous vote beside the current seat. A single tap should identify the crossing or pledge responsible for the change.
 
 ### One habit to carry between games
 

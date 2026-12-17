@@ -1,0 +1,471 @@
+{
+  "game": "ARGUS",
+  "rules": 3,
+  "targets": {
+    "lesson": 60,
+    "standard": 75,
+    "distinction": 90
+  },
+  "skipped": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    21
+  ],
+  "proofs": [
+    {
+      "seed": 2,
+      "routes": [
+        {
+          "plan": "QR QR SR BF FE PS CD PQ SP KJ QR QP QP HD GH HL PR QP .. .. PQ RQ QP PQ",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              8,
+              10
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "plan": ".. QS QS DH PS JI RS IE SQ QP KG JK LH PQ QS QS SQ PS .. SP QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              91,
+              5,
+              13
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "routes": [
+        {
+          "plan": "QR QS PS GK PS FJ RS RS SP FE PQ PS QP CD SP LK PS .. PQ QS RP QP PQ PQ",
+          "score": {
+            "win": true,
+            "score": [
+              92,
+              4,
+              14
+            ],
+            "rows": [
+              4,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "plan": "AB QS PS GK PS RQ PS FB SP .. QP CD PS PR PR RS PQ .. RQ SP QP QS .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              8,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "routes": [
+        {
+          "plan": "QP PS QS JI PS EF .. RS SP PQ HL BF QS JK QP PS SQ QP PQ PQ QS .. QS ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              3,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": "RP PS QS JI PS EF .. QS SP PQ HL BF QS JK QP PS SQ QP PQ PQ QS .. QS ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              3,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "routes": [
+        {
+          "plan": "BF PS QS QP RS SP PS CD PQ FJ .. QP PS .. KG PS RP .. .. SP PQ .. PS ..",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              6,
+              16
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "plan": "PQ QS QS QP PS RS HL SP DH PQ IE QP PS PQ .. SP QS SP PS PS RQ SP QS SP",
+          "score": {
+            "win": true,
+            "score": [
+              86,
+              9,
+              7
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "routes": [
+        {
+          "plan": "RS BA PS LH PS QS CB QP QP CG JK SP QS GH PQ SQ PS QP PS .. RP .. SP PQ",
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              9,
+              11
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "plan": ".. QS PS LH PS JF QP KG PQ DH EF JI RP QS SQ QP PS .. .. SP PS SQ PQ QS",
+          "score": {
+            "win": true,
+            "score": [
+              90,
+              3,
+              3
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "routes": [
+        {
+          "plan": ".. PS QS QP PS GK PS GC RQ SP FB QP PS .. PQ PS SP .. QP PQ .. PQ QS QP",
+          "score": {
+            "win": true,
+            "score": [
+              84,
+              5,
+              15
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "plan": "PS HL QS QP RS SP PS BF PQ JF QP CG QS SP IE .. PQ QP PS PS RP SQ QP PQ",
+          "score": {
+            "win": true,
+            "score": [
+              76,
+              8,
+              15
+            ],
+            "rows": [
+              3,
+              4,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "routes": [
+        {
+          "plan": "PS RS LK PQ QS QP FB SP .. SP PQ SQ PQ DH .. PR QR SR QP .. PQ QR RP PR",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              6,
+              10
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "plan": "QP PS PS LK PS KG QP RS PQ CD QP JI RP HG SP SQ SR PQ QP RQ PR RP QR PR",
+          "score": {
+            "win": true,
+            "score": [
+              77,
+              4,
+              13
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "routes": [
+        {
+          "plan": "RS DC PS EI QS QP PS LK PQ FG SP .. QS LH PQ QS QP .. PQ SQ QP RS PQ QS",
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              8,
+              4
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": ".. QS PS FE PS LK QS CG RP SQ IE PS QP BF RQ .. QS .. SP PQ QS .. .. PS",
+          "score": {
+            "win": true,
+            "score": [
+              92,
+              5,
+              7
+            ],
+            "rows": [
+              4,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "routes": [
+        {
+          "plan": "RS BA PS KG PS QS CB QP QP HG SP SP PQ KL .. PQ QP SR PR SR QP RQ QR RP",
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              5,
+              18
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "plan": ".. QS PS KG PS JI QS IE QP EA RP FB HG PQ .. .. QP PS PQ SP QS QS PQ SQ",
+          "score": {
+            "win": true,
+            "score": [
+              88,
+              3,
+              13
+            ],
+            "rows": [
+              3,
+              4,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "routes": [
+        {
+          "plan": "CD QS QS JK PS BA RS .. SQ QS SP .. QP IE PS PS LK .. .. PQ RP SP .. QP",
+          "score": {
+            "win": true,
+            "score": [
+              82,
+              6,
+              19
+            ],
+            "rows": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "plan": "QR PS RS DH CG RQ QP KG SP .. JF BF PQ .. PS JI PS RP QS QP SQ QS PQ SP",
+          "score": {
+            "win": true,
+            "score": [
+              80,
+              12,
+              12
+            ],
+            "rows": [
+              4,
+              3,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "routes": [
+        {
+          "plan": "GK RS PS BC PS QP HD PS RP SQ QP EI PS PR PR RS EA PQ SR .. QS RQ QS QR",
+          "score": {
+            "win": true,
+            "score": [
+              87,
+              8,
+              7
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": "QP PS PS FJ RS PQ QS GC RP SQ JK QP PS QS KL SP SQ QP SP SP PQ .. PQ QR",
+          "score": {
+            "win": true,
+            "score": [
+              80,
+              10,
+              9
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "routes": [
+        {
+          "plan": "RS CD PS GC PS QP PS QS QP KJ GH EI SQ .. .. BC QS .. SP .. PS .. .. ..",
+          "score": {
+            "win": true,
+            "score": [
+              100,
+              2,
+              16
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "plan": ".. PS QS QP PS DC PS .. RQ SP GK QP QS PQ QP LH PQ QP SP PS PS .. PQ SQ",
+          "score": {
+            "win": true,
+            "score": [
+              81,
+              1,
+              15
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

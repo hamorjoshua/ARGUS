@@ -59,7 +59,7 @@
         "illegal": 5
       },
       "detour": {
-        "win": true,
+        "win": false,
         "score": [
           72,
           20,
@@ -71,20 +71,12 @@
           4
         ]
       },
-      "found": 145,
+      "found": 111,
       "firstOrders": [
-        "CG",
-        "EA",
         "EI",
-        "FJ",
-        "KG",
-        "PS",
-        "QR",
-        "RS",
-        "SP",
-        "SR"
+        "KG"
       ],
-      "checkpointStates": 10,
+      "checkpointStates": 2,
       "examples": [
         {
           "plan": [
@@ -167,88 +159,6 @@
               3
             ]
           }
-        },
-        {
-          "plan": [
-            "CG",
-            "EI",
-            "IJ",
-            "PQ",
-            "..",
-            "QP",
-            "..",
-            "BC",
-            "..",
-            "AB",
-            "AE",
-            "..",
-            "BF",
-            "FJ",
-            "FG",
-            "EF",
-            "..",
-            "..",
-            "..",
-            "QP",
-            "..",
-            "..",
-            "..",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              68,
-              9,
-              16
-            ],
-            "rows": [
-              3,
-              2,
-              2
-            ]
-          }
-        },
-        {
-          "plan": [
-            "QR",
-            "EI",
-            "HL",
-            "IJ",
-            "..",
-            "PQ",
-            "..",
-            "BC",
-            "..",
-            "..",
-            "QR",
-            "SP",
-            "RQ",
-            "QP",
-            "KJ",
-            "..",
-            "QP",
-            "PR",
-            "..",
-            "PR",
-            "SR",
-            "RQ",
-            "..",
-            "PR"
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              65,
-              14,
-              10
-            ],
-            "rows": [
-              2,
-              3,
-              2
-            ]
-          }
         }
       ]
     },
@@ -262,13 +172,11 @@
         "win": false,
         "illegal": 5
       },
-      "found": 171,
+      "found": 152,
       "firstOrders": [
-        "EI",
-        "KG",
-        "PR"
+        "EI"
       ],
-      "checkpointStates": 3,
+      "checkpointStates": 1,
       "examples": [
         {
           "plan": [
@@ -308,88 +216,6 @@
               3,
               4,
               3
-            ]
-          }
-        },
-        {
-          "plan": [
-            "KG",
-            "EI",
-            "IJ",
-            "PQ",
-            "HL",
-            "QP",
-            "AB",
-            "GC",
-            "BC",
-            "AE",
-            "..",
-            "DH",
-            "BF",
-            "..",
-            "FJ",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              74,
-              5,
-              14
-            ],
-            "rows": [
-              2,
-              3,
-              3
-            ]
-          }
-        },
-        {
-          "plan": [
-            "PR",
-            "EI",
-            "HL",
-            "QP",
-            "IJ",
-            "PQ",
-            "QP",
-            "BC",
-            "PQ",
-            "..",
-            "QP",
-            "SR",
-            "RP",
-            "..",
-            "RP",
-            "KJ",
-            "PQ",
-            "QP",
-            "RQ",
-            "..",
-            "..",
-            "..",
-            "SR",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              65,
-              7,
-              16
-            ],
-            "rows": [
-              2,
-              2,
-              2
             ]
           }
         }

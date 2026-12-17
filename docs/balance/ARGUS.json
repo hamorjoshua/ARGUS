@@ -1,6 +1,12 @@
 {
   "game": "ARGUS",
-  "version": 2,
+  "version": 3,
+  "targets": {
+    "lesson": 60,
+    "standard": 75,
+    "distinction": 90
+  },
+  "catalogSize": 1152,
   "params": {
     "start": 0,
     "count": 5,
@@ -224,223 +230,6 @@
           }
         ]
       }
-    },
-    {
-      "plan": [
-        "KG",
-        "EI",
-        "IJ",
-        "PQ",
-        "HL",
-        "QP",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        ".."
-      ],
-      "score": {
-        "win": true,
-        "score": [
-          64,
-          11,
-          21
-        ],
-        "rows": [
-          2,
-          2,
-          2
-        ]
-      },
-      "sensitivity": {
-        "tested": 570,
-        "wins": 258,
-        "failed": 297,
-        "illegalLater": 15,
-        "byTurn": [
-          {
-            "t": 1,
-            "tested": 45,
-            "wins": 0,
-            "failed": 39,
-            "illegalLater": 6
-          },
-          {
-            "t": 2,
-            "tested": 43,
-            "wins": 0,
-            "failed": 39,
-            "illegalLater": 4
-          },
-          {
-            "t": 3,
-            "tested": 41,
-            "wins": 0,
-            "failed": 39,
-            "illegalLater": 2
-          },
-          {
-            "t": 4,
-            "tested": 37,
-            "wins": 0,
-            "failed": 34,
-            "illegalLater": 3
-          },
-          {
-            "t": 5,
-            "tested": 37,
-            "wins": 0,
-            "failed": 37,
-            "illegalLater": 0
-          },
-          {
-            "t": 6,
-            "tested": 35,
-            "wins": 2,
-            "failed": 33,
-            "illegalLater": 0
-          },
-          {
-            "t": 7,
-            "tested": 33,
-            "wins": 16,
-            "failed": 17,
-            "illegalLater": 0
-          },
-          {
-            "t": 8,
-            "tested": 29,
-            "wins": 11,
-            "failed": 18,
-            "illegalLater": 0
-          },
-          {
-            "t": 9,
-            "tested": 29,
-            "wins": 21,
-            "failed": 8,
-            "illegalLater": 0
-          },
-          {
-            "t": 10,
-            "tested": 27,
-            "wins": 21,
-            "failed": 6,
-            "illegalLater": 0
-          },
-          {
-            "t": 11,
-            "tested": 25,
-            "wins": 21,
-            "failed": 4,
-            "illegalLater": 0
-          },
-          {
-            "t": 12,
-            "tested": 22,
-            "wins": 19,
-            "failed": 3,
-            "illegalLater": 0
-          },
-          {
-            "t": 13,
-            "tested": 21,
-            "wins": 17,
-            "failed": 4,
-            "illegalLater": 0
-          },
-          {
-            "t": 14,
-            "tested": 19,
-            "wins": 16,
-            "failed": 3,
-            "illegalLater": 0
-          },
-          {
-            "t": 15,
-            "tested": 17,
-            "wins": 14,
-            "failed": 3,
-            "illegalLater": 0
-          },
-          {
-            "t": 16,
-            "tested": 14,
-            "wins": 12,
-            "failed": 2,
-            "illegalLater": 0
-          },
-          {
-            "t": 17,
-            "tested": 13,
-            "wins": 11,
-            "failed": 2,
-            "illegalLater": 0
-          },
-          {
-            "t": 18,
-            "tested": 12,
-            "wins": 10,
-            "failed": 2,
-            "illegalLater": 0
-          },
-          {
-            "t": 19,
-            "tested": 12,
-            "wins": 10,
-            "failed": 2,
-            "illegalLater": 0
-          },
-          {
-            "t": 20,
-            "tested": 11,
-            "wins": 9,
-            "failed": 2,
-            "illegalLater": 0
-          },
-          {
-            "t": 21,
-            "tested": 12,
-            "wins": 12,
-            "failed": 0,
-            "illegalLater": 0
-          },
-          {
-            "t": 22,
-            "tested": 12,
-            "wins": 12,
-            "failed": 0,
-            "illegalLater": 0
-          },
-          {
-            "t": 23,
-            "tested": 12,
-            "wins": 12,
-            "failed": 0,
-            "illegalLater": 0
-          },
-          {
-            "t": 24,
-            "tested": 12,
-            "wins": 12,
-            "failed": 0,
-            "illegalLater": 0
-          }
-        ]
-      }
     }
   ],
   "reports": [
@@ -463,14 +252,19 @@
           "2020"
         ]
       },
+      "retry": null,
       "transitions": 24024,
-      "found": 171,
-      "terminalStates": 69,
-      "checkpointStates": 3,
+      "found": 152,
+      "structuralPlans": 152,
+      "tiers": {
+        "lesson": 171,
+        "standard": 152,
+        "distinction": 23
+      },
+      "terminalStates": 50,
+      "checkpointStates": 1,
       "firstOrders": [
-        "EI",
-        "KG",
-        "PR"
+        "EI"
       ],
       "examples": [
         {
@@ -513,88 +307,6 @@
               3
             ]
           }
-        },
-        {
-          "plan": [
-            "KG",
-            "EI",
-            "IJ",
-            "PQ",
-            "HL",
-            "QP",
-            "AB",
-            "GC",
-            "BC",
-            "AE",
-            "..",
-            "DH",
-            "BF",
-            "..",
-            "FJ",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              74,
-              5,
-              14
-            ],
-            "rows": [
-              2,
-              3,
-              3
-            ]
-          }
-        },
-        {
-          "plan": [
-            "PR",
-            "EI",
-            "HL",
-            "QP",
-            "IJ",
-            "PQ",
-            "QP",
-            "BC",
-            "PQ",
-            "..",
-            "QP",
-            "SR",
-            "RP",
-            "..",
-            "RP",
-            "KJ",
-            "PQ",
-            "QP",
-            "RQ",
-            "..",
-            "..",
-            "..",
-            "SR",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              65,
-              7,
-              16
-            ],
-            "rows": [
-              2,
-              2,
-              2
-            ]
-          }
         }
       ],
       "referenceResults": [
@@ -610,22 +322,9 @@
             4,
             3
           ]
-        },
-        {
-          "win": true,
-          "score": [
-            64,
-            11,
-            21
-          ],
-          "rows": [
-            2,
-            2,
-            2
-          ]
         }
       ],
-      "label": "candidate"
+      "label": "review"
     },
     {
       "seed": 1,
@@ -636,146 +335,69 @@
           "0130",
           "2020",
           "2200",
-          "3100",
+          "2011",
           "1201",
           "0121",
           "0013",
           "0112",
           "1102",
-          "2011",
+          "3100",
           "1220"
         ]
       },
-      "transitions": 23991,
-      "found": 84,
-      "terminalStates": 66,
-      "checkpointStates": 3,
+      "retry": null,
+      "transitions": 24041,
+      "found": 4,
+      "structuralPlans": 4,
+      "tiers": {
+        "lesson": 4,
+        "standard": 4,
+        "distinction": 4
+      },
+      "terminalStates": 4,
+      "checkpointStates": 1,
       "firstOrders": [
-        "QS",
-        "RS",
-        "SP"
+        "QS"
       ],
       "examples": [
         {
           "plan": [
-            "RS",
-            "CD",
-            "PS",
-            "..",
-            "PS",
-            "GK",
-            "QP",
-            "QS",
-            "EA",
-            "QP",
-            "SR",
-            "PR",
-            "PS",
-            "..",
-            "..",
-            "PS",
-            "SP",
-            "RP",
-            "SP",
-            "PR",
-            "PS",
-            "RS",
-            "SP",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              88,
-              6,
-              9
-            ],
-            "rows": [
-              4,
-              3,
-              4
-            ]
-          }
-        },
-        {
-          "plan": [
             "QS",
             "QS",
-            "FG",
+            "EF",
             "PS",
             "..",
             "RQ",
-            "EA",
+            "KJ",
+            "QP",
+            "PS",
+            "GC",
             "SP",
+            "KL",
+            "PS",
             "SQ",
             "..",
-            "..",
-            "SP",
-            "KG",
-            "QR",
+            "QP",
+            "QS",
             "PQ",
-            "QR",
+            "PQ",
+            "QS",
+            "QP",
             "..",
-            "PR",
-            "..",
-            "QR",
-            "SP",
-            "RQ",
-            "PR",
-            ".."
+            "PQ",
+            "RQ"
           ],
           "score": {
             "win": true,
             "score": [
-              71,
-              6,
-              6
+              92,
+              5,
+              3
             ],
             "rows": [
               3,
               3,
-              2
-            ]
-          }
-        },
-        {
-          "plan": [
-            "SP",
-            "CD",
-            "PQ",
-            "PR",
-            "PQ",
-            "KG",
-            "QP",
-            "EA",
-            "QR",
-            "QR",
-            "RP",
-            "JI",
-            "RP",
-            "BA",
-            "IE",
-            "PR",
-            "QP",
-            "RQ",
-            "RQ",
-            "PR",
-            "QP",
-            "..",
-            "PQ",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              66,
-              11,
-              10
-            ],
-            "rows": [
-              2,
-              2,
-              2
+              4
             ]
           }
         }
@@ -784,31 +406,18 @@
         {
           "win": false,
           "score": [
-            37,
-            8,
-            32
+            57,
+            6,
+            25
           ],
           "rows": [
             0,
-            0,
-            0
-          ]
-        },
-        {
-          "win": false,
-          "score": [
-            9,
-            41,
-            32
-          ],
-          "rows": [
-            0,
-            0,
+            1,
             0
           ]
         }
       ],
-      "label": "candidate"
+      "label": "review"
     },
     {
       "seed": 2,
@@ -818,146 +427,72 @@
           "1102",
           "2011",
           "1220",
-          "0112",
+          "1201",
           "2200",
           "1012",
           "0130",
           "2020",
           "3100",
-          "1201",
+          "0112",
           "0121",
           "0013"
         ]
       },
-      "transitions": 24052,
-      "found": 78,
-      "terminalStates": 66,
-      "checkpointStates": 3,
+      "retry": {
+        "opening": "..",
+        "width": 12
+      },
+      "transitions": 5539,
+      "found": 53,
+      "structuralPlans": 53,
+      "tiers": {
+        "lesson": 53,
+        "standard": 53,
+        "distinction": 7
+      },
+      "terminalStates": 26,
+      "checkpointStates": 1,
       "firstOrders": [
-        "AB",
-        "PR",
-        "QR"
+        ".."
       ],
       "examples": [
         {
           "plan": [
-            "QR",
-            "QR",
-            "SR",
-            "BF",
-            "FE",
             "..",
-            "CG",
-            "HD",
-            "PR",
-            "RQ",
-            "RP",
-            "QR",
-            "GF",
-            "RP",
-            "PR",
-            "LK",
-            "PR",
-            "..",
-            "PR",
-            "QR",
+            "QS",
+            "QS",
+            "DH",
+            "PS",
+            "JI",
+            "RS",
+            "IE",
+            "SQ",
             "QP",
-            "..",
-            "RP",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              82,
-              11,
-              11
-            ],
-            "rows": [
-              2,
-              4,
-              2
-            ]
-          }
-        },
-        {
-          "plan": [
-            "AB",
-            "..",
-            "..",
-            "PQ",
+            "KG",
             "JK",
-            "QP",
-            "HD",
-            "..",
-            "BC",
-            "CD",
-            "..",
-            "..",
-            "IJ",
-            "EI",
-            "KL",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              67,
-              8,
-              8
-            ],
-            "rows": [
-              2,
-              2,
-              2
-            ]
-          }
-        },
-        {
-          "plan": [
-            "PR",
-            "QR",
-            "PR",
-            "QP",
-            "BF",
-            "..",
-            "CG",
+            "LH",
             "PQ",
+            "QS",
+            "QS",
+            "SQ",
+            "PS",
+            "..",
             "SP",
-            "HL",
-            "PR",
-            "KL",
-            "QP",
-            "JF",
-            "..",
-            "RP",
+            "QS",
             "..",
             "..",
-            "PQ",
-            "..",
-            "..",
-            "..",
-            "RQ",
-            "RP"
+            "PS"
           ],
           "score": {
             "win": true,
             "score": [
-              63,
-              11,
-              7
+              91,
+              5,
+              13
             ],
             "rows": [
-              2,
-              2,
+              3,
+              3,
               3
             ]
           }
@@ -967,22 +502,9 @@
         {
           "win": false,
           "illegal": 15
-        },
-        {
-          "win": false,
-          "score": [
-            19,
-            24,
-            35
-          ],
-          "rows": [
-            0,
-            0,
-            1
-          ]
         }
       ],
-      "label": "candidate"
+      "label": "review"
     },
     {
       "seed": 3,
@@ -990,7 +512,7 @@
         "policy": "cap",
         "rows": [
           "1201",
-          "0121",
+          "2200",
           "0013",
           "3100",
           "1220",
@@ -999,140 +521,63 @@
           "2011",
           "0130",
           "2020",
-          "2200",
+          "0121",
           "1012"
         ]
       },
-      "transitions": 24239,
-      "found": 166,
-      "terminalStates": 95,
-      "checkpointStates": 3,
+      "retry": null,
+      "transitions": 23947,
+      "found": 39,
+      "structuralPlans": 39,
+      "tiers": {
+        "lesson": 39,
+        "standard": 39,
+        "distinction": 0
+      },
+      "terminalStates": 10,
+      "checkpointStates": 1,
       "firstOrders": [
-        "PS",
-        "RQ",
-        "SP"
+        "PS"
       ],
       "examples": [
         {
           "plan": [
             "PS",
-            "RS",
-            "KJ",
-            "PS",
-            "RQ",
-            "QP",
-            "GH",
-            "QP",
-            "PS",
-            "FB",
-            "PQ",
             "QS",
-            "RP",
-            "IJ",
-            "..",
-            "CG",
-            "IE",
-            "..",
-            "PQ",
+            "GK",
             "QP",
+            "PS",
+            "LK",
+            "PS",
             "RS",
-            "PQ",
+            "QP",
             "..",
-            "QS"
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              80,
-              10,
-              10
-            ],
-            "rows": [
-              4,
-              4,
-              3
-            ]
-          }
-        },
-        {
-          "plan": [
-            "RQ",
-            "SQ",
-            "KG",
-            "BF",
-            "FJ",
-            "DH",
-            "BC",
-            "CD",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "IE",
-            "..",
-            "HL",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              66,
-              12,
-              13
-            ],
-            "rows": [
-              2,
-              3,
-              2
-            ]
-          }
-        },
-        {
-          "plan": [
             "SP",
-            "DH",
-            "JK",
-            "PQ",
-            "HG",
-            "KG",
-            "PQ",
-            "KL",
-            "HL",
+            "PS",
+            "QR",
+            "PR",
+            "SR",
+            "RP",
+            "RS",
             "..",
-            "QP",
+            "PS",
             "..",
-            "QP",
-            "BF",
-            "..",
-            "IE",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
+            "RQ",
+            "SP",
             "..",
             "QP"
           ],
           "score": {
             "win": true,
             "score": [
-              62,
+              76,
               8,
-              29
+              13
             ],
             "rows": [
               2,
               3,
-              2
+              3
             ]
           }
         }
@@ -1141,31 +586,18 @@
         {
           "win": false,
           "score": [
-            44,
-            9,
-            20
+            33,
+            12,
+            22
           ],
           "rows": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "win": false,
-          "score": [
-            9,
-            42,
-            40
-          ],
-          "rows": [
-            0,
+            1,
             0,
             0
           ]
         }
       ],
-      "label": "candidate"
+      "label": "review"
     },
     {
       "seed": 4,
@@ -1173,12 +605,12 @@
         "policy": "cap",
         "rows": [
           "0130",
-          "2020",
+          "0013",
           "2200",
           "1012",
           "1201",
           "0121",
-          "0013",
+          "2020",
           "3100",
           "2011",
           "1220",
@@ -1186,178 +618,59 @@
           "1102"
         ]
       },
-      "transitions": 23742,
-      "found": 100,
-      "terminalStates": 43,
-      "checkpointStates": 4,
+      "retry": null,
+      "transitions": 24046,
+      "found": 37,
+      "structuralPlans": 37,
+      "tiers": {
+        "lesson": 44,
+        "standard": 37,
+        "distinction": 37
+      },
+      "terminalStates": 32,
+      "checkpointStates": 1,
       "firstOrders": [
-        "BA",
-        "DC",
-        "RQ",
-        "RS"
+        "DC"
       ],
       "examples": [
         {
           "plan": [
-            "RS",
-            "BC",
-            "PS",
-            "IE",
-            "PS",
-            "QP",
+            "DC",
+            "QS",
+            "QS",
             "CG",
             "PS",
-            "RP",
+            "GH",
+            "RS",
+            "FG",
             "SQ",
+            "BF",
             "QP",
-            "HL",
+            "..",
+            "PQ",
             "LK",
             "QP",
-            "PS",
+            "KG",
             "SP",
-            "PS",
-            "SQ",
             "QS",
+            "..",
+            "..",
             "PQ",
-            "RQ",
             "..",
-            "..",
-            "QP"
+            "PS",
+            "SP"
           ],
           "score": {
             "win": true,
             "score": [
-              93,
-              3,
-              16
+              98,
+              5,
+              10
             ],
             "rows": [
               2,
               3,
               3
-            ]
-          }
-        },
-        {
-          "plan": [
-            "DC",
-            "IE",
-            "CB",
-            "PQ",
-            "HD",
-            "RP",
-            "SQ",
-            "QP",
-            "PQ",
-            "QP",
-            "HL",
-            "..",
-            "QP",
-            "BF",
-            "..",
-            "PQ",
-            "PR",
-            "..",
-            "..",
-            "PQ",
-            "QR",
-            "QP",
-            "SQ",
-            "RP"
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              67,
-              15,
-              14
-            ],
-            "rows": [
-              4,
-              3,
-              3
-            ]
-          }
-        },
-        {
-          "plan": [
-            "RQ",
-            "SQ",
-            "HL",
-            "CD",
-            "EF",
-            "HD",
-            "IJ",
-            "..",
-            "..",
-            "AB",
-            "PQ",
-            "RQ",
-            "..",
-            "QP",
-            "..",
-            "PR",
-            "..",
-            "PR",
-            "..",
-            "QP",
-            "PR",
-            "QP",
-            "PR",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              63,
-              4,
-              20
-            ],
-            "rows": [
-              2,
-              2,
-              2
-            ]
-          }
-        },
-        {
-          "plan": [
-            "BA",
-            "CB",
-            "..",
-            "PQ",
-            "BF",
-            "RP",
-            "SQ",
-            "QP",
-            "PQ",
-            "QP",
-            "HL",
-            "..",
-            "..",
-            "..",
-            "..",
-            "LK",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            ".."
-          ],
-          "score": {
-            "win": true,
-            "score": [
-              60,
-              17,
-              24
-            ],
-            "rows": [
-              2,
-              2,
-              2
             ]
           }
         }
@@ -1366,22 +679,9 @@
         {
           "win": false,
           "illegal": 8
-        },
-        {
-          "win": false,
-          "score": [
-            9,
-            32,
-            45
-          ],
-          "rows": [
-            0,
-            0,
-            0
-          ]
         }
       ],
-      "label": "candidate"
+      "label": "review"
     }
   ],
   "portability": [
@@ -1418,480 +718,128 @@
       ]
     },
     {
-      "from": 0,
-      "plan": [
-        "KG",
-        "EI",
-        "IJ",
-        "PQ",
-        "HL",
-        "QP",
-        "AB",
-        "GC",
-        "BC",
-        "AE",
-        "..",
-        "DH",
-        "BF",
-        "..",
-        "FJ",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        ".."
-      ],
-      "wins": [
-        0
-      ]
-    },
-    {
-      "from": 0,
-      "plan": [
-        "PR",
-        "EI",
-        "HL",
-        "QP",
-        "IJ",
-        "PQ",
-        "QP",
-        "BC",
-        "PQ",
-        "..",
-        "QP",
-        "SR",
-        "RP",
-        "..",
-        "RP",
-        "KJ",
-        "PQ",
-        "QP",
-        "RQ",
-        "..",
-        "..",
-        "..",
-        "SR",
-        ".."
-      ],
-      "wins": [
-        0
-      ]
-    },
-    {
       "from": 1,
       "plan": [
-        "RS",
-        "CD",
+        "QS",
+        "QS",
+        "EF",
         "PS",
         "..",
+        "RQ",
+        "KJ",
+        "QP",
         "PS",
+        "GC",
+        "SP",
+        "KL",
+        "PS",
+        "SQ",
+        "..",
+        "QP",
+        "QS",
+        "PQ",
+        "PQ",
+        "QS",
+        "QP",
+        "..",
+        "PQ",
+        "RQ"
+      ],
+      "wins": [
+        1
+      ]
+    },
+    {
+      "from": 2,
+      "plan": [
+        "..",
+        "QS",
+        "QS",
+        "DH",
+        "PS",
+        "JI",
+        "RS",
+        "IE",
+        "SQ",
+        "QP",
+        "KG",
+        "JK",
+        "LH",
+        "PQ",
+        "QS",
+        "QS",
+        "SQ",
+        "PS",
+        "..",
+        "SP",
+        "QS",
+        "..",
+        "..",
+        "PS"
+      ],
+      "wins": [
+        2
+      ]
+    },
+    {
+      "from": 3,
+      "plan": [
+        "PS",
+        "QS",
         "GK",
         "QP",
-        "QS",
-        "EA",
-        "QP",
-        "SR",
-        "PR",
         "PS",
-        "..",
-        "..",
-        "PS",
-        "SP",
-        "RP",
-        "SP",
-        "PR",
-        "PS",
-        "RS",
-        "SP",
-        ".."
-      ],
-      "wins": [
-        1
-      ]
-    },
-    {
-      "from": 1,
-      "plan": [
-        "QS",
-        "QS",
-        "FG",
-        "PS",
-        "..",
-        "RQ",
-        "EA",
-        "SP",
-        "SQ",
-        "..",
-        "..",
-        "SP",
-        "KG",
-        "QR",
-        "PQ",
-        "QR",
-        "..",
-        "PR",
-        "..",
-        "QR",
-        "SP",
-        "RQ",
-        "PR",
-        ".."
-      ],
-      "wins": [
-        1
-      ]
-    },
-    {
-      "from": 1,
-      "plan": [
-        "SP",
-        "CD",
-        "PQ",
-        "PR",
-        "PQ",
-        "KG",
-        "QP",
-        "EA",
-        "QR",
-        "QR",
-        "RP",
-        "JI",
-        "RP",
-        "BA",
-        "IE",
-        "PR",
-        "QP",
-        "RQ",
-        "RQ",
-        "PR",
-        "QP",
-        "..",
-        "PQ",
-        ".."
-      ],
-      "wins": [
-        1
-      ]
-    },
-    {
-      "from": 2,
-      "plan": [
-        "QR",
-        "QR",
-        "SR",
-        "BF",
-        "FE",
-        "..",
-        "CG",
-        "HD",
-        "PR",
-        "RQ",
-        "RP",
-        "QR",
-        "GF",
-        "RP",
-        "PR",
         "LK",
-        "PR",
-        "..",
-        "PR",
-        "QR",
-        "QP",
-        "..",
-        "RP",
-        ".."
-      ],
-      "wins": [
-        2
-      ]
-    },
-    {
-      "from": 2,
-      "plan": [
-        "AB",
-        "..",
-        "..",
-        "PQ",
-        "JK",
-        "QP",
-        "HD",
-        "..",
-        "BC",
-        "CD",
-        "..",
-        "..",
-        "IJ",
-        "EI",
-        "KL",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        ".."
-      ],
-      "wins": [
-        2
-      ]
-    },
-    {
-      "from": 2,
-      "plan": [
-        "PR",
-        "QR",
-        "PR",
-        "QP",
-        "BF",
-        "..",
-        "CG",
-        "PQ",
-        "SP",
-        "HL",
-        "PR",
-        "KL",
-        "QP",
-        "JF",
-        "..",
-        "RP",
-        "..",
-        "..",
-        "PQ",
-        "..",
-        "..",
-        "..",
-        "RQ",
-        "RP"
-      ],
-      "wins": [
-        2
-      ]
-    },
-    {
-      "from": 3,
-      "plan": [
         "PS",
         "RS",
-        "KJ",
-        "PS",
-        "RQ",
         "QP",
-        "GH",
-        "QP",
-        "PS",
-        "FB",
-        "PQ",
-        "QS",
-        "RP",
-        "IJ",
         "..",
-        "CG",
-        "IE",
-        "..",
-        "PQ",
-        "QP",
-        "RS",
-        "PQ",
-        "..",
-        "QS"
-      ],
-      "wins": [
-        3
-      ]
-    },
-    {
-      "from": 3,
-      "plan": [
-        "RQ",
-        "SQ",
-        "KG",
-        "BF",
-        "FJ",
-        "DH",
-        "BC",
-        "CD",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "IE",
-        "..",
-        "HL",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        ".."
-      ],
-      "wins": [
-        3
-      ]
-    },
-    {
-      "from": 3,
-      "plan": [
         "SP",
-        "DH",
-        "JK",
-        "PQ",
-        "HG",
-        "KG",
-        "PQ",
-        "KL",
-        "HL",
+        "PS",
+        "QR",
+        "PR",
+        "SR",
+        "RP",
+        "RS",
         "..",
-        "QP",
+        "PS",
         "..",
-        "QP",
-        "BF",
-        "..",
-        "IE",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        "..",
+        "RQ",
+        "SP",
         "..",
         "QP"
       ],
       "wins": [
         3
-      ]
-    },
-    {
-      "from": 4,
-      "plan": [
-        "RS",
-        "BC",
-        "PS",
-        "IE",
-        "PS",
-        "QP",
-        "CG",
-        "PS",
-        "RP",
-        "SQ",
-        "QP",
-        "HL",
-        "LK",
-        "QP",
-        "PS",
-        "SP",
-        "PS",
-        "SQ",
-        "QS",
-        "PQ",
-        "RQ",
-        "..",
-        "..",
-        "QP"
-      ],
-      "wins": [
-        4
       ]
     },
     {
       "from": 4,
       "plan": [
         "DC",
-        "IE",
-        "CB",
-        "PQ",
-        "HD",
-        "RP",
+        "QS",
+        "QS",
+        "CG",
+        "PS",
+        "GH",
+        "RS",
+        "FG",
         "SQ",
-        "QP",
-        "PQ",
-        "QP",
-        "HL",
-        "..",
-        "QP",
         "BF",
+        "QP",
         "..",
         "PQ",
-        "PR",
-        "..",
-        "..",
-        "PQ",
-        "QR",
-        "QP",
-        "SQ",
-        "RP"
-      ],
-      "wins": [
-        4
-      ]
-    },
-    {
-      "from": 4,
-      "plan": [
-        "RQ",
-        "SQ",
-        "HL",
-        "CD",
-        "EF",
-        "HD",
-        "IJ",
-        "..",
-        "..",
-        "AB",
-        "PQ",
-        "RQ",
-        "..",
-        "QP",
-        "..",
-        "PR",
-        "..",
-        "PR",
-        "..",
-        "QP",
-        "PR",
-        "QP",
-        "PR",
-        ".."
-      ],
-      "wins": [
-        4
-      ]
-    },
-    {
-      "from": 4,
-      "plan": [
-        "BA",
-        "CB",
-        "..",
-        "PQ",
-        "BF",
-        "RP",
-        "SQ",
-        "QP",
-        "PQ",
-        "QP",
-        "HL",
-        "..",
-        "..",
-        "..",
-        "..",
         "LK",
+        "QP",
+        "KG",
+        "SP",
+        "QS",
         "..",
         "..",
+        "PQ",
         "..",
-        "..",
-        "..",
-        "..",
-        "..",
-        ".."
+        "PS",
+        "SP"
       ],
       "wins": [
         4

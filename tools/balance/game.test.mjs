@@ -30,14 +30,14 @@ test('distinct layouts and deterministic step without input mutation',()=>{
 });
 test('search discovers a winning route on a generated board and reproduces it',()=>{
   const board=g.scenario(2);
-  const r=search(board,48);
+  const r=search(board,12,{opening:g.orders(g.initial(board))[0]});
   assert(r.found>0);
   for (const ex of r.examples) assert.deepEqual(replay(ex.plan,board),ex.score);
 });
 
 test('rivals, reviews, conservation and closure',()=>{
   assert.deepEqual(play(Array(24).fill('..')).score,[19,21,47]);
-  assert.deepEqual(play(g.references[1]).score,[64,11,21]);
+  assert.deepEqual(play(g.lesson).score,[64,11,21]);
   let s=g.initial(z);
   for(const [i,m] of g.references[0].entries()) {
     s=g.step(s,m,i+1,z);
@@ -132,4 +132,44 @@ test('crowding uses the greatest open difference rather than the absolute larges
   assert(!after.edges.includes('BC'));
   assert(after.edges.includes('AB'));
   assert.deepEqual([after.n[1][0],after.n[2][0]],[6,2]);
+});
+
+test('the six-order route only wins the lesson and swaps preserve populations',()=>{
+  assert(!replay(g.lesson,z).win);
+  assert(g.verdict(play(g.lesson),'lesson').win);
+  const layouts=new Set();
+  for(let i=0;i<g.catalogSize;i++){
+    const board=g.scenario(i);
+    layouts.add(board.rows.join(' '));
+    assert.deepEqual(board.rows.slice().sort(),z.rows.slice().sort());
+  }
+  assert.equal(layouts.size,g.catalogSize);
+});
+
+test('the two-step aid includes a legal follow-up for every first move',()=>{
+  const events=[];
+  g.step(g.initial(z),'..',1,z,e=>events.push(e));
+  for(const e of events){
+    assert.deepEqual(e.threats.map(x=>x.first),e.legal);
+    assert.equal(e.threats.find(x=>x.first===e.action).followUp,e.followUp);
+    const p='UVW'.indexOf(e.actor);
+    for(const {first,followUp} of e.threats){
+      const row=e.before.bids[p].slice();
+      if(first!=='..'){row['PQRS'.indexOf(first[0])]--;row['PQRS'.indexOf(first[1])]++;}
+      assert(g.transfers(row,e.before.freeze[p]).includes(followUp));
+    }
+  }
+});
+test('no published scenario has a known winning quiet ending',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const read=file=>JSON.parse(readFileSync(new URL('../../'+file,import.meta.url)));
+  const {rows}=read('docs/balance/ARGUS-quiet.json');
+  const {boards}=read('scenarios.json');
+  for(const b of boards)assert.equal(rows.find(x=>x.seed===b.seed).firstVerified,null);
+  for(const {seed,firstVerified:x} of rows)if(x){
+    const plan=x.plan.split(' ');
+    assert(x.cutoff<=17 && plan.slice(x.cutoff).every(m=>m==='..'));
+    assert.deepEqual(replay(plan,g.scenario(seed)),x.score);
+    assert(x.score.win);
+  }
 });

@@ -4,23 +4,23 @@
   "sample": "Seeds 5 to 20. One uniform legal player rollout per seed.",
   "all": {
     "moves": 384,
-    "actionMatch": 254,
+    "actionMatch": 242,
     "sameImmediateResult": 379,
     "sameScalar": 381,
-    "differentWithSameImmediateResult": 125
+    "differentWithSameImmediateResult": 137
   },
   "V": {
     "moves": 192,
-    "actionMatch": 124,
-    "sameImmediateResult": 189,
-    "sameScalar": 190,
-    "differentWithSameImmediateResult": 65
+    "actionMatch": 115,
+    "sameImmediateResult": 188,
+    "sameScalar": 189,
+    "differentWithSameImmediateResult": 73
   },
   "W": {
     "moves": 192,
-    "actionMatch": 130,
-    "sameImmediateResult": 190,
-    "sameScalar": 191,
-    "differentWithSameImmediateResult": 60
+    "actionMatch": 127,
+    "sameImmediateResult": 191,
+    "sameScalar": 192,
+    "differentWithSameImmediateResult": 64
   }
 }
