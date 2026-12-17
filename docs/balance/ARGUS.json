@@ -1,0 +1,1962 @@
+{
+  "game": "ARGUS",
+  "version": 1,
+  "params": {
+    "start": 0,
+    "count": 5,
+    "width": 48
+  },
+  "checkpoint": 4,
+  "probes": [
+    {
+      "plan": [
+        "QR",
+        "QR",
+        "SR",
+        "..",
+        "QR",
+        "CB",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        ".."
+      ],
+      "score": {
+        "win": true,
+        "score": [
+          71,
+          17,
+          11
+        ],
+        "rows": [
+          2,
+          2,
+          4
+        ]
+      },
+      "sensitivity": {
+        "tested": 449,
+        "wins": 213,
+        "failed": 139,
+        "illegalLater": 97,
+        "byTurn": [
+          {
+            "t": 1,
+            "tested": 45,
+            "wins": 9,
+            "failed": 12,
+            "illegalLater": 24
+          },
+          {
+            "t": 2,
+            "tested": 43,
+            "wins": 13,
+            "failed": 18,
+            "illegalLater": 12
+          },
+          {
+            "t": 3,
+            "tested": 38,
+            "wins": 2,
+            "failed": 2,
+            "illegalLater": 34
+          },
+          {
+            "t": 4,
+            "tested": 31,
+            "wins": 14,
+            "failed": 14,
+            "illegalLater": 3
+          },
+          {
+            "t": 5,
+            "tested": 34,
+            "wins": 0,
+            "failed": 29,
+            "illegalLater": 5
+          },
+          {
+            "t": 6,
+            "tested": 29,
+            "wins": 22,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 7,
+            "tested": 27,
+            "wins": 20,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 8,
+            "tested": 22,
+            "wins": 16,
+            "failed": 5,
+            "illegalLater": 1
+          },
+          {
+            "t": 9,
+            "tested": 26,
+            "wins": 19,
+            "failed": 4,
+            "illegalLater": 3
+          },
+          {
+            "t": 10,
+            "tested": 21,
+            "wins": 17,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 11,
+            "tested": 19,
+            "wins": 15,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 12,
+            "tested": 14,
+            "wins": 11,
+            "failed": 2,
+            "illegalLater": 1
+          },
+          {
+            "t": 13,
+            "tested": 18,
+            "wins": 11,
+            "failed": 4,
+            "illegalLater": 3
+          },
+          {
+            "t": 14,
+            "tested": 13,
+            "wins": 9,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 15,
+            "tested": 11,
+            "wins": 7,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 16,
+            "tested": 6,
+            "wins": 3,
+            "failed": 2,
+            "illegalLater": 1
+          },
+          {
+            "t": 17,
+            "tested": 10,
+            "wins": 3,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 18,
+            "tested": 6,
+            "wins": 2,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 19,
+            "tested": 6,
+            "wins": 2,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 20,
+            "tested": 3,
+            "wins": 0,
+            "failed": 2,
+            "illegalLater": 1
+          },
+          {
+            "t": 21,
+            "tested": 9,
+            "wins": 3,
+            "failed": 6,
+            "illegalLater": 0
+          },
+          {
+            "t": 22,
+            "tested": 6,
+            "wins": 3,
+            "failed": 3,
+            "illegalLater": 0
+          },
+          {
+            "t": 23,
+            "tested": 6,
+            "wins": 6,
+            "failed": 0,
+            "illegalLater": 0
+          },
+          {
+            "t": 24,
+            "tested": 6,
+            "wins": 6,
+            "failed": 0,
+            "illegalLater": 0
+          }
+        ]
+      }
+    },
+    {
+      "plan": [
+        "QR",
+        "QR",
+        "SR",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        "..",
+        "QR",
+        "..",
+        "..",
+        ".."
+      ],
+      "score": {
+        "win": true,
+        "score": [
+          69,
+          12,
+          9
+        ],
+        "rows": [
+          2,
+          2,
+          3
+        ]
+      },
+      "sensitivity": {
+        "tested": 450,
+        "wins": 222,
+        "failed": 159,
+        "illegalLater": 69,
+        "byTurn": [
+          {
+            "t": 1,
+            "tested": 45,
+            "wins": 14,
+            "failed": 25,
+            "illegalLater": 6
+          },
+          {
+            "t": 2,
+            "tested": 43,
+            "wins": 16,
+            "failed": 21,
+            "illegalLater": 6
+          },
+          {
+            "t": 3,
+            "tested": 38,
+            "wins": 2,
+            "failed": 2,
+            "illegalLater": 34
+          },
+          {
+            "t": 4,
+            "tested": 31,
+            "wins": 16,
+            "failed": 14,
+            "illegalLater": 1
+          },
+          {
+            "t": 5,
+            "tested": 34,
+            "wins": 0,
+            "failed": 31,
+            "illegalLater": 3
+          },
+          {
+            "t": 6,
+            "tested": 29,
+            "wins": 22,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 7,
+            "tested": 27,
+            "wins": 20,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 8,
+            "tested": 22,
+            "wins": 16,
+            "failed": 5,
+            "illegalLater": 1
+          },
+          {
+            "t": 9,
+            "tested": 26,
+            "wins": 19,
+            "failed": 4,
+            "illegalLater": 3
+          },
+          {
+            "t": 10,
+            "tested": 21,
+            "wins": 17,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 11,
+            "tested": 19,
+            "wins": 15,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 12,
+            "tested": 15,
+            "wins": 11,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 13,
+            "tested": 18,
+            "wins": 11,
+            "failed": 4,
+            "illegalLater": 3
+          },
+          {
+            "t": 14,
+            "tested": 13,
+            "wins": 9,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 15,
+            "tested": 11,
+            "wins": 6,
+            "failed": 4,
+            "illegalLater": 1
+          },
+          {
+            "t": 16,
+            "tested": 6,
+            "wins": 3,
+            "failed": 2,
+            "illegalLater": 1
+          },
+          {
+            "t": 17,
+            "tested": 10,
+            "wins": 3,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 18,
+            "tested": 6,
+            "wins": 2,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 19,
+            "tested": 6,
+            "wins": 2,
+            "failed": 3,
+            "illegalLater": 1
+          },
+          {
+            "t": 20,
+            "tested": 3,
+            "wins": 0,
+            "failed": 2,
+            "illegalLater": 1
+          },
+          {
+            "t": 21,
+            "tested": 9,
+            "wins": 3,
+            "failed": 6,
+            "illegalLater": 0
+          },
+          {
+            "t": 22,
+            "tested": 6,
+            "wins": 3,
+            "failed": 3,
+            "illegalLater": 0
+          },
+          {
+            "t": 23,
+            "tested": 6,
+            "wins": 6,
+            "failed": 0,
+            "illegalLater": 0
+          },
+          {
+            "t": 24,
+            "tested": 6,
+            "wins": 6,
+            "failed": 0,
+            "illegalLater": 0
+          }
+        ]
+      }
+    }
+  ],
+  "reports": [
+    {
+      "seed": 0,
+      "scenario": {
+        "rows": [
+          "3100",
+          "1201",
+          "0121",
+          "0013",
+          "2011",
+          "1220",
+          "0112",
+          "1102",
+          "2200",
+          "1012",
+          "0130",
+          "2020"
+        ]
+      },
+      "transitions": 24454,
+      "found": 130,
+      "terminalStates": 66,
+      "checkpointStates": 4,
+      "firstOrders": [
+        "CG",
+        "EI",
+        "KG",
+        "QR"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "EI",
+            "QS",
+            "QS",
+            "HL",
+            "PS",
+            "GF",
+            "PS",
+            "DC",
+            "QP",
+            "EA",
+            "PS",
+            "GK",
+            "RP",
+            "PQ",
+            "QS",
+            "SP",
+            "RS",
+            "..",
+            "PS",
+            "..",
+            "QP",
+            "..",
+            "..",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              98,
+              3,
+              5
+            ],
+            "rows": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "plan": [
+            "KG",
+            "EI",
+            "IJ",
+            "PQ",
+            "HL",
+            "QP",
+            "AB",
+            "GC",
+            "AE",
+            "BC",
+            "BF",
+            "..",
+            "FJ",
+            "DH",
+            "EF",
+            "..",
+            "..",
+            "..",
+            "PQ",
+            "..",
+            "..",
+            "..",
+            "QP",
+            "QR"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              74,
+              2,
+              39
+            ],
+            "rows": [
+              3,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "plan": [
+            "QR",
+            "EI",
+            "HL",
+            "IJ",
+            "PR",
+            "PR",
+            "SQ",
+            "CG",
+            "JK",
+            "SP",
+            "KG",
+            "PR",
+            "..",
+            "QP",
+            "BC",
+            "PR",
+            "..",
+            "SQ",
+            "QR",
+            "RP",
+            "..",
+            "QP",
+            "..",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              11,
+              9
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "plan": [
+            "CG",
+            "EI",
+            "IJ",
+            "PQ",
+            "..",
+            "QP",
+            "..",
+            "BC",
+            "..",
+            "AB",
+            "AE",
+            "..",
+            "BF",
+            "FJ",
+            "FG",
+            "EF",
+            "..",
+            "..",
+            "..",
+            "QP",
+            "..",
+            "..",
+            "..",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              68,
+              9,
+              16
+            ],
+            "rows": [
+              3,
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": true,
+          "score": [
+            71,
+            17,
+            11
+          ],
+          "rows": [
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "win": true,
+          "score": [
+            69,
+            12,
+            9
+          ],
+          "rows": [
+            2,
+            2,
+            3
+          ]
+        }
+      ],
+      "label": "candidate"
+    },
+    {
+      "seed": 1,
+      "scenario": {
+        "rows": [
+          "1012",
+          "0130",
+          "2020",
+          "2200",
+          "3100",
+          "1201",
+          "0121",
+          "0013",
+          "0112",
+          "1102",
+          "2011",
+          "1220"
+        ]
+      },
+      "transitions": 24460,
+      "found": 203,
+      "terminalStates": 109,
+      "checkpointStates": 5,
+      "firstOrders": [
+        "CG",
+        "PQ",
+        "QS",
+        "RS",
+        "SR"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "RS",
+            "CD",
+            "PS",
+            "..",
+            "PS",
+            "GK",
+            "QP",
+            "QS",
+            "FB",
+            "QP",
+            "PS",
+            "JF",
+            "SQ",
+            "SR",
+            "SR",
+            "QP",
+            "SR",
+            "PQ",
+            "QP",
+            "..",
+            "..",
+            "PQ",
+            "..",
+            "QP"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              102,
+              2,
+              7
+            ],
+            "rows": [
+              4,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "plan": [
+            "QS",
+            "QS",
+            "FG",
+            "PS",
+            "PS",
+            "PQ",
+            "QS",
+            "RS",
+            "PQ",
+            "AB",
+            "..",
+            "..",
+            "..",
+            "..",
+            "PS",
+            "KG",
+            "..",
+            "..",
+            "..",
+            "..",
+            "PR",
+            "..",
+            "..",
+            "QR"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              70,
+              5,
+              20
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "plan": [
+            "SR",
+            "CD",
+            "PR",
+            "QR",
+            "GF",
+            "SQ",
+            "PR",
+            "PR",
+            "EI",
+            "DH",
+            "PR",
+            "QR",
+            "QP",
+            "KL",
+            "RP",
+            "BC",
+            "..",
+            "PR",
+            "PQ",
+            "QR",
+            "QP",
+            "..",
+            "PR",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              63,
+              19,
+              14
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": [
+            "PQ",
+            "RQ",
+            "..",
+            "QP",
+            "KG",
+            "QP",
+            "FJ",
+            "EA",
+            "..",
+            "BF",
+            "CG",
+            "EI",
+            "..",
+            "GH",
+            "IJ",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              65,
+              15,
+              16
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": false,
+          "illegal": 6
+        },
+        {
+          "win": false,
+          "score": [
+            57,
+            18,
+            6
+          ],
+          "rows": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "label": "candidate"
+    },
+    {
+      "seed": 2,
+      "scenario": {
+        "rows": [
+          "1102",
+          "2011",
+          "1220",
+          "0112",
+          "2200",
+          "1012",
+          "0130",
+          "2020",
+          "3100",
+          "1201",
+          "0121",
+          "0013"
+        ]
+      },
+      "transitions": 25035,
+      "found": 96,
+      "terminalStates": 62,
+      "checkpointStates": 3,
+      "firstOrders": [
+        "BA",
+        "QR",
+        "QS"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "QR",
+            "QR",
+            "SR",
+            "BF",
+            "FE",
+            "..",
+            "PR",
+            "PQ",
+            "SP",
+            "HD",
+            "PR",
+            "KG",
+            "QP",
+            "SR",
+            "PQ",
+            "QP",
+            "SR",
+            "RQ",
+            "PR",
+            "..",
+            "QP",
+            "SR",
+            "RP",
+            "PR"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              98,
+              6,
+              3
+            ],
+            "rows": [
+              3,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "plan": [
+            "BA",
+            "QS",
+            "PS",
+            "JK",
+            "QS",
+            "RP",
+            "PS",
+            "DC",
+            "PQ",
+            "..",
+            "SP",
+            "..",
+            "PS",
+            "QP",
+            "QS",
+            "SP",
+            "PS",
+            "SQ",
+            "..",
+            "..",
+            "..",
+            "SQ",
+            "PS",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              78,
+              8,
+              10
+            ],
+            "rows": [
+              3,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "plan": [
+            "QS",
+            "QS",
+            "RS",
+            "JK",
+            "DC",
+            "FE",
+            "QS",
+            "PS",
+            "QS",
+            "BF",
+            "..",
+            "..",
+            "CG",
+            "LK",
+            "LH",
+            "QP",
+            "..",
+            "QP",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "QP"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              83,
+              12,
+              15
+            ],
+            "rows": [
+              3,
+              3,
+              2
+            ]
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": false,
+          "illegal": 6
+        },
+        {
+          "win": true,
+          "score": [
+            61,
+            17,
+            8
+          ],
+          "rows": [
+            2,
+            3,
+            2
+          ]
+        }
+      ],
+      "label": "candidate"
+    },
+    {
+      "seed": 3,
+      "scenario": {
+        "rows": [
+          "1201",
+          "0121",
+          "0013",
+          "3100",
+          "1220",
+          "0112",
+          "1102",
+          "2011",
+          "0130",
+          "2020",
+          "2200",
+          "1012"
+        ]
+      },
+      "transitions": 24579,
+      "found": 166,
+      "terminalStates": 131,
+      "checkpointStates": 4,
+      "firstOrders": [
+        "HL",
+        "QP",
+        "QS",
+        "RQ"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "HL",
+            "QS",
+            "QS",
+            "AB",
+            "PS",
+            "FG",
+            "RS",
+            "FJ",
+            "EF",
+            "SQ",
+            "CG",
+            "QS",
+            "RS",
+            "PQ",
+            "QP",
+            "IJ",
+            "PS",
+            "RP",
+            "PQ",
+            "..",
+            "QP",
+            "..",
+            "RS",
+            "SP"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              93,
+              4,
+              10
+            ],
+            "rows": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": [
+            "QS",
+            "QS",
+            "JK",
+            "RS",
+            "QS",
+            "BF",
+            "PS",
+            "PS",
+            "QP",
+            "KG",
+            "PS",
+            "FJ",
+            "QP",
+            "..",
+            "SP",
+            "HL",
+            "PS",
+            "..",
+            "..",
+            "PQ",
+            "QP",
+            "RS",
+            "..",
+            "QP"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              79,
+              7,
+              18
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": [
+            "RQ",
+            "SQ",
+            "KG",
+            "BF",
+            "FJ",
+            "DH",
+            "BC",
+            "CD",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "IE",
+            "..",
+            "HL",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              66,
+              17,
+              19
+            ],
+            "rows": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "plan": [
+            "QP",
+            "DH",
+            "JK",
+            "BA",
+            "PQ",
+            "KG",
+            "..",
+            "KL",
+            "..",
+            "..",
+            "BF",
+            "RP",
+            "SQ",
+            "QP",
+            "EI",
+            "HL",
+            "PQ",
+            "..",
+            "..",
+            "PQ",
+            "QP",
+            "..",
+            "QP",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              61,
+              11,
+              23
+            ],
+            "rows": [
+              2,
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": false,
+          "illegal": 6
+        },
+        {
+          "win": false,
+          "score": [
+            57,
+            16,
+            10
+          ],
+          "rows": [
+            2,
+            1,
+            3
+          ]
+        }
+      ],
+      "label": "candidate"
+    },
+    {
+      "seed": 4,
+      "scenario": {
+        "rows": [
+          "0130",
+          "2020",
+          "2200",
+          "1012",
+          "1201",
+          "0121",
+          "0013",
+          "3100",
+          "2011",
+          "1220",
+          "0112",
+          "1102"
+        ]
+      },
+      "transitions": 24171,
+      "found": 289,
+      "terminalStates": 104,
+      "checkpointStates": 2,
+      "firstOrders": [
+        "AB",
+        "RQ"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "AB",
+            "DC",
+            "..",
+            "PQ",
+            "CB",
+            "QP",
+            "IE",
+            "HD",
+            "HL",
+            "..",
+            "..",
+            "JK",
+            "..",
+            "..",
+            "PS",
+            "QS",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "PQ"
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              84,
+              4,
+              12
+            ],
+            "rows": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "plan": [
+            "RQ",
+            "SQ",
+            "HL",
+            "CD",
+            "EF",
+            "HD",
+            "IJ",
+            "..",
+            "..",
+            "AB",
+            "CG",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            "..",
+            ".."
+          ],
+          "score": {
+            "win": true,
+            "score": [
+              72,
+              7,
+              21
+            ],
+            "rows": [
+              2,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": false,
+          "score": [
+            37,
+            33,
+            19
+          ],
+          "rows": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "win": false,
+          "score": [
+            17,
+            58,
+            25
+          ],
+          "rows": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "label": "candidate"
+    }
+  ],
+  "portability": [
+    {
+      "from": 0,
+      "plan": [
+        "EI",
+        "QS",
+        "QS",
+        "HL",
+        "PS",
+        "GF",
+        "PS",
+        "DC",
+        "QP",
+        "EA",
+        "PS",
+        "GK",
+        "RP",
+        "PQ",
+        "QS",
+        "SP",
+        "RS",
+        "..",
+        "PS",
+        "..",
+        "QP",
+        "..",
+        "..",
+        ".."
+      ],
+      "wins": [
+        0
+      ]
+    },
+    {
+      "from": 0,
+      "plan": [
+        "KG",
+        "EI",
+        "IJ",
+        "PQ",
+        "HL",
+        "QP",
+        "AB",
+        "GC",
+        "AE",
+        "BC",
+        "BF",
+        "..",
+        "FJ",
+        "DH",
+        "EF",
+        "..",
+        "..",
+        "..",
+        "PQ",
+        "..",
+        "..",
+        "..",
+        "QP",
+        "QR"
+      ],
+      "wins": [
+        0
+      ]
+    },
+    {
+      "from": 0,
+      "plan": [
+        "QR",
+        "EI",
+        "HL",
+        "IJ",
+        "PR",
+        "PR",
+        "SQ",
+        "CG",
+        "JK",
+        "SP",
+        "KG",
+        "PR",
+        "..",
+        "QP",
+        "BC",
+        "PR",
+        "..",
+        "SQ",
+        "QR",
+        "RP",
+        "..",
+        "QP",
+        "..",
+        ".."
+      ],
+      "wins": [
+        0
+      ]
+    },
+    {
+      "from": 0,
+      "plan": [
+        "CG",
+        "EI",
+        "IJ",
+        "PQ",
+        "..",
+        "QP",
+        "..",
+        "BC",
+        "..",
+        "AB",
+        "AE",
+        "..",
+        "BF",
+        "FJ",
+        "FG",
+        "EF",
+        "..",
+        "..",
+        "..",
+        "QP",
+        "..",
+        "..",
+        "..",
+        ".."
+      ],
+      "wins": [
+        0
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "RS",
+        "CD",
+        "PS",
+        "..",
+        "PS",
+        "GK",
+        "QP",
+        "QS",
+        "FB",
+        "QP",
+        "PS",
+        "JF",
+        "SQ",
+        "SR",
+        "SR",
+        "QP",
+        "SR",
+        "PQ",
+        "QP",
+        "..",
+        "..",
+        "PQ",
+        "..",
+        "QP"
+      ],
+      "wins": [
+        1
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "QS",
+        "QS",
+        "FG",
+        "PS",
+        "PS",
+        "PQ",
+        "QS",
+        "RS",
+        "PQ",
+        "AB",
+        "..",
+        "..",
+        "..",
+        "..",
+        "PS",
+        "KG",
+        "..",
+        "..",
+        "..",
+        "..",
+        "PR",
+        "..",
+        "..",
+        "QR"
+      ],
+      "wins": [
+        1
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "SR",
+        "CD",
+        "PR",
+        "QR",
+        "GF",
+        "SQ",
+        "PR",
+        "PR",
+        "EI",
+        "DH",
+        "PR",
+        "QR",
+        "QP",
+        "KL",
+        "RP",
+        "BC",
+        "..",
+        "PR",
+        "PQ",
+        "QR",
+        "QP",
+        "..",
+        "PR",
+        ".."
+      ],
+      "wins": [
+        1
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "PQ",
+        "RQ",
+        "..",
+        "QP",
+        "KG",
+        "QP",
+        "FJ",
+        "EA",
+        "..",
+        "BF",
+        "CG",
+        "EI",
+        "..",
+        "GH",
+        "IJ",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        ".."
+      ],
+      "wins": [
+        1
+      ]
+    },
+    {
+      "from": 2,
+      "plan": [
+        "QR",
+        "QR",
+        "SR",
+        "BF",
+        "FE",
+        "..",
+        "PR",
+        "PQ",
+        "SP",
+        "HD",
+        "PR",
+        "KG",
+        "QP",
+        "SR",
+        "PQ",
+        "QP",
+        "SR",
+        "RQ",
+        "PR",
+        "..",
+        "QP",
+        "SR",
+        "RP",
+        "PR"
+      ],
+      "wins": [
+        2
+      ]
+    },
+    {
+      "from": 2,
+      "plan": [
+        "BA",
+        "QS",
+        "PS",
+        "JK",
+        "QS",
+        "RP",
+        "PS",
+        "DC",
+        "PQ",
+        "..",
+        "SP",
+        "..",
+        "PS",
+        "QP",
+        "QS",
+        "SP",
+        "PS",
+        "SQ",
+        "..",
+        "..",
+        "..",
+        "SQ",
+        "PS",
+        ".."
+      ],
+      "wins": [
+        2
+      ]
+    },
+    {
+      "from": 2,
+      "plan": [
+        "QS",
+        "QS",
+        "RS",
+        "JK",
+        "DC",
+        "FE",
+        "QS",
+        "PS",
+        "QS",
+        "BF",
+        "..",
+        "..",
+        "CG",
+        "LK",
+        "LH",
+        "QP",
+        "..",
+        "QP",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "QP"
+      ],
+      "wins": [
+        2
+      ]
+    },
+    {
+      "from": 3,
+      "plan": [
+        "HL",
+        "QS",
+        "QS",
+        "AB",
+        "PS",
+        "FG",
+        "RS",
+        "FJ",
+        "EF",
+        "SQ",
+        "CG",
+        "QS",
+        "RS",
+        "PQ",
+        "QP",
+        "IJ",
+        "PS",
+        "RP",
+        "PQ",
+        "..",
+        "QP",
+        "..",
+        "RS",
+        "SP"
+      ],
+      "wins": [
+        3
+      ]
+    },
+    {
+      "from": 3,
+      "plan": [
+        "QS",
+        "QS",
+        "JK",
+        "RS",
+        "QS",
+        "BF",
+        "PS",
+        "PS",
+        "QP",
+        "KG",
+        "PS",
+        "FJ",
+        "QP",
+        "..",
+        "SP",
+        "HL",
+        "PS",
+        "..",
+        "..",
+        "PQ",
+        "QP",
+        "RS",
+        "..",
+        "QP"
+      ],
+      "wins": [
+        3
+      ]
+    },
+    {
+      "from": 3,
+      "plan": [
+        "RQ",
+        "SQ",
+        "KG",
+        "BF",
+        "FJ",
+        "DH",
+        "BC",
+        "CD",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "IE",
+        "..",
+        "HL",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        ".."
+      ],
+      "wins": [
+        3
+      ]
+    },
+    {
+      "from": 3,
+      "plan": [
+        "QP",
+        "DH",
+        "JK",
+        "BA",
+        "PQ",
+        "KG",
+        "..",
+        "KL",
+        "..",
+        "..",
+        "BF",
+        "RP",
+        "SQ",
+        "QP",
+        "EI",
+        "HL",
+        "PQ",
+        "..",
+        "..",
+        "PQ",
+        "QP",
+        "..",
+        "QP",
+        ".."
+      ],
+      "wins": [
+        3
+      ]
+    },
+    {
+      "from": 4,
+      "plan": [
+        "AB",
+        "DC",
+        "..",
+        "PQ",
+        "CB",
+        "QP",
+        "IE",
+        "HD",
+        "HL",
+        "..",
+        "..",
+        "JK",
+        "..",
+        "..",
+        "PS",
+        "QS",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "PQ"
+      ],
+      "wins": [
+        4
+      ]
+    },
+    {
+      "from": 4,
+      "plan": [
+        "RQ",
+        "SQ",
+        "HL",
+        "CD",
+        "EF",
+        "HD",
+        "IJ",
+        "..",
+        "..",
+        "AB",
+        "CG",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        ".."
+      ],
+      "wins": [
+        4
+      ]
+    }
+  ]
+}

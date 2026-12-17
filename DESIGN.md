@@ -14,6 +14,16 @@ A district that loses its final connection keeps exactly the same population for
 
 **Baseline.** The board, movement amounts, rival preferences, timing and scoring below are a reproducible starting scenario. Values are provisional. Permanent loss of connections, mixed movement and map-wide allegiance changes are the design commitments.
 
+### Core scenario generation
+
+Seed zero preserves the reference campaign below. Rotate the three population rows and offset each row cyclically against the fixed straits. Preserve the twelve population vectors, guild totals, one-use crossings, initial bids and seat objectives. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+
+### Before building the interface
+
+Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+
+Use the blind cases in FORECAST.md before showing a reply. Record the transfer, current seat count and guild threatened on the next move. Compare against the simpler one-move model. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+
 ## 2. Two maps on one screen
 
 The twelve sites form three rows of four, `ABCD / EFGH / IJKL`. Each site has one undirected connection to every horizontally or vertically adjacent site. All 17 connections begin open. Every site has one seat. Row membership stays fixed throughout the run.
@@ -152,7 +162,7 @@ Save the period, 12 population vectors, open edge IDs, three influence vectors, 
 3. Build the two map views, interaction previews and offline history. Reopen a save immediately after redistribution and reproduce the next reply.
 4. Compare influence-only play, directed movement, dispersed investment and deliberate concentration. Record seats changed per transfer, changes after isolation, vacant seats and turns on which waiting is the best choice.
 
-**Experiment.** Rotate the population rows relative to the links while retaining group totals. Test stronger geographic goals if the same two-group strategy wins across every layout. Separately try delaying closure until a second crossing. Keep the original one-use network as the comparison. The main open question is how many periods of purely political play stay interesting after the last connection closes.
+**Optional rule experiment.** Try a second crossing separately. Compare the duration of purely political play with the one-use network.
 
 ### Longer campaign experiment
 
@@ -177,4 +187,4 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `argus` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
-Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a tied allegiance immediately after a review, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. These are targets for the future implementation.
+Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a tied allegiance immediately after a review, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.

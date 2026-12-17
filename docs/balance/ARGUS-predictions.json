@@ -1,0 +1,26 @@
+{
+  "game": "ARGUS",
+  "policy": "Immediate utility only",
+  "sample": "Seeds 5 to 20. One uniform legal player rollout per seed.",
+  "all": {
+    "moves": 384,
+    "actionMatch": 240,
+    "sameImmediateResult": 381,
+    "sameScalar": 383,
+    "differentWithSameImmediateResult": 141
+  },
+  "V": {
+    "moves": 192,
+    "actionMatch": 125,
+    "sameImmediateResult": 189,
+    "sameScalar": 191,
+    "differentWithSameImmediateResult": 64
+  },
+  "W": {
+    "moves": 192,
+    "actionMatch": 115,
+    "sameImmediateResult": 192,
+    "sameScalar": 192,
+    "differentWithSameImmediateResult": 77
+  }
+}
