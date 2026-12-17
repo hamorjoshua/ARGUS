@@ -107,7 +107,7 @@ function drawMap(state,route,finished=false){
     const site=sites[i], owner=slates[owners[i]];
     const resident=[...guilds].filter((_,j)=>halls[j]===i);
     const ties=top.filter(x=>x.sites.length>1&&x.sites.includes(i)).map(x=>x.guild);
-    const cubes=population.map((n,j)=>`<span class="${guilds[j]}">${n}</span>`).join('');
+    const cubes=population.map((n,j)=>`<span class="${guilds[j]}${n?'':' empty'}">${n}</span>`).join('');
     const roofs=resident.map(g=>`<b class="${g}">${g}</b>`).join('');
     const badge=roofs+(ties.length?' Tie '+ties.join(''):'');
     const source=site===route?.origin, dest=site===route?.dest;
@@ -128,8 +128,8 @@ function drawMap(state,route,finished=false){
   const cap=state.freeze[0];
   el('ledger').innerHTML=`<div class="line"><b>Pledges · You / V / W</b>
     <span>${cap?'U cap '+cap.origin+' '+cap.limit+' through '+cap.through:'U · You / V · Civic / W · League'}</span></div>
-    <div class="guilds">${[...guilds].map((g,j)=>`<div class="${g}"><b>${g} ${trades[j]}</b>
-      <small>→ ${slates[state.a[j]]}</small>${state.bids.map(b=>b[j]).join(' / ')}</div>`).join('')}</div>`;
+    <div class="guilds">${[...guilds].map((g,j)=>`<div class="${g}"><b>${g} · ${trades[j]}</b>
+      <small>Lead · ${slates[state.a[j]]}</small>${state.bids.map(b=>b[j]).join(' / ')}</div>`).join('')}</div>`;
 }
 
 function preview(){
@@ -145,7 +145,7 @@ function preview(){
   const initialRisk=move==='..'?risk:danger(wait,period,board);
   const hallCount=s=>mandates(s).filter(r=>r.status==='Held').length;
   el('wait').innerHTML=`<b>If you wait</b> · ${auto?'Packet '+auto.text:'Straits closed'} · ${hallCount(wait)}/3 hall rows.`+
-    (initialRisk.length&&state.edges.length?' Cannot win with automatic boats alone. At risk · '+initialRisk.join(' and ')+'.':'');
+    (initialRisk.length&&state.edges.length?' <span>Cannot win with automatic boats alone. At risk · '+initialRisk.join(' and ')+'.</span>':'');
   let warning='';
   if(blocked.length){
     const alternative=state.edges.length&&orders(state).some(m=>
@@ -164,7 +164,7 @@ function preview(){
   el('map').dataset.guild=guilds.includes(move[0])?move[1]:'';
   el('forecast').innerHTML=`<p>${route&&move!=='..'?'Packet '+route.text+' · ':''}${reply.actor} ${response}.${vote?' Vote · '+points(after):''}</p>
     <div class="stats">${metrics(after).map((v,i)=>`<div>${[vote?'Vote points':'Your seats','Hall rows','Straits'][i]}
-      <b>${v}</b>Wait · ${base[i]}</div>`).join('')}</div>`;
+      <b>${v}</b>${move==='..'?'':'Wait · '+base[i]}</div>`).join('')}</div>`;
   el('record').innerHTML='<b>After this order and reply</b>'+rows.map(r=>
     `<p>${r.row} · ${r.count} seat${r.count===1?'':'s'} · ${r.status} · ${r.locations.join(', ')||'No site'}</p>`).join('')+
     (route?'Crossing · '+route.text:'All straits closed.');
@@ -179,7 +179,7 @@ function render(){
   const state=history.at(-1);
   const finished=history.length>horizon;
   const period=finished?'Final vote':'Period '+history.length+' / '+horizon;
-  el('settings').innerHTML='Layout ▾<small>Seed '+seed+'</small>';
+  el('settings').textContent='Seed '+seed;
   el('period').textContent=period+(history.length%4===0?' · Vote':'');
   el('points').textContent=points(state);
   el('reopen').hidden=!finished;
