@@ -4,6 +4,7 @@
 #intro .tip-settings select { margin-left:5px; padding:4px 8px; color:var(--night); background:var(--paper) }
 #intro .tip-settings button { font:inherit; color:var(--gold); background:none; border:1px solid currentColor; padding:4px 10px; border-radius:5px; margin:0; width:auto; min-height:44px }
 #tip-note { --bottom:env(safe-area-inset-bottom,0px); position:fixed; inset:auto; width:min(calc(100vw - 24px),340px); max-width:none; max-height:none; margin:0; padding:0; border:0; background:none; overflow:visible; color:var(--ink); filter:drop-shadow(0 7px 10px #10070060) }
+#tip-note:not(:modal) { z-index:100 }
 #tip-note::backdrop { background:#0e14152b; backdrop-filter:none }
 #tip-note section { padding:14px 18px; max-height:calc(100dvh - 34px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow:auto; background:linear-gradient(112deg,#fff8,transparent 65%),var(--paper); border:1px solid var(--edge); border-radius:6px; box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--edge) }
 #tip-note[data-arrow]::before { content:''; position:absolute; left:var(--pin); width:16px; height:16px; transform:translateX(-50%) rotate(45deg); background:var(--paper); border:solid var(--edge); pointer-events:none }

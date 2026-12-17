@@ -1,5 +1,8 @@
 // This module is shared by the five standalone boards. Only the ordered
 // teaching list and the state snapshot come from the game.
+// Pacing follows FORD: the opening tips (turn 1 only) run back to back and
+// hold the board until read. From turn 2 on, at most one tip appears per
+// turn, as a note that leaves the board usable and clears when the turn ends.
 export function tip(id,title,text,anchor,applies,tutorial=false){
   return {id,title,text,anchor,applies,tutorial};
 }
@@ -12,12 +15,12 @@ export function nextTip(list,read,state,blocked){
 }
 
 export function createTips(game,list){
-  const key='board.tips.'+game+'.1';
+  const key='board.tips.'+game+'.2';
   let saved;
   try { saved=JSON.parse(localStorage.getItem(key)) } catch { /* Private browsing. */ }
   const read=new Set(Array.isArray(saved?.read)?saved.read:[]);
   let enabled=saved?.enabled!==false, lastSave=saved?.lastSave;
-  let current,active,anchor,highest=0,shown=0,frame,timer;
+  let current,active,activeTurn,anchor,highest=0,shown=0,frame,timer;
   const intro=document.querySelector('#intro');
   intro.querySelector('.pace').insertAdjacentHTML('afterend',`
     <div class="tip-settings">
@@ -97,8 +100,9 @@ export function createTips(game,list){
   }
   function present(tip){
     active=tip;
+    activeTurn=current.turn;
     note.dataset.tip=tip.id;
-    if(!tip.tutorial || current.turn>2){
+    if(current.turn>1){
       shown=current.turn;
       lastSave=current.saveId;
     }
@@ -111,7 +115,8 @@ export function createTips(game,list){
       anchor.classList.add('tip-focus');
       anchor.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
     }
-    note.showModal();
+    if(tip.tutorial)note.showModal();
+    else note.show();
     note.querySelector('section').scrollTop=0;
     position(true);
   }
@@ -161,6 +166,9 @@ export function createTips(game,list){
     update(state){
       current=state;
       highest=Math.max(highest,state.turn);
+      // A later tip never blocks play. Signing the turn files it as read.
+      if(active && !active.tutorial && state.turn!==activeTurn)dismiss(false);
+      else if(active)position();
       // Only MIDAS restores a signed campaign. Migrate once, independently
       // of that campaign's save. Never edit orders or the board itself.
       if(!saved && state.legacy){
