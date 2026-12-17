@@ -1,33 +1,48 @@
 export const game='ARGUS', horizon=24, checkpoint=4;
+export const rulesVersion=2;
+export const defaultPolicy='cap';
 const sites='ABCDEFGHIJKL', groups='PQRS', parties='UVW';
-const base=['QR','QR','SR','..',...Array(5).fill(['QR','..','..','..']).flat()];
-export const references=[base.map((m,i)=>i===5?'CB':m),base];
+export const references=[
+  'EI QS QS HL PS GF RS EA SQ QS SP DC QP PS DH PS QP .. .. SP QS PQ PQ ..'.split(' '),
+  ['KG','EI','IJ','PQ','HL','QP',...Array(18).fill('..')]
+];
 const start='3100 1201 0121 0013 2011 1220 0112 1102 2200 1012 0130 2020'.split(' ');
 const allEdges=[];
 for(let i=0;i<12;i++) {
   if (i%4<3) allEdges.push(sites[i]+sites[i+1]);
   if (i<8) allEdges.push(sites[i]+sites[i+4]);
 }
-export function scenario(seed) {
+export function scenario(seed,policy=defaultPolicy) {
+  if (!['unit','cap'].includes(policy)) throw new RangeError('Unknown redistribution policy');
   // Rotate rows as blocks and offset each row on the fixed grid.
   const k=seed*101%192;
-  return {rows:Array.from({length:12},(_,i)=>{
+  return {policy,rows:Array.from({length:12},(_,i)=>{
     const row=Math.floor(i/4), shift=Math.floor(k/3/4**row)%4;
     return start[(row+k%3)%3*4+(i+shift)%4];
   })};
 }
 export function initial(z) {
-  return {n:z.rows.map(x=>[...x].map(Number)),edges:allEdges.slice(),
+  return {freeze:[null,null,null],n:z.rows.map(x=>[...x].map(Number)),edges:allEdges.slice(),
     bids:[[3,2,1,1],[1,3,2,1],[1,1,3,2]],a:[0,1,2,2],past:Array(12).fill(3),score:[0,0,0]};
 }
-function transfers(b) {
+// Each slate has at most one restriction. In the unit comparison, unmarked pledges move first.
+// A single marked pledge may move elsewhere, carrying its original restriction.
+function blocked(b,mark,from,to) {
+  if(mark && 'limit' in mark) return to===mark.origin && b[groups.indexOf(to)]>=mark.limit;
+  return mark && from===mark.at && to===mark.origin && b[groups.indexOf(from)]===1;
+}
+function movedMark(b,mark,m) {
+  if (!mark || m[0]!==mark.at || b[groups.indexOf(m[0])]!==1) return mark;
+  return {...mark,at:m[1]};
+}
+export function transfers(b,mark=null) {
   const options=['..'];
   for(let i=0;i<4;i++) if(b[i])
-    for(let j=0;j<4;j++) if (i!==j) options.push(groups[i]+groups[j]);
+    for(let j=0;j<4;j++) if (i!==j && !blocked(b,mark,groups[i],groups[j])) options.push(groups[i]+groups[j]);
   return options;
 }
 export function orders(s) {
-  const legal=transfers(s.bids[0]);
+  const legal=transfers(s.bids[0],s.freeze[0]);
   for (const edge of s.edges) {
     if (s.n[sites.indexOf(edge[0])].some(Boolean)) legal.push(edge);
     if (s.n[sites.indexOf(edge[1])].some(Boolean)) legal.push(edge[1]+edge[0]);
@@ -86,9 +101,9 @@ export function seats(s,a=s.a) {
     return votes.lastIndexOf(high)===i?i:3;
   });
 }
-function response(s,p,observe) {
+export function response(s,p,observe) {
   // Utility depends on affiliation only while geography and review history are fixed.
-  const cache=new Map(), choices=transfers(s.bids[p]);
+  const cache=new Map(), choices=transfers(s.bids[p],s.freeze[p]);
   function value(a) {
     const key=64*a[0]+16*a[1]+4*a[2]+a[3];
     if(cache.has(key)) return cache.get(key);
@@ -102,38 +117,53 @@ function response(s,p,observe) {
   }
   let best,greedy;
   for (const m of choices) {
+    const nextMark=movedMark(s.bids[p],s.freeze[p],m);
     const a=transfer(s.bids,s.a,p,m), now=value(a);
-    let later=now;
-    for (const next of transfers(s.bids[p])) {
+    let later=now, followUp='..';
+    for (const next of transfers(s.bids[p],nextMark)) {
       const future=transfer(s.bids,a,p,next);
-      later=Math.max(later,value(future));
+      const payoff=value(future);
+      if (payoff>later) {later=payoff;followUp=next;}
       undo(s.bids,p,next);
     }
     undo(s.bids,p,m);
-    const both=now+later, plan={m,a,now,both};
+    const both=now+later, plan={m,a,now,both,followUp};
     if(!greedy || now>greedy.now) greedy=plan;
     if(!best || both>best.both || (both===best.both && now>best.now)) best=plan;
   }
   if(observe) {
     const result=x=>({affiliations:x.a,seats:seats(s,x.a)});
     observe({before:structuredClone(s),actor:parties[p],legal:choices,action:best.m,
-      guess:greedy.m,actual:result(best),predicted:result(greedy),now:best.now,total:best.both});
+      guess:greedy.m,actual:result(best),predicted:result(greedy),now:best.now,total:best.both,followUp:best.followUp});
   }
   return best.m;
 }
+function commit(s,p,m) {
+  s.freeze[p]=movedMark(s.bids[p],s.freeze[p],m);
+  s.a=transfer(s.bids,s.a,p,m);
+}
+
 export function step(prev,m,t,z,observe) {
-  const s={...prev,n:prev.n.slice(),bids:prev.bids.map(x=>x.slice()),score:prev.score.slice()};
+  if (!orders(prev).includes(m)) throw new RangeError('Illegal order '+m+' in period '+t);
+  const s={...prev,freeze:prev.freeze.slice(),n:prev.n.slice(),bids:prev.bids.map(x=>x.slice()),score:prev.score.slice()};
   migrate(s,m);
-  if(!sites.includes(m[0])) s.a=transfer(s.bids,s.a,0,m);
+  if(!sites.includes(m[0])) commit(s,0,m);
   const rival=t%2?1:2;
-  s.a=transfer(s.bids,s.a,rival,response(s,rival,observe));
+  commit(s,rival,response(s,rival,observe));
   if(t%4===0) {
     const current=seats(s);
     for(let j=0;j<12;j++) if(current[j]<3) s.score[current[j]]+=1+ +(current[j]===s.past[j]);
     s.past=current;
+    // Keep the ban through this vote. Expire it before any fresh redistribution.
+    s.freeze.fill(null);
     if(t<24) for(let p=0;p<3;p++) {
       const b=s.bids[p],hi=Math.max(...b);
-      if (hi>3) s.a=transfer(s.bids,s.a,p,groups[b.indexOf(hi)]+groups[b.indexOf(Math.min(...b))]);
+      if (hi>3) {
+        const origin=groups[b.indexOf(hi)],at=groups[b.indexOf(Math.min(...b))];
+        s.a=transfer(s.bids,s.a,p,origin+at);
+        s.freeze[p]=z.policy==='unit' ? {origin,at,through:t+4}
+          : {origin,limit:hi-1,through:t+4};
+      }
     }
   }
   return s;
