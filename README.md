@@ -2,11 +2,11 @@
 
 Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Play U on any verified seed from 0 to 1151. **Seed → Last crossing** opens period 17 on seed 195. Try the automatic boat, then direct I to J. Select **Current** to compare the signed layout with the draft. Check the bottom row before confirming. Use **Undo** to revisit a signed choice. Progress lives in the tab.
+Play U on any verified seed from 0 to 1151. Tap two islands to direct a boat or two ropes to transfer a pledge. You can also drag between them. **Layouts → Last crossing** opens period 17 on seed 195. Try the automatic boat, then direct I to J. Select **Current** to compare the signed layout with the draft. Check the bottom row before confirming. Use **Undo** to revisit a signed choice. Progress lives in the tab.
 
 Guild halls apply to every target. Both rivals evaluate one move throughout. The separate late challenge remains in the archive.
 
-[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · The last crossing from Inch to Jetty
+[Title screen](docs/title-screen.jpg) · [Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · The last crossing from Inch to Jetty
 
 ## Rules and checks
 
