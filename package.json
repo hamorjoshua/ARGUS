@@ -1,0 +1,17 @@
+{
+  "name": "argus-balance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tools/balance/game.test.mjs",
+    "balance": "node tools/balance/balance.mjs",
+    "transfer": "node tools/balance/transfer.mjs",
+    "stress": "node tools/balance/stress.mjs",
+    "predict": "node tools/balance/predict.mjs",
+    "cards": "node tools/balance/predict.mjs --cards"
+  }
+}
