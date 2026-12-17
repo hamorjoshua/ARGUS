@@ -2,93 +2,55 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <title>The Winter Parliament · ARGUS</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#172f35;--green:#165746;--paper:#f6f2e7;--line:#c9c6b8;--rust:#8d3a20}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
-main{max-width:780px;margin:auto;padding:16px 14px 36px}
-header,.spread,form,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-header{border-bottom:1px solid var(--ink);padding-bottom:10px}
-h1,h2{font:normal 1.65rem/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}
-h2{font-size:1.3rem}
-p{margin:9px 0}
-small,label,.label{font-size:.82rem;font-weight:600}
-button,input{font:inherit;color:inherit;min-height:44px;padding:6px 10px;border:1px solid #868d80;background:#fffef8;border-radius:5px}
-button,summary{cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b65c23;outline-offset:2px}
-input{width:5.2rem}
-.maprow{grid-column:1/-1;font-size:.82rem;font-weight:650}
-#risk{color:var(--rust);font-weight:650}
-#move div{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
-#move button{min-width:44px;flex:auto}
-[aria-pressed=true]{background:var(--green);color:white}
-#score{margin:15px 0 10px;font-variant-numeric:tabular-nums}
-#map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#cadbd8;padding:7px;border-radius:6px}
-.island{padding:7px 9px;background:#fffef8;border-radius:4px;border:1px solid #b4c9c6;font-size:.88rem}
-.island b{font:600 1.22rem Georgia,serif}
-.island.mine{background:#e0efe3;border-color:var(--green);color:#104538}
-.people{font:.87rem/1.65 ui-monospace,monospace;letter-spacing:.02em}
-.hall{display:block;min-height:1.25em;font-size:.78rem;color:var(--rust);font-weight:700}
-#ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border-block:1px solid var(--line);padding:8px 0;font-size:.88rem}
-#ledger b,#ledger small{display:block}
-#order{margin-top:16px}
-#forecast{padding:10px 12px;background:#e8e5d9;border-left:3px solid #686e61;margin:10px 0}
-#forecast table{width:100%;border-collapse:collapse;font-size:.91rem;margin:8px 0}
-#forecast caption{text-align:left;font-weight:650}
-#forecast th,#forecast td{text-align:left;padding:4px 4px 4px 0;border-bottom:1px solid var(--line)}
-#forecast .held{color:var(--green);font-weight:700}
-#forecast .impossible,#forecast .no-hall{color:var(--rust);font-weight:700}
-#forecast strong{margin-bottom:6px}
-#forecast strong,#finish{display:block;color:var(--rust)}
-#commit{background:var(--green);color:white;border-color:var(--green);flex:1;min-width:7rem;font-weight:600}
-#finish{font-weight:bold}
-details{margin-top:14px;border-top:1px solid var(--line)}
-summary{padding:12px 0;font-weight:600;color:var(--green)}
-details p{margin-top:0}
-@media(max-width:460px){
-  main{padding:12px 10px 24px}
-  #map{padding:4px;gap:4px}
-  .island{padding:4px}
-  .people{font-size:clamp(.68rem,3.65vw,.87rem);letter-spacing:0}
-  #ledger{font-size:.8rem}
-  .hall{font-size:.7rem}
-}
-</style>
+<link rel="stylesheet" href="board.css">
 </head>
 <body>
 <main>
 <header>
-  <div><small>ARGUS</small><h1>The Winter Parliament</h1></div>
+  <div><small>Argus · North Sea</small><h1>The Winter Parliament</h1></div>
+  <button id="settings" aria-haspopup="dialog">Layout ▾</button>
+</header>
+<dialog id="setup" aria-label="Choose a layout">
+  <div class="line"><h2>New parliament</h2><button id="close">Close</button></div>
   <form id="deal">
     <label for="seed">Seed</label>
     <input id="seed" type="number" min="0" max="1151" value="195" required>
     <button id="start" disabled>New game</button>
   </form>
-</header>
+  <button id="lesson">Last crossing</button>
+</dialog>
 <p id="status" role="alert">Checking this layout…</p>
 <section id="game" hidden>
-  <div class="spread" id="score"><h2 id="period"></h2><b id="points"></b></div>
-  <p>You play U. Lead with 72+ points and win two seats in each row, including a guild hall. An unheld hall can change hands. A row without a hall when the last boat sails cannot be won.</p>
-  <p id="risk" role="alert"></p>
-  <div id="map" aria-label="Island seats"></div>
-  <p class="label">Island · seat owner &nbsp; / &nbsp; Members in P, Q, R, S order · Ties give no hall</p>
+  <div class="line"><b id="period"></b><b id="points"></b></div>
+  <p id="stakes">Lead with 72+ points. Take two seats per row, including a hall.</p>
+  <div class="sea">
+    <div class="line"><b id="caption"></b><button id="compare"></button></div>
+    <div id="map" aria-label="Island seats and straits"></div>
+    <div id="mandates"></div>
+  </div>
   <div id="ledger"></div>
-  <small>Guild · allegiance &nbsp; / &nbsp; Pledges from U, V, W</small>
   <div id="order">
-    <div id="move" aria-label="Draft an order"></div>
-    <div id="forecast" aria-live="polite"></div>
+    <p class="counter" id="wait"></p>
+    <div class="division">
+      <div class="line"><h2>Division paper</h2><b id="selection"></b></div>
+      <div id="move" aria-label="Draft an order"></div>
+      <div id="forecast" aria-live="polite"></div>
+      <p id="risk" role="alert"></p>
+      <div class="actions"><button id="undo">Undo</button><button id="commit" class="primary">Confirm</button></div>
+    </div>
   </div>
   <p id="finish" role="status"></p>
-  <div class="actions">
-    <button id="undo">Undo</button>
-    <button id="commit">Confirm</button>
-    <button id="lesson">Last crossing</button>
-  </div>
+  <button id="reopen" hidden>Undo final vote</button>
+  <details>
+    <summary>Straits, hall sites and replies</summary>
+    <div id="record"></div>
+    <p>Choose Boat and tap islands to change the route. The amber boat marks the crossing. Ice closes a strait. The four cubes on each island follow the same order as the pledge ledger. A peaked roof marks a hall.</p>
+  </details>
   <details>
     <summary>How crossings and votes work</summary>
+    <p>You are U. Civic is V and League is W. A dash marks a vacancy. Tap Current to check seats and pledges before the draft.</p>
     <p>Each guild puts its hall on the island with the most members. A tie leaves it without a hall. Win that island’s seat to represent its row. Several guilds may share one hall site.</p>
     <p>A boat carries one member of every guild present at the origin, then shuts that strait forever. Wait or move a pledge to accept the automatic boat. Direct a boat to choose the route yourself. After period 17, only pledges can change hands.</p>
     <p>The most pledges wins a guild. A tied incumbent stays. Without an incumbent among the leaders, the guild is independent. Each island’s largest bloc wins its seat. A tie or independent win leaves a vacancy.</p>

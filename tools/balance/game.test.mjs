@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
-import {opening,mandates,danger,leaders} from './halls.mjs';
+import {opening,mandates,danger,leaders,crossing} from './halls.mjs';
 import {readFileSync} from 'node:fs';
 const z=g.scenario(0);
 function play(plan,scenario=z) {
@@ -124,4 +124,13 @@ test('both rivals choose a different one-move reply when a hall row is at stake'
     g.step(state,last,plan.length+1,board,e=>events.push(e));
     assert.deepEqual(events,[{actor,action}]);
   }
+});
+
+test('the marker follows the packet in either direction and clears after closure',()=>{
+  const layout=g.scenario(195), before=play(opening,layout);
+  const automatic=g.step(before,'..',17,layout);
+  const booked=g.step(before,'IJ',17,layout);
+  assert.equal(crossing(before,automatic).text,'J → I');
+  assert.equal(crossing(before,booked).text,'I → J');
+  assert.equal(crossing(booked,g.step(booked,'..',18,layout)),null);
 });

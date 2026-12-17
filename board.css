@@ -1,0 +1,145 @@
+:root {
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.15' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body {
+  margin:0; color:var(--ink); background:var(--desk);
+  font:15px/1.35 Arial,sans-serif; font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+main {
+  max-width:560px; margin:auto; min-height:100svh;
+  background:var(--grain),var(--paper); box-shadow:0 0 36px #0007;
+  padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+          calc(18px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { font-family:Georgia,serif; line-height:1.1 }
+h1 { font-size:clamp(22px,6.4vw,32px); letter-spacing:-.035em }
+h2 { font-size:18px }
+p { margin:6px 0 }
+p:empty { display:none }
+small { display:block; font-size:12px }
+header,.line,.actions { display:flex; align-items:center; justify-content:space-between; gap:6px }
+header { border-bottom:3px double; padding-bottom:6px }
+header small,.caption { font:bold 11px/1.4 Arial,sans-serif; text-transform:uppercase; letter-spacing:.13em }
+button,input,select,summary {
+  font:inherit; color:inherit; min-height:44px; min-width:44px;
+  border-radius:2px; touch-action:manipulation;
+}
+button,select,input {
+  padding:5px 8px; background:var(--grain),linear-gradient(#fff9,#fff1),var(--paper);
+  border:1px solid var(--edge); box-shadow:inset 0 1px #fffb,0 2px 0 #291c144d;
+}
+button,summary,select { cursor:pointer }
+button { font-weight:bold }
+button:disabled { opacity:.55; cursor:default }
+button:active:enabled { transform:translateY(1px) }
+button[aria-pressed=true],.primary {
+  color:var(--paper); background:var(--grain),var(--accent);
+  box-shadow:inset 0 0 0 2px var(--accent), inset 0 0 0 3px #ffffff6b,0 2px 1px #23170f99;
+  border:1px solid #201d19;
+}
+:focus-visible { outline:3px solid #037da4; outline-offset:1px }
+summary { padding:12px 0; font-weight:bold }
+details { border-top:1px solid var(--edge); margin-top:8px }
+.actions { margin:8px 0 3px }
+.actions .primary { flex:1; font-size:17px }
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center; padding:6px 0; font-size:12px }
+.stats > * + * { border-left:1px solid var(--edge) }
+.stats b { display:block; font:700 20px/1.15 Georgia,serif }
+.counter { margin:7px 0; padding:7px 9px; background:#ffffff50; border-left:4px solid var(--accent); font-size:14px }
+:root {
+  --ink:#182e36; --paper:#f4eddc; --edge:#928674; --desk:#122530; --accent:#882e22;
+  --gold:#f3bd6b;
+}
+header small,#selection { color:var(--accent) }
+#game > .line { font-size:14px; flex-wrap:wrap; margin-top:5px }
+#stakes { font-size:13px }
+.sea {
+  color:#f2f5eb; background:var(--grain),url(sea.svg) center/cover,#142e3c;
+  padding:0 7px 5px; border:3px solid #10202b;
+  box-shadow:inset 0 0 0 1px #93aaae,0 3px #655c49;
+}
+.sea .line { font:700 15px Georgia,serif; margin:1px 0 3px }
+#compare { background:#172730; color:var(--gold); font:700 13px Arial,sans-serif; border:1px solid #d4bb8d }
+#map { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:14px; row-gap:19px }
+.berth { position:relative; display:grid; filter:drop-shadow(0 3px 0 #77919c) drop-shadow(1px 2px 1px #06151b) }
+.lane { width:26px; height:8px; position:absolute; pointer-events:none; z-index:1; background:#081e2b; border-block:1px solid #86a2ab }
+.east { left:calc(100% - 6px); top:calc(50% - 4px) }
+.south { left:calc(50% - 13px); top:calc(100% + 6px); transform:rotate(90deg) }
+.ice {
+  height:14px; background:linear-gradient(112deg,#c6e4eb 42%,#1a4558 43% 51%,#e7f7fc 52%);
+  clip-path:polygon(0 40%,22% 40%,34% 4%,56% 25%,70% 9%,80% 42%,100% 25%,95% 80%,72% 89%,60% 68%,37% 98%,0 74%);
+}
+.boat { z-index:3; width:28px; height:21px; margin:-6px 0 0 -1px; background:url(packet.svg) center/contain no-repeat; border:0 }
+.island {
+  position:relative; z-index:2; width:100%; min-height:63px; padding:4px; background:var(--grain),linear-gradient(160deg,#fffef4 18%,#d7e8e9);
+  border:0; box-shadow:inset 0 -3px #abc4cd; color:#172832;
+  clip-path:polygon(1% 17%,9% 13%,13% 4%,39% 5%,53% 0,70% 6%,87% 4%,96% 15%,94% 28%,100% 45%,96% 66%,99% 80%,86% 96%,62% 94%,46% 100%,30% 95%,9% 96%,0 79%,4% 52%);
+}
+.berth:nth-child(3n) .island { clip-path:polygon(0 20%,13% 4%,31% 7%,49% 0,76% 6%,92% 3%,100% 21%,96% 42%,100% 69%,95% 90%,78% 100%,51% 94%,28% 99%,4% 90%,1% 67%,5% 44%) }
+.island:disabled { opacity:1 }
+.berth:focus-within { outline:3px solid #fadc87 }
+.island.source,.island.dest { background:var(--grain),#ffe2a3; box-shadow:inset 0 -5px #d08537 }
+.coast { display:flex; gap:2px; align-items:center; justify-content:center; font:700 clamp(12px,3.4vw,16px) Georgia,serif }
+.flag { background:#17534b; color:white; font:bold 12px/16px Arial,sans-serif; padding:0 3px }
+.party1 .flag { background:#703445 }
+.party2 .flag { background:#36416c }
+.party3 .flag { background:#efe8d9; color:#1c3443; outline:1px solid #546068 }
+.party3:not(.source,.dest) { background:var(--grain),#c6d4d5 }
+.P { --trade:#993a24 }
+.Q { --trade:#28695d }
+.R { --trade:#634374 }
+.S { --trade:#165987 }
+.people { display:flex; gap:2px; justify-content:center; margin:3px 0 4px }
+.people span,.hall b {
+  background:linear-gradient(#fff1,transparent),var(--trade); color:white;
+  font:bold 13px/16px Arial,sans-serif; width:22%; max-width:22px;
+  box-shadow:inset 1px 1px #ffffff52,0 2px #1c2930;
+}
+.hall { display:flex; justify-content:center; align-items:end; flex-wrap:wrap; gap:2px; font:bold 11px Arial,sans-serif; min-height:14px }
+.hall b { clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%); padding-top:3px; font-size:11px; line-height:13px }
+#mandates,.guilds { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-size:12px; margin-top:8px }
+#mandates b { display:block; color:var(--gold) }
+#mandates div+div { border-left:1px solid #899da5 }
+#ledger { margin-top:9px }
+#ledger .line { font-size:12px; flex-wrap:wrap }
+.guilds { grid-template-columns:repeat(4,1fr); margin-top:3px; gap:4px; font-size:14px; font-weight:bold }
+.guilds div { background:var(--grain),#fff9ea; color:var(--trade); box-shadow:0 2px #62594b }
+.guilds b { display:block; font:700 13px/1.5 Georgia,serif; background:var(--trade); color:white }
+.guilds small { font-weight:normal; color:var(--ink) }
+.counter { margin:7px 0 5px; padding:6px 8px }
+.division { background:var(--grain),#fff9e9; border-top:4px double; padding:7px; box-shadow:1px 3px #c5bba6,1px 4px #918471 }
+.division h2 { font-variant:small-caps; font-size:21px }
+#move > div { margin-top:5px; display:flex; gap:5px; align-items:center; flex-wrap:wrap }
+#move button { flex:1; background:none; border:3px double; padding:3px; box-shadow:none }
+#move [aria-pressed=true] { background:var(--ink); color:#fff9e9 }
+#move select { max-width:100%; font-size:14px }
+#forecast p { font-size:14px }
+.stats { border-block:1px solid var(--ink) }
+#risk { color:#8c291e; font-weight:bold; font-size:14px }
+.primary { font-family:Georgia,serif; text-transform:uppercase; letter-spacing:.05em }
+dialog { background:var(--paper); color:inherit; max-width:min(94vw,410px); border:4px double }
+form { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:10px 0 }
+#seed { width:86px }
+@media(max-width:359px) {
+  .sea { padding-inline:3px }
+  #map { column-gap:10px }
+  .east { left:calc(100% - 8px) }
+  .coast,.guilds b { font-size:11px }
+  .flag { padding-inline:1px }
+  .people { gap:1px }
+  .people span { font-size:12px }
+  #mandates { font-size:11px }
+}
+
+#map[data-guild=P] .people .P,#map[data-guild=Q] .people .Q,
+#map[data-guild=R] .people .R,#map[data-guild=S] .people .S { outline:2px solid #ed9926 }
+.berth:has(.island:focus:not(:focus-visible)) { outline:0 }
+
+@media(min-width:385px) {
+  header::before { content:''; flex:0 0 39px; height:44px; background:url(ship.svg) center/contain no-repeat }
+  header > div { flex:1 }
+}

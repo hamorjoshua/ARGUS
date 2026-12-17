@@ -30,3 +30,16 @@ export function mandates(state) {
     return {row,status,locations,count};
   });
 }
+
+// Compare both endpoints so the marker also follows the automatic packet.
+export function crossing(before,after){
+  const sites='ABCDEFGHIJKL';
+  const edge=before.edges.find(e=>!after.edges.includes(e));
+  if(!edge)return null;
+  const origin=[...edge].find(site=>{
+    const i=sites.indexOf(site);
+    return before.n[i].some((n,j)=>n>after.n[i][j]);
+  });
+  const dest=origin&&(origin===edge[0]?edge[1]:edge[0]);
+  return {edge,origin,dest,text:origin?origin+' → '+dest:edge+' closes empty'};
+}
