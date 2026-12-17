@@ -1,16 +1,20 @@
-import {assembly,assemblyVersion,game,horizon,guildHalls,hallRows,seats} from './game.mjs';
-import {replay} from './search.mjs';
+import {guildHalls,hallRows,seats,step} from './game.mjs';
 
-// Assembly has a different victory test and rival. Check its own witness
-// against the requested board before returning the scenario to a player.
-export function dealAssembly(seed,catalogue){
-  const z=assembly(seed);
-  if(catalogue.game!==game || catalogue.rules!==assemblyVersion)throw Error('Wrong Assembly catalogue');
-  const route=catalogue.routes[seed];
-  if(route?.seed!==seed || typeof route.orders!=='string')throw Error('Missing Assembly proof for '+seed);
-  const plan=route.orders.split(' ');
-  if(plan.length!==horizon || !replay(plan,z).win)throw Error('Invalid Assembly proof for '+seed);
-  return z;
+// A teaching position, stopped before the final boat. No answer is supplied.
+export const opening='HL QR QS DC PR CB RQ HD QR JK RS FB IE QR CG ..'.split(' ');
+
+export function leaders(s){
+  return [...'PQRS'].map((guild,i)=>{
+    const high=Math.max(...s.n.map(row=>row[i]));
+    const sites=s.n.flatMap((row,j)=>row[i]===high?[j]:[]);
+    return {guild,sites,high};
+  });
+}
+
+export function danger(state,t,z){
+  let end=state;
+  while(end.edges.length)end=step(end,'..',++t,z);
+  return mandates(end).filter(row=>!row.locations.length).map(row=>row.row);
 }
 
 // A vacant or opposing hall can still change hands through pledges.
