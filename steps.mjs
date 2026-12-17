@@ -4,7 +4,7 @@ const speed=document.createElement('label');
 speed.className='pace';
 speed.innerHTML='Playback <select aria-label="Playback speed"><option value="1">Normal</option><option value="2">Half speed</option><option value="0">Instant</option></select>';
 const picker=speed.querySelector('select');
-document.querySelector('#intro button').before(speed);
+document.querySelector('#intro .primary').before(speed);
 function readPace(){
   try { picker.value=localStorage.getItem(speedKey)??'1' } catch { /* Session only. */ }
   if(!picker.value)picker.value='1';

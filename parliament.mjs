@@ -1,7 +1,10 @@
 import {drag,play} from './interaction.mjs';
 import {initial,step,seats,orders,guildHalls,verdict,targets,horizon} from './tools/balance/game.mjs';
 import {opening,leaders,mandates,danger,crossing} from './tools/balance/halls.mjs';
+import {createTips} from './tips.mjs';
+import {hints} from './hints.mjs';
 
+const guide=createTips('ARGUS',hints);
 const el=id=>document.getElementById(id);
 const sites='ABCDEFGHIJKL', guilds='PQRS', slates='UVW–';
 let seed,board,history,worker,move;
@@ -20,6 +23,7 @@ function start(number,lastCrossing=false){
       el('status').textContent=data.error;
       return;
     }
+    guide.restart();
     seed=number;
     board=data.board;
     history=[initial(board)];
@@ -152,6 +156,7 @@ function preview(){
   const rows=mandates(after), route=crossing(state,after);
   const auto=crossing(state,wait);
   drawMap(current?state:after,route,false,auto);
+  guide.update({turn:period,state,wait,auto,board,hall:guildHalls(current?state:after).some(i=>i!==null)});
   const blocked=rows.filter(r=>r.status==='Impossible').map(r=>r.row.toLowerCase());
   const risk=danger(after,period,board);
   const initialRisk=move==='..'?risk:danger(wait,period,board);
@@ -216,6 +221,7 @@ function render(){
     }
     el('finish').textContent=(result.win?'Standard won. All three hall mandates secured.':'Standard missed. '+reasons.join(' '))+
       ' Seats by row · '+result.rows.join(' / ')+'.';
+    guide.update({turn:history.length,done:true});
     return;
   }
   choose('..');
