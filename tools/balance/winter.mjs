@@ -1,7 +1,7 @@
 // A playable line comparison. Re-enter the same prefix to try a different booking.
 import * as g from './game.mjs';
 import {readFileSync} from 'node:fs';
-import {dealAssembly} from './assembly.mjs';
+import {dealAssembly,mandates} from './assembly.mjs';
 const [mode,seed,...plan]=process.argv.slice(2);
 if(!['single','double','challenge','mixed','assembly'].includes(mode)||!/^\d+$/.test(seed)||+seed>=g.catalogSize||plan.length>24)
   throw Error('Use npm run winter -- single|double|challenge|mixed|assembly SEED [orders...]');
@@ -24,7 +24,7 @@ console.log('Pledges U, V, W',s.bids,'· guilds',s.a.map(p=>'UVW–'[p]).join(''
 if(z.assembly){
   const halls=g.guildHalls(s);
   console.log('Halls P/Q/R/S',halls.map(site=>site===null?'–':'ABCDEFGHIJKL'[site]).join('/'));
-  console.log('Rows with a U hall',g.hallRows(halls,g.seats(s)));
+  for(const row of mandates(s))console.log(row.row,row.count+' U seats',row.status,row.locations.join(', '));
   if(!s.edges.length && !g.hallRows(halls).every(Boolean))console.log('A row has no hall. All straits are closed.');
 }
 if(plan.length<24)console.log('Orders',g.orders(s).join(' '));

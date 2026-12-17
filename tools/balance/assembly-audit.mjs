@@ -6,9 +6,12 @@ import {replay} from './search.mjs';
 const read=name=>JSON.parse(readFileSync(new URL('../../docs/balance/ARGUS-'+name+'.json',import.meta.url)));
 const catalogue=read('assembly');
 const original=read('automatic').rows;
+const pledges=read('pledges');
+const winners=new Map(pledges.wins.map(row=>[row.seed,row.orders.split(' ')]));
+const unknown=new Set(pledges.unresolved);
 if(catalogue.routes.length!==catalogSize || original.length!==catalogSize)throw Error('Incomplete catalogue');
 
-const totals={verified:0,steeringRequired:0,automaticWitnesses:0};
+const totals={verified:0,steeringRequired:0,automaticWitnesses:0,unresolved:0};
 const oldFinishes={tested:0,withHallsOnly:0,withHallsAndChallenge:0};
 const quiet={ordinary:0,challenge:0,both:0};
 
@@ -30,10 +33,15 @@ for(let seed=0;seed<catalogSize;seed++){
   if(!accessible)totals.steeringRequired++;
 
   const plan=catalogue.routes[seed].orders.split(' ');
-  if(plan.every(m=>!/^[A-L]/.test(m))){
-    if(!accessible)throw Error('Contradictory geography for '+seed);
+  if(winners.has(seed)){
+    const proof=winners.get(seed);
+    if(!accessible || unknown.has(seed) || proof.some(m=>/^[A-L]/.test(m)) || !replay(proof,z).win)
+      throw Error('Invalid pledge-only proof for '+seed);
     totals.automaticWitnesses++;
-  }
+  }else if(unknown.has(seed)){
+    if(!accessible)throw Error('Missing hall on unresolved seed '+seed);
+    totals.unresolved++;
+  }else if(accessible)throw Error('Unclassified layout '+seed);
   // Exhaust every legal last order after the recorded 16-period prefix.
   // Both rivals face exactly the same positions when the last week starts.
   let prefix=initial(z);
@@ -60,4 +68,7 @@ for(let seed=0;seed<catalogSize;seed++){
     if(replay(oldPlan,z).win)oldFinishes.withHallsAndChallenge++;
   }
 }
+if(pledges.excluded!==totals.steeringRequired || pledges.wins.length!==totals.automaticWitnesses ||
+   pledges.unresolved.length!==totals.unresolved || pledges.rules!==catalogue.rules)
+  throw Error('Wrong pledge-only catalogue');
 console.log({totals,oldFinishes,quiet});

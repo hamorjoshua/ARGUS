@@ -1,9 +1,8 @@
-import {initial,step,seats,orders,guildHalls,hallRows,verdict,horizon} from './tools/balance/game.mjs';
-import {dealAssembly} from './tools/balance/assembly.mjs';
+import {initial,step,seats,orders,guildHalls,verdict,targets,horizon} from './tools/balance/game.mjs';
+import {dealAssembly,mandates} from './tools/balance/assembly.mjs';
 
 const el=id=>document.getElementById(id);
 const sites='ABCDEFGHIJKL', guilds='PQRS', slates='UVW–';
-const rows=['top','middle','bottom'];
 const move=el('move');
 let catalogue,seed,board,history;
 
@@ -57,9 +56,7 @@ function preview(){
   let reply;
   const after=step(state,move.value,history.length,board,e=>{reply=e;});
   const halls=guildHalls(after);
-  const held=hallRows(halls,seats(after));
-  const available=hallRows(halls);
-  const missing=rows.filter((_,i)=>!available[i]);
+  const forecast=mandates(after);
   const message=[];
   const edge=state.edges.find(e=>!after.edges.includes(e));
   if(edge){
@@ -75,12 +72,26 @@ function preview(){
   message.push(reply.actor+' '+response);
   if(reply.threat>=0)message.push('challenging '+slates[reply.threat]);
   const locations=halls.map((site,j)=>guilds[j]+(site===null?' tied':' at '+sites[site])).join(' · ');
-  const support=rows.filter((_,i)=>held[i]).join(', ')||'none';
-  const warning=!after.edges.length && missing.length
-    ? '<strong>No hall in the '+missing.join(' or ')+' row once the straits close.</strong>':'';
+  const blocked=forecast.filter(r=>r.status==='Impossible').map(r=>r.row.toLowerCase());
+  let advice='Undo to period 17 to change the crossing.';
+  if(blocked.length && state.edges.length){
+    const alternative=orders(state).some(order=>{
+      const closed=step(state,order,history.length,board);
+      return mandates(closed).every(r=>r.status!=='Impossible');
+    });
+    advice=alternative?'Change the order before confirming.':'No final order saves every row. Undo an earlier crossing.';
+  }
+  const warning=blocked.length
+    ? '<strong>Cannot win. No hall in the '+blocked.join(' or ')+' row after the last crossing. Pledges cannot create a hall. '+
+      advice+'</strong>':'';
   const review=history.length%4===0?'<br>Vote · '+points(after):'';
-  el('forecast').innerHTML=message.join(' · ')+'<br>'+locations+
-    '<br>U holds a hall · '+support+review+warning;
+  const table='<table><caption>After this order and reply</caption>'+
+    '<thead><tr><th>Row</th><th>U seats</th><th>Hall seat</th></tr></thead><tbody>'+
+    forecast.map(r=>'<tr><th scope="row">'+r.row+'</th><td>'+r.count+' / 4</td>'+
+      '<td class="'+r.status.toLowerCase().replace(' ','-')+'">'+r.status+
+      (r.locations.length?' · '+r.locations.join(', '):'')+'</td></tr>').join('')+'</tbody></table>';
+  el('forecast').innerHTML=warning+message.join(' · ')+review+table+locations;
+  el('commit').textContent=blocked.length?'Play anyway':'Confirm';
 }
 
 function points(state){
@@ -100,9 +111,16 @@ function render(){
   el('finish').textContent='';
   if(finished){
     const result=verdict(state);
-    const absent=rows.filter((_,i)=>!result.mandates[i]);
-    el('finish').textContent=(result.win?'Standard won.':'Standard missed.')+
-      ' Seats by row · '+result.rows.join(' / ')+'. '+(absent.length?'Missing hall mandates · '+absent.join(', ')+'.':'All three hall mandates secured.');
+    const reasons=[];
+    if(state.score[0]<targets.standard)reasons.push('Below '+targets.standard+' points.');
+    if(state.score[0]<=Math.max(...state.score.slice(1)))reasons.push('U must lead outright.');
+    if(result.rows.some(n=>n<2))reasons.push('Need two seats in each row.');
+    for(const r of mandates(state)){
+      if(r.status==='Impossible')reasons.push(r.row+' row has no hall. Undo to period 17 to change the crossing.');
+      if(r.status==='Unheld')reasons.push(r.row+' hall seat unheld ('+r.locations.join(', ')+').');
+    }
+    el('finish').textContent=(result.win?'Standard won. All three hall mandates secured.':'Standard missed. '+reasons.join(' '))+
+      ' Seats by row · '+result.rows.join(' / ')+'.';
     return;
   }
   move.replaceChildren(...orders(state).map(m=>new Option(label(m),m)));

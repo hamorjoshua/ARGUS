@@ -32,6 +32,12 @@ select{display:block;width:100%;margin:5px 0}
 #ledger b,#ledger small{display:block}
 #order{margin-top:16px}
 #forecast{padding:10px 12px;background:#e8e5d9;border-left:3px solid #686e61;margin:10px 0}
+#forecast table{width:100%;border-collapse:collapse;font-size:.91rem;margin:8px 0}
+#forecast caption{text-align:left;font-weight:650}
+#forecast th,#forecast td{text-align:left;padding:4px 4px 4px 0;border-bottom:1px solid var(--line)}
+#forecast .held{color:var(--green);font-weight:700}
+#forecast .impossible,#forecast .no-hall{color:var(--rust);font-weight:700}
+#forecast strong{margin-bottom:6px}
 #forecast strong,#finish{display:block;color:var(--rust)}
 #commit{background:var(--green);color:white;border-color:var(--green);flex:1;min-width:7rem;font-weight:600}
 #finish{font-weight:bold}
@@ -61,7 +67,7 @@ details p{margin-top:0}
 <p id="status" role="alert">Loading the assembly…</p>
 <section id="game" hidden>
   <div class="spread" id="score"><h2 id="period"></h2><b id="points"></b></div>
-  <p>You play U. Lead with 75+ points and win two seats in each row, including a guild hall.</p>
+  <p>You play U. Lead with 75+ points and win two seats in each row, including a guild hall. An unheld hall can change hands. A row without a hall when the last boat sails cannot be won.</p>
   <div id="map" aria-label="Island seats"></div>
   <p class="label">Island · seat owner &nbsp; / &nbsp; Members in P, Q, R, S order</p>
   <div id="ledger"></div>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as g from './game.mjs';
-import {dealAssembly} from './assembly.mjs';
+import {dealAssembly,mandates} from './assembly.mjs';
 
 const catalogue=JSON.parse(readFileSync(new URL('../../docs/balance/ARGUS-assembly.json',import.meta.url)));
 
@@ -64,4 +64,34 @@ test('every Assembly layout has a legal Standard win and at least 1034 need stee
     if(!g.hallRows(g.guildHalls(s)).every(Boolean))required++;
   }
   assert.equal(required,1034);
+});
+
+test('row forecasts distinguish a reversible vacancy from a closed row without a hall',()=>{
+  const z=dealAssembly(195,catalogue);
+  const s=catalogue.routes[195].orders.split(' ').slice(0,16)
+    .reduce((state,m,i)=>g.step(state,m,i+1,z),g.initial(z));
+  const lost=g.step(s,'..',17,z);
+  const possible=g.step(s,'IJ',17,z);
+  assert.equal(mandates(lost)[2].status,'Impossible');
+  assert.equal(mandates({...lost,edges:['IJ']})[2].status,'No hall');
+  const vacant=mandates({...possible,a:[3,3,3,3]});
+  assert.deepEqual(vacant[2],{row:'Bottom',status:'Unheld',locations:['J · vacant'],count:0});
+  assert.equal(mandates({...possible,a:[0,0,0,0]})[2].status,'Held');
+  assert.deepEqual(mandates(possible).map(r=>r.count),
+    [0,4,8].map(i=>g.seats(possible).slice(i,i+4).filter(x=>x===0).length));
+});
+
+test('every new automatic win is legal under Assembly without directing a boat',()=>{
+  const data=JSON.parse(readFileSync(new URL('../../docs/balance/ARGUS-pledges.json',import.meta.url)));
+  assert.equal(data.rules,g.assemblyVersion);
+  assert.deepEqual([data.excluded,data.wins.length,data.unresolved.length],[1034,58,60]);
+  assert.equal(new Set([...data.wins.map(row=>row.seed),...data.unresolved]).size,118);
+  for(const {seed,orders} of data.wins){
+    const board=g.assembly(seed);
+    const plan=orders.split(' ');
+    assert.equal(plan.length,g.horizon);
+    assert(plan.every(m=>/^(\.\.|[PQRS]{2})$/.test(m)));
+    const last=plan.reduce((state,m,i)=>g.step(state,m,i+1,board),g.initial(board));
+    assert(g.verdict(last).win);
+  }
 });
