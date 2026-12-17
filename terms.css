@@ -1,0 +1,15 @@
+/* Vendored identically in the five standalone games. Keyword notes anchored to the word. */
+.term { cursor:help; text-decoration:underline dotted; text-decoration-thickness:1.5px; text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb,currentColor 55%,transparent); border-radius:2px }
+.term:hover,.term:focus-visible { text-decoration-color:currentColor; outline:none; background:color-mix(in srgb,currentColor 10%,transparent) }
+button { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none }
+#term-note { position:fixed; z-index:120; box-sizing:border-box; padding:9px 12px 10px; border-radius:8px;
+  background:var(--paper,#fbf6ea); color:var(--ink,#222); border:1px solid color-mix(in srgb,var(--ink,#222) 30%,transparent);
+  box-shadow:0 8px 28px #0006; font:14px/1.4 var(--text,Georgia,serif); text-align:left; letter-spacing:normal; text-transform:none }
+#term-note[hidden] { display:none }
+#term-note b { display:block; font:700 15px/1.3 var(--display,Georgia,serif); margin-bottom:2px }
+#term-note p { margin:0 }
+#term-note i { position:absolute; left:calc(var(--arrow) - 7px); width:12px; height:12px; background:inherit;
+  border:inherit; border-width:0 1px 1px 0; transform:rotate(45deg) }
+#term-note[data-side=below] i { top:-7px; transform:rotate(225deg) }
+#term-note[data-side=above] i { bottom:-7px }

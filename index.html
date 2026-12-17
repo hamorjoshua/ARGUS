@@ -14,6 +14,8 @@
 <title>The Winter Parliament · ARGUS</title>
 <link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="tips.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="terms.css">
 </head>
 <body>
 <main>
@@ -42,10 +44,12 @@
         </div>
       </div>
       <div class="desk">
+        <section id="story" class="story" aria-live="polite" hidden></section>
         <section id="chamber"><h2>Parliament</h2><div id="mandates"></div></section>
         <div id="ledger"></div>
         <div id="order">
           <p id="risk" role="alert"></p>
+          <p id="outlook" class="outlook"></p>
           <div class="actions" id="course"><button id="undo">Undo</button><button id="wait">Wait</button>
             <b id="selection" aria-live="polite"></b><button id="commit" class="primary">Confirm</button></div>
         </div>
@@ -72,7 +76,7 @@
 <dialog id="intro" aria-labelledby="bookTitle">
   <div class="painting"><span>ARGUS</span><h1 id="bookTitle">The Winter Parliament</h1></div>
   <p>Spend a crossing before the ice does. Lead with 72 points and take two seats including a hall in every row.</p>
-  <p class="tip">Tap two islands to sail, or two ropes to move a pledge. A pale ship shows the automatic crossing.</p>
+  <p class="tip">Tap two islands to sail, or two ropes to move a pledge. A pale ship shows the automatic crossing. Tap a dotted word, or press and hold a button, to see what it means.</p>
   <button class="primary" autofocus>Chart a course</button>
 </dialog>
 <button id="skip" hidden>Skip animation</button>

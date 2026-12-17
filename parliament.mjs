@@ -3,11 +3,17 @@ import {initial,step,seats,orders,guildHalls,verdict,targets,horizon} from './to
 import {opening,leaders,mandates,danger,crossing} from './tools/balance/halls.mjs';
 import {createTips} from './tips.mjs';
 import {hints} from './hints.mjs';
+import {report,outlook} from './tools/balance/story.mjs';
+import {tell,foresee} from './story-ui.mjs';
+import {createTerms} from './terms.mjs';
+import {glossary} from './glossary.mjs';
+
+createTerms(glossary);
 
 const guide=createTips('ARGUS',hints);
 const el=id=>document.getElementById(id);
 const sites='ABCDEFGHIJKL', guilds='PQRS', slates='UVW–';
-let seed,board,history,worker,move;
+let seed,board,history,worker,move,told=[];
 
 function start(number,lastCrossing=false){
   el('setup').close();
@@ -27,10 +33,12 @@ function start(number,lastCrossing=false){
     seed=number;
     board=data.board;
     history=[initial(board)];
+    told=[];
     if(lastCrossing)for(const m of opening)history.push(step(history.at(-1),m,history.length,board));
     el('seed').value=number;
     el('game').hidden=false;
     el('status').hidden=true;
+    for(let t=1;t<history.length;t++)told.push(null);
     render();
   };
   worker.postMessage(number);
@@ -187,6 +195,7 @@ function preview(){
   const census=(current?state:after).n.map((pop,i)=>
     `<span>${sites[i]} · ${pop.join(' / ')}</span>`).join('');
   el('record').insertAdjacentHTML('beforeend',`<p>${current?'Current':'Projected'} island counts · P / Q / R / S</p><div class="census">${census}</div>`);
+  foresee(el('outlook'),pending?'':sites.includes(move[0])?'If you sail:':move==='..'?'If you wait:':'If you pledge:',pending?'':outlook(state,after,reply,period));
   el('commit').textContent=blocked.length?'Play anyway':sites.includes(move[0])?'Set sail':move==='..'?'Let it pass':'Tie pledge';
 }
 
@@ -195,6 +204,7 @@ function points(state){
 }
 
 function render(){
+  tell(el('story'),told.at(-1)??null);
   const state=history.at(-1);
   const finished=history.length>horizon;
   const period=finished?'Final vote':'Period '+history.length+' / '+horizon;
@@ -288,10 +298,15 @@ el('commit').onclick=()=>{
       flip(-90,0);
       tug(reply.action,slates.indexOf(reply.actor),0);
     });
-  },()=>{history.push(after);render()});
+  },()=>{
+    told.push(report(before,after,move,history.length,reply));
+    history.push(after);render();
+    tell(el('story'),told.at(-1),true);
+  });
 };
 el('undo').onclick=el('reopen').onclick=()=>{
   history.pop();
+  told.pop();
   render();
 };
 el('deal').onsubmit=event=>{
