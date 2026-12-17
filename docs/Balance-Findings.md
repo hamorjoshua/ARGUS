@@ -2,7 +2,9 @@
 
 ## Guild Assembly
 
-**At least 1,034 of 1,152 layouts require a directed crossing.** Automatic boats depend only on population and open straits. Any sequence of waits and transfers produces exactly the same geography as 17 waits. On 1,034 layouts that geography leaves at least one row without any guild’s unique largest settlement. Even perfect control of every seat cannot supply the missing hall. The remaining 118 layouts include 12 verified wins using only pledges and waits. The restriction remains unresolved on the other 106.
+**At least 1,034 of 1,152 layouts require a directed crossing.** Automatic boats depend only on population and open straits. Any sequence of waits and transfers produces exactly the same geography as 17 waits. On 1,034 layouts that geography leaves at least one row without any guild’s unique largest settlement. Even perfect control of every seat cannot supply the missing hall. Of the remaining 118 layouts, [58 now have a verified pledge-only win](balance/ARGUS-pledges.json). The other 60 remain unresolved.
+
+Run `npm run pledges` to rebuild this list. The original Assembly catalogue supplied 12 wins without a directed boat. For each eligible board, replay the Assembly and earlier automatic routes under Assembly rules, then search for a win using only transfers and waits at the recorded widths. Trying several widths matters because a wider beam can drop an earlier winning line. Every saved line passes a legal replay. A failed search leaves the board open.
 
 Every layout has a [winning Standard route](balance/ARGUS-assembly.json) with all orders available. A separate bounded search supplied the candidate orders. Run `npm run assembly` to replay them with the game engine, recompute the geographic bound and repeat the late-game comparisons. The check uses the recorded witnesses. A different search may find other routes.
 
