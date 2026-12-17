@@ -7,7 +7,7 @@ for(const asset of ['isles',...'banner floe packet rosette'.split(' ').map(name=
 }
 const home=document.querySelector('#cover');
 home.onclick=()=>intro.showModal();
-intro.querySelector('button').onclick=()=>intro.close();
+intro.querySelector('.primary').onclick=()=>intro.close();
 const visited=location.pathname+'-entered';
 try {
   if(!sessionStorage.getItem(visited)) intro.showModal();

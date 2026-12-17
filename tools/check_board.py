@@ -15,7 +15,31 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def check(page):
-    page.locator("#intro button").click()
+    note = page.locator("#tip-note")
+    expect(note).to_be_hidden()
+    page.locator("#intro .primary").click()
+    expect(note).to_have_attribute("data-tip", "islands", timeout=30000)
+    expect(page.locator(".tip-focus")).to_be_visible()
+    note.locator(".ack").click()
+    expect(note).to_have_attribute("data-tip", "guilds")
+    note.locator(".off").click()
+    expect(page.locator(".tip-notice")).to_contain_text("Tips off")
+    expect(page.locator(".tip-log details")).to_have_count(2)
+    page.reload()
+    page.locator("#cover").click()
+    expect(page.locator(".tip-settings select")).to_have_value("off")
+    page.locator(".tip-settings button").click()
+    expect(note).to_have_attribute("data-tip", "islands", timeout=30000)
+    expect(page.locator(".tip-log details")).to_have_count(0)
+    for name in ('islands', 'guilds', 'freeze', 'sail'):
+        expect(note).to_have_attribute("data-tip", name)
+        expect(page.locator(".tip-focus")).to_be_visible()
+        note.locator(".ack").click()
+    expect(note).to_be_hidden()
+    expect(page.locator(".tip-log details")).to_have_count(4)
+    page.click('#cover')
+    page.select_option('.tip-settings select', 'off')
+    page.click('#intro .primary')
     expect(page.locator(READY).first).to_be_visible(timeout=30000)
     for width in (320, 1280, 390):
         page.set_viewport_size({"width": width, "height": 844})
