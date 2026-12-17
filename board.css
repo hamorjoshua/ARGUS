@@ -244,3 +244,13 @@ h2 small { margin-left:10px; font:600 14px var(--text) }
 .lane:has(.ship+.ship) .ship+.ship { margin-left:12px }
 .outlined { outline:1.5px dashed #ffeb9b; border-radius:6px; outline-offset:1px; opacity:.78; filter:drop-shadow(0 0 2px #fff) }
 @media(max-width:380px){ #commit:before { display:none } #course { font-size:14px } }
+
+/* Carry the header colour into the iOS status area, with no rubber-band pull past the top or bottom of the page. */
+html { background:var(--night) }
+html, body { overscroll-behavior:none }
+body::before { content:''; position:fixed; z-index:9; inset:0 0 auto; height:env(safe-area-inset-top); background:var(--night); pointer-events:none }
+header { padding-top:calc(env(safe-area-inset-top) + 10px) }
+@media (display-mode: standalone) and (max-width: 760px) and (orientation: portrait) {
+  body::before { height:calc(env(safe-area-inset-top) + 12px) }
+  header { padding-top:calc(env(safe-area-inset-top) + 28px) }
+}
